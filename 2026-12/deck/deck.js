@@ -258,11 +258,15 @@ const SURVEY = [
   { play: 'q_step', ring: ['#s0 ~ .now'], sub: '照系統的步驟，一步一步問。', note: ['對照現有的做法', '每一步都先列出蝦皮特選與 MOMO 現在怎麼做，再問 PChome 是不是一樣、哪裡不同。'] },
   { play: 'q_answer', focus: ['#s0', '#s0 + .lead', '#s0 ~ .now', '#s0 ~ .ask', ".q:has(input[name='q1'])", ".q:has(input[name='q2'])"], ring: [".q:has(input[name='q1'])", ".q:has(input[name='q2'])"], sub: '用選的，不必寫長篇說明。', note: ['選擇題', '同仁點選就能回答，系統自動儲存。答案會成為 PChome 的作業規則，不必再靠口頭轉述。'] },
 ];
-const PCHOME = [   // 記號見 rec/rec_pchome.py（h_*）
+const PCHOME = [   // 記號見 rec/rec_pchome.py（h_*）。按四次：匯入 → 產採購單與回填 → 竹運核庫存 → 全部完成
   { auto: 2200, rec: 'pchome', at: 'h_start', wide: true, ring: false, sub: '問卷填完之後，一週做出第一版。' },
-  { play: 'h_preview', sub: '業務現有的訂單檔，直接丟進來。', note: ['不要求改格式', '各線業務整理的訂單檔長得都不一樣，系統都認得，同仁不必為了系統重做一份。'] },
-  { play: 'h_list', sub: '同樣的一排格子，同樣的作業順序。', note: ['跟蝦皮特選、MOMO 同一個樣子', '上面是照作業順序排的格子，下面是清單。用過另外兩個系統的同仁，不必重新學。'] },
-  { play: 'h_zy', sub: '竹運出貨也用同一套算法。', note: ['核對庫存與效期', '依竹運庫存與效期算出可以出貨的數量，缺貨一併列出，做法與蝦皮特選、MOMO 相同。'] },
+  { auto: 2600, play: 'h_preview', sub: '業務現有的訂單檔，直接丟進來。', note: ['不要求改格式', '各線業務整理的訂單檔長得都不一樣，連後台下載的原檔在內，系統都認得。同仁不必為了系統重做一份。'] },
+  { play: 'h_list', sub: '同樣的格子，同樣的作業順序。', note: ['跟蝦皮特選、MOMO 同一個樣子', '產採購單、回填單號、產拋單檔這三格，和另外兩個通路一樣。用過的同仁不必重新學。'] },
+  { auto: 2400, play: 'h_eip', sub: '勾選之後，一次產出 EIP 採購單。', note: ['產出採購單', '檔名與格式照同仁現在使用的寫法，產出後可以直接上傳公司系統。'] },
+  { play: 'h_fill', sub: '回填單號，下載要給出去的檔案。', note: ['回填 EIP 單號', '回填之後，就可以下載直出採購單與 EMMA 匯入檔。'] },
+  { play: 'h_zy', sub: '竹運出貨用同一套算法。', note: ['核對庫存與效期', '三個品項三種結果：可以全出、效期不足、庫存不足。算法和蝦皮特選、MOMO 相同，庫存也是同一份。'] },
+  { auto: 2200, play: 'h_zy_done', focus: ['#stages', '#tbl'], ring: ['#toasts .toast'], sub: '產出拋單檔，缺貨清單一併附上。' },
+  { play: 'h_all', sub: '四格都歸零，這一批就完成了。', ring: false },
 ];
 const HABITS = [
   { rec: 'guide', at: 'g_due' }, { rec: 'stats', at: 'r_filled' }, { rec: 'guide', at: 'g_help' }, { rec: 'guide', at: 'g_history' },
