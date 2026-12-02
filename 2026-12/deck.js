@@ -142,8 +142,8 @@ const STATIONS = [
     momo: '可以勾選多張入庫單，合併成一張採購單。', shopee: '勾選的訂單會合併產出。這裡是兩張訂單合成一個採購單檔。' },
   { name: '回填單號', say: '在公司系統取得 EIP 採購單號之後回填，就可以下載要給原廠的採購單。',
     momo: '瑪氏調整數量後回傳的採購單可以直接上傳，系統會重新計算。', shopee: '回填之後這筆資料會鎖定，避免之後被誤改。' },
-  { name: '核對缺貨', say: '兩個通路共用同一份竹運庫存。系統依庫存與效期算出可以出貨的數量，產出拋單檔，並把缺貨列出來。',
-    momo: '會先扣掉蝦皮特選已經排出去的量，同一批貨不會重複計算。', shopee: '同一批庫存兩邊都要用的時候，蝦皮特選優先分配。' },
+  { name: '核對缺貨', say: '各通路共用同一份竹運庫存，誰先拋單就先扣，同一批貨不會重複計算。系統依庫存與效期算出可以出貨的數量，產出拋單檔。',
+    momo: '原廠直出的訂單，另外核對勇信的配送明細。', shopee: '拋單後還缺貨的品項，會列入「待通知蝦皮」。' },
   { name: '標示單據', say: '缺貨結果會直接標在通路的單據上：不出貨的品項畫線，短出的改成實際數量並蓋章。',
     momo: '入庫通知單和嘜頭都由系統畫好，箱數也一併填上。', shopee: '產生要給蝦皮的 LINE 通知內容，蝦皮採購單也由系統標好。' },
 ];
@@ -234,36 +234,47 @@ const lanesScene = { el: $('#s-lanes'), steps: LSTEPS.length, script: LSTEPS, as
 // ───────── 各場景的劇本 ─────────
 const PORTAL = [
   { auto: 1700, rec: 'portal', at: 'p_start', mini: true, wide: true, ring: false },
-  { at: 'p_start', wide: true, ring: false, sub: '酷澎、蝦皮特選、MOMO 共用的首頁。' },
+  { at: 'p_start', wide: true, ring: false, sub: '酷澎、蝦皮特選、MOMO、PChome 共用的首頁。' },
   { at: 'p_today', sub: '今天該處理的事，系統先列出來。', note: ['今日事項', '快到貨還沒完成的訂單、通路改過的訂單、還沒產出的出貨檔，都會列在這裡。點一下就到那一頁處理。'] },
-  { at: 'p_channels', sub: '三個通路的狀況放在同一頁。', note: ['各通路系統', '今天進了幾張新訂單、還有幾張等待出貨，不必分別登入各個後台查看。'] },
+  { at: 'p_channels', sub: '四個通路的狀況放在同一頁。', note: ['各通路系統', '今天進了幾張新訂單、還有幾張等待出貨，不必分別登入各個後台查看。'] },
   { play: 'p_charts', sub: '訂單與出貨的趨勢。', note: ['訂單與出貨', '近 30 天每天進了多少訂單、未來 7 天要出多少箱，可以提早安排人力。'] },
-  { play: 'p_bottom', noteAt: 'br', sub: '改單次數與操作紀錄。', note: ['本月改單與操作紀錄', '三個通路這個月各改了幾次單、主要原因是什麼，以及最近誰在哪個系統做了什麼，都查得到。'] },
+  { play: 'p_bottom', noteAt: 'br', sub: '改單佔比與操作紀錄。', note: ['本月改單與操作紀錄', '各通路這個月有多少比例的訂單改過、主要原因是什麼，以及最近誰在哪個系統做了什麼，都查得到。'] },
 ];
-const STATS = [
+const STATS = [   // 記號見 rec/record_portal.py：r_* 記一筆修改紀錄；v1～v4 是改單統計頁的四個大標；c_* 切換通路
   { auto: 2400, rec: 'stats', at: 'r_list', wide: true, ring: false, sub: '通路改了數量或到貨日，同仁處理完之後，要記下這一次做了什麼。' },
   { auto: 2000, play: 'r_open', sub: '每張訂單都有自己的修改紀錄。', note: ['修改紀錄', '打開訂單，系統已經列出這張單被改了哪些地方。'] },
   { play: 'r_filled', sub: '用點選的方式記錄，不必打字。', note: ['記下這一次處理', '選擇處理的階段、做了什麼、主要原因。幾個點選就完成。'] },
   { play: 'r_done', sub: '沒有記錄，就不能結案。', note: ['處理完成', '紀錄填完才能按「處理完成」。這一步由系統把關，不靠同仁自己記得。'] },
-  { play: 't_cards', sub: '一筆一筆的紀錄，累積成統計。', note: ['改單統計', '這段期間有幾張訂單、其中幾張被修改過、總共處理了幾次。'] },
+  { play: 'v1', sub: '一筆一筆的紀錄，累積成統計。', note: ['改單概況', '這段期間有幾張訂單、其中幾張改過、佔多少比例、總共處理幾次，一句話講完。'] },
+  { play: 'v2', noteAt: 'br', sub: '改單發生在哪個階段、原因是什麼。', note: ['處理階段與改單原因', '上排是收單、排單、出貨各處理了幾次，下面是各種改法的原因。原因看得出來，才能回頭和通路、廠商討論如何減少改單。'] },
   { play: 't_lines', noteAt: 'tl', sub: '哪一條線別改單最多。', note: ['各線別', '每條線別改了幾次、最常見的原因，以及原始下單與目前出貨差了多少金額，一眼就能比較。'] },
-  { play: 't_reasons', sub: '改單的原因是什麼。', note: ['主因與階段', '原因看得出來，才能回頭和通路、廠商討論如何減少改單。'] },
-  { auto: 3000, play: 'c_shopee', ring: ['#cx-kpi'], sub: '蝦皮特選與 MOMO 也有各自的統計。', note: ['蝦皮特選', '改單分成三種來源：蝦皮自己改的、我方改的、系統自動下修的，各有幾次分開計算。'] },
-  { play: 'c_shopee_why', sub: '通路改了什麼、我方為什麼改，分開列出。', note: ['修改內容與原因', '左邊是蝦皮改了什麼，右邊是我方修改的原因，以及因此少出的數量。'] },
-  { play: 'c_momo', ring: ['#cx-kpi'], sub: '三個通路用同一種方式看。', note: ['MOMO', '同樣分成三種來源。三個通路的數字分開計算，不混在一起。'] },
+  { auto: 3000, play: 'c_shopee', sub: '蝦皮特選與 MOMO 也有各自的統計。', note: ['蝦皮特選', '改單分成三種來源：蝦皮自己改的、我方改的、系統自動下修的，各佔多少分開計算。'] },
+  { play: 'c_shopee_why', sub: '通路改了什麼、我方為什麼改，分開列出。', note: ['修改內容與原因', '蝦皮改了什麼、我方修改的原因和因此少出的數量、系統自動下修的原因，各一欄。'] },
+  { play: 'c_momo', sub: '每個通路用同一種方式看。', note: ['MOMO', '同樣分成三種來源。各通路的計次方式不同，所以數字分開看，可以比較的是有改單的訂單佔比。'] },
   { at: 'c_momo', ring: false, real: true, sub: '以上為示範資料。' },
 ];
 const SURVEY = [
   { auto: 2600, rec: 'survey', at: 'q_start', focus: ['header .in', '.wrap > .lead', '.wrap > .lead + .box'], ring: false, sub: '開始做 PChome 之前，先請同仁填這份問卷。' },
   { play: 'q_step', ring: ['#s0 ~ .now'], sub: '照系統的步驟，一步一步問。', note: ['對照現有的做法', '每一步都先列出蝦皮特選與 MOMO 現在怎麼做，再問 PChome 是不是一樣、哪裡不同。'] },
   { play: 'q_answer', focus: ['#s0', '#s0 + .lead', '#s0 ~ .now', '#s0 ~ .ask', ".q:has(input[name='q1'])", ".q:has(input[name='q2'])"], ring: [".q:has(input[name='q1'])", ".q:has(input[name='q2'])"], sub: '用選的，不必寫長篇說明。', note: ['選擇題', '同仁點選就能回答，系統自動儲存。答案會成為 PChome 的作業規則，不必再靠口頭轉述。'] },
+  { play: 'q_result', sub: '四個線別的答案，並排在一張表上（畫面為示範資料）。', note: ['填寫結果總表', '各線別答案不一樣的題目會標出來，這些就是 PChome 要依線別分開處理的地方。'] },
+];
+const PCHOME = [   // 記號見 rec/rec_pchome.py（h_*）。按四次：匯入 → 產採購單與回填 → 竹運核庫存 → 全部完成
+  { auto: 2200, rec: 'pchome', at: 'h_start', wide: true, ring: false, sub: '問卷填完之後，一週做出第一版。' },
+  { auto: 2600, play: 'h_preview', sub: '業務現有的訂單檔，直接丟進來。', note: ['不要求改格式', '各線業務整理的訂單檔長得都不一樣，連後台下載的原檔在內，系統都認得。同仁不必為了系統重做一份。'] },
+  { play: 'h_list', sub: '同樣的格子，同樣的作業順序。', note: ['跟蝦皮特選、MOMO 同一個樣子', '產採購單、回填單號、產拋單檔這三格，和另外兩個通路一樣。用過的同仁不必重新學。'] },
+  { auto: 2400, play: 'h_eip', sub: '勾選之後，一次產出 EIP 採購單。', note: ['產出採購單', '檔名與格式照同仁現在使用的寫法，產出後可以直接上傳公司系統。'] },
+  { play: 'h_fill', sub: '回填單號，下載要給出去的檔案。', note: ['回填 EIP 單號', '回填之後，就可以下載直出採購單與 EMMA 匯入檔。'] },
+  { play: 'h_zy', sub: '竹運出貨用同一套算法。', note: ['核對庫存與效期', '三個品項三種結果：可以全出、效期不足、庫存不足。算法和蝦皮特選、MOMO 相同，庫存也是同一份。'] },
+  { auto: 2200, play: 'h_zy_done', focus: ['#stages', '#tbl'], ring: ['#toasts .toast'], sub: '產出拋單檔，缺貨清單一併附上。' },
+  { play: 'h_all', sub: '四格都歸零，這一批就完成了。', ring: false },
 ];
 const HABITS = [
   { rec: 'guide', at: 'g_due' }, { rec: 'stats', at: 'r_filled' }, { rec: 'guide', at: 'g_help' }, { rec: 'guide', at: 'g_history' },
 ];
 
 // ───────── 導覽 ─────────
-const CHAPTERS = ['課題', '成果', '中控台', '蝦皮特選與 MOMO', '改單統計', '留下做法', '配合同仁', '提出需求', '下一步', '總結'];
+const CHAPTERS = ['課題', '成果', '中控台', '蝦皮特選與 MOMO', '改單統計', '留下做法', '配合同仁', '提出需求', 'PChome', '下一步', '總結'];
 const SC = [];            // { id, ch 章節, topic 回應哪個課題, scene }
 let si = 0, step = 0, busy = false, queued = 0;
 function chrome() {
@@ -309,13 +320,13 @@ addEventListener('click', e => { if (e.clientX < innerWidth * .15) prev(); else 
 (async function boot() {
   $('#chapters').innerHTML = CHAPTERS.map(c => `<span>${c}</span>`).join('');
   $('#rail-stops').innerHTML = STATIONS.map((s, i) => `<div class="st" style="left:${456 + (VW - 200) * i / (STATIONS.length - 1)}px">${s.name}<i></i></div>`).join('');
-  const dPortal = new Demo($('#d-portal')), dStats = new Demo($('#d-stats')), dHabit = new Demo($('#d-habit')), dSurvey = new Demo($('#d-survey'));
+  const dPortal = new Demo($('#d-portal')), dStats = new Demo($('#d-stats')), dHabit = new Demo($('#d-habit')), dSurvey = new Demo($('#d-survey')), dPchome = new Demo($('#d-pchome'));
   const safe = p => p.catch(err => console.warn('錄影載入失敗', err));
   await Promise.all([
-    safe(dPortal.add('portal')), safe(dStats.add('stats')), safe(dSurvey.add('survey')), safe(dHabit.add('guide')), safe(dHabit.add('stats')),
+    safe(dPortal.add('portal')), safe(dStats.add('stats')), safe(dSurvey.add('survey')), safe(dPchome.add('pchome')), safe(dHabit.add('guide')), safe(dHabit.add('stats')),
     safe(load('momo').then(ev => L.recs.momo = new Rec(ev, $('#rr-momo')))), safe(load('shopee').then(ev => L.recs.shopee = new Rec(ev, $('#rr-shopee')))),
   ]);
-  dPortal.use('portal'); dStats.use('stats'); if (dSurvey.recs.survey) dSurvey.use('survey'); if (dHabit.recs.guide) dHabit.use('guide');
+  dPortal.use('portal'); dStats.use('stats'); if (dSurvey.recs.survey) dSurvey.use('survey'); if (dPchome.recs.pchome) dPchome.use('pchome'); if (dHabit.recs.guide) dHabit.use('guide');
   const habitScene = { el: $('#s-habit'), steps: HABITS.length + 1, async go(i) {
     $$('#s-habit .habit').forEach((e, k) => { e.classList.toggle('now', k === i); e.classList.toggle('seen', k < i || i >= HABITS.length); });
     $('#habit-wrap').classList.toggle('on', i >= HABITS.length);
@@ -334,8 +345,9 @@ addEventListener('click', e => { if (e.clientX < innerWidth * .15) prev(); else 
     { ch: 5, topic: [1], scene: habitScene },
     { ch: 6, topic: [2], scene: S('s-fit') }, { ch: 6, topic: [2], scene: S('s-voices') },
     { ch: 7, topic: [1, 2], scene: S('s-ask') }, { ch: 7, topic: [1, 2], scene: demoScene($('#s-survey'), dSurvey, SURVEY) },
-    { ch: 8, scene: S('s-next') },
-    { ch: 9, topic: [1, 2], scene: S('s-answer') },
+    { ch: 8, topic: [1, 2], scene: demoScene($('#s-pchome'), dPchome, PCHOME) },
+    { ch: 9, scene: S('s-next') },
+    { ch: 10, topic: [1, 2], scene: S('s-answer') },
     { ch: -1, scene: S('s-thanks') },
   );
   SC.forEach(s => s.id = s.scene.el.id);
