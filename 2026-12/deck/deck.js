@@ -234,29 +234,30 @@ const lanesScene = { el: $('#s-lanes'), steps: LSTEPS.length, script: LSTEPS, as
 // ───────── 各場景的劇本 ─────────
 const PORTAL = [
   { auto: 1700, rec: 'portal', at: 'p_start', mini: true, wide: true, ring: false },
-  { at: 'p_start', wide: true, ring: false, sub: '酷澎、蝦皮特選、MOMO 共用的首頁。' },
+  { at: 'p_start', wide: true, ring: false, sub: '酷澎、蝦皮特選、MOMO、PChome 共用的首頁。' },
   { at: 'p_today', sub: '今天該處理的事，系統先列出來。', note: ['今日事項', '快到貨還沒完成的訂單、通路改過的訂單、還沒產出的出貨檔，都會列在這裡。點一下就到那一頁處理。'] },
-  { at: 'p_channels', sub: '三個通路的狀況放在同一頁。', note: ['各通路系統', '今天進了幾張新訂單、還有幾張等待出貨，不必分別登入各個後台查看。'] },
+  { at: 'p_channels', sub: '四個通路的狀況放在同一頁。', note: ['各通路系統', '今天進了幾張新訂單、還有幾張等待出貨，不必分別登入各個後台查看。'] },
   { play: 'p_charts', sub: '訂單與出貨的趨勢。', note: ['訂單與出貨', '近 30 天每天進了多少訂單、未來 7 天要出多少箱，可以提早安排人力。'] },
-  { play: 'p_bottom', noteAt: 'br', sub: '改單次數與操作紀錄。', note: ['本月改單與操作紀錄', '三個通路這個月各改了幾次單、主要原因是什麼，以及最近誰在哪個系統做了什麼，都查得到。'] },
+  { play: 'p_bottom', noteAt: 'br', sub: '改單佔比與操作紀錄。', note: ['本月改單與操作紀錄', '各通路這個月有多少比例的訂單改過、主要原因是什麼，以及最近誰在哪個系統做了什麼，都查得到。'] },
 ];
-const STATS = [
+const STATS = [   // 記號見 rec/record_portal.py：r_* 記一筆修改紀錄；v1～v4 是改單統計頁的四個大標；c_* 切換通路
   { auto: 2400, rec: 'stats', at: 'r_list', wide: true, ring: false, sub: '通路改了數量或到貨日，同仁處理完之後，要記下這一次做了什麼。' },
   { auto: 2000, play: 'r_open', sub: '每張訂單都有自己的修改紀錄。', note: ['修改紀錄', '打開訂單，系統已經列出這張單被改了哪些地方。'] },
   { play: 'r_filled', sub: '用點選的方式記錄，不必打字。', note: ['記下這一次處理', '選擇處理的階段、做了什麼、主要原因。幾個點選就完成。'] },
   { play: 'r_done', sub: '沒有記錄，就不能結案。', note: ['處理完成', '紀錄填完才能按「處理完成」。這一步由系統把關，不靠同仁自己記得。'] },
-  { play: 't_cards', sub: '一筆一筆的紀錄，累積成統計。', note: ['改單統計', '這段期間有幾張訂單、其中幾張被修改過、總共處理了幾次。'] },
+  { play: 'v1', sub: '一筆一筆的紀錄，累積成統計。', note: ['改單概況', '這段期間有幾張訂單、其中幾張改過、佔多少比例、總共處理幾次，一句話講完。'] },
+  { play: 'v2', noteAt: 'br', sub: '改單發生在哪個階段、原因是什麼。', note: ['處理階段與改單原因', '上排是收單、排單、出貨各處理了幾次，下面是各種改法的原因。原因看得出來，才能回頭和通路、廠商討論如何減少改單。'] },
   { play: 't_lines', noteAt: 'tl', sub: '哪一條線別改單最多。', note: ['各線別', '每條線別改了幾次、最常見的原因，以及原始下單與目前出貨差了多少金額，一眼就能比較。'] },
-  { play: 't_reasons', sub: '改單的原因是什麼。', note: ['主因與階段', '原因看得出來，才能回頭和通路、廠商討論如何減少改單。'] },
-  { auto: 3000, play: 'c_shopee', ring: ['#cx-kpi'], sub: '蝦皮特選與 MOMO 也有各自的統計。', note: ['蝦皮特選', '改單分成三種來源：蝦皮自己改的、我方改的、系統自動下修的，各有幾次分開計算。'] },
-  { play: 'c_shopee_why', sub: '通路改了什麼、我方為什麼改，分開列出。', note: ['修改內容與原因', '左邊是蝦皮改了什麼，右邊是我方修改的原因，以及因此少出的數量。'] },
-  { play: 'c_momo', ring: ['#cx-kpi'], sub: '三個通路用同一種方式看。', note: ['MOMO', '同樣分成三種來源。三個通路的數字分開計算，不混在一起。'] },
+  { auto: 3000, play: 'c_shopee', sub: '蝦皮特選與 MOMO 也有各自的統計。', note: ['蝦皮特選', '改單分成三種來源：蝦皮自己改的、我方改的、系統自動下修的，各佔多少分開計算。'] },
+  { play: 'c_shopee_why', sub: '通路改了什麼、我方為什麼改，分開列出。', note: ['修改內容與原因', '蝦皮改了什麼、我方修改的原因和因此少出的數量、系統自動下修的原因，各一欄。'] },
+  { play: 'c_momo', sub: '每個通路用同一種方式看。', note: ['MOMO', '同樣分成三種來源。各通路的計次方式不同，所以數字分開看，可以比較的是有改單的訂單佔比。'] },
   { at: 'c_momo', ring: false, real: true, sub: '以上為示範資料。' },
 ];
 const SURVEY = [
   { auto: 2600, rec: 'survey', at: 'q_start', focus: ['header .in', '.wrap > .lead', '.wrap > .lead + .box'], ring: false, sub: '開始做 PChome 之前，先請同仁填這份問卷。' },
   { play: 'q_step', ring: ['#s0 ~ .now'], sub: '照系統的步驟，一步一步問。', note: ['對照現有的做法', '每一步都先列出蝦皮特選與 MOMO 現在怎麼做，再問 PChome 是不是一樣、哪裡不同。'] },
   { play: 'q_answer', focus: ['#s0', '#s0 + .lead', '#s0 ~ .now', '#s0 ~ .ask', ".q:has(input[name='q1'])", ".q:has(input[name='q2'])"], ring: [".q:has(input[name='q1'])", ".q:has(input[name='q2'])"], sub: '用選的，不必寫長篇說明。', note: ['選擇題', '同仁點選就能回答，系統自動儲存。答案會成為 PChome 的作業規則，不必再靠口頭轉述。'] },
+  { play: 'q_result', sub: '四個線別的答案，並排在一張表上（畫面為示範資料）。', note: ['填寫結果總表', '各線別答案不一樣的題目會標出來，這些就是 PChome 要依線別分開處理的地方。'] },
 ];
 const PCHOME = [   // 記號見 rec/rec_pchome.py（h_*）。按四次：匯入 → 產採購單與回填 → 竹運核庫存 → 全部完成
   { auto: 2200, rec: 'pchome', at: 'h_start', wide: true, ring: false, sub: '問卷填完之後，一週做出第一版。' },

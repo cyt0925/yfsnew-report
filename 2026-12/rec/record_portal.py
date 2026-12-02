@@ -1,5 +1,14 @@
 """四段錄影的操作本體（rec_portal.py 灌完資料之後呼叫 run）：portal、stats、guide、survey。
-每個記號另外拍一張圖到 rec/dbg/（不進錄影）；想放別的地方設環境變數 REC_DBG。"""
+每個記號另外拍一張圖到 rec/dbg/（不進錄影）；想放別的地方設環境變數 REC_DBG。設 REC_BOX=1 會印出每個記號的 focus 在畫面上的位置。
+
+2026-12-02 以系統 2026-12-02.6 版重錄時改的：
+- portal：PChome 卡片有數字、兩張圖畫四個通路；本月改單的大數字是「有改單的訂單佔比」（p_bottom 多帶 cost／log／rows／foot 幾個備用選擇器）。
+- stats 後半：改單統計改版成四個大標（改單概況、處理階段與改單原因、各線別改單情形、明細資料），一個大標一個記號 v1～v4
+  （Jerry 一開始定的是五個大標，同一天第三版把「處理階段」「改單原因」併成一塊，所以沒有 v5）；另外 v2_stage 是點「排單」那個階段之後。
+  舊記號：t_cards 拿掉（四張數字卡變成一句話，就是 v1）；t_after、t_reasons、t_lines、t_monthly、t_top 還在，位置照新版面。
+  通路切換：c_shopee／c_momo＝改單概況＋三個來源各幾次；c_shopee_why／c_momo_why＝通路修改內容、我方修改原因、系統自動下修原因三欄。
+  c_xxx_detail 拿掉（改單明細現在收合在「明細資料」裡）。改單統計沒有 PChome，所以沒有 c_pchome。
+- survey：q_saved 之後多 q_result（填寫結果總表，四個線別並排）、q_result_2（表格往下捲到步驟 3，各線別答得最不一樣的那一步）。"""
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -11,6 +20,8 @@ class R:
     """包一層：捲動、開新的一段、除錯截圖。"""
     def __init__(self, s):
         self.s, self.pg = s, s.pg
+        # 哪個網址回 4xx／5xx 印出來（rec_common 只印「Failed to load resource」，看不出是哪一個）
+        s.pg.on("response", lambda x: print(f"  [HTTP {x.status}] {x.url.replace(s.base, '')[:120]}") if x.status >= 400 else None)
 
     def begin(self, url, wait_sel, settle=900):
         """開始新的一段：換頁之後，把上一頁殘留的事件丟掉，從這一頁的第一個 Meta 事件算起。"""
@@ -72,7 +83,11 @@ def rec_portal(r, info):
     r.mark("p_today", focus=["section[aria-labelledby='h-tasks']"])
     r.scroll_to("#h-ch", top=78)
     s.move_to("#ch-coupang .stats"); pg.wait_for_timeout(300)
-    s.move_to("#ch-shopee .stats"); s.move_to("#ch-momo .stats")
+    s.move_to("#ch-shopee .stats"); s.move_to("#ch-momo .stats"); s.move_to("#ch-pchome .stats")
+    # 2026-12-01 版 PChome 卡片接上數字：四張卡片都要有數字（沒有數字的格子畫面上是「—」）
+    nums = pg.evaluate("[...document.querySelectorAll('#chs .ch')].map(c => [c.id, ...[...c.querySelectorAll('.stat .v')].map(v => v.innerText.replace(/\\s+/g, ' ').trim())])")
+    assert len(nums) == 4 and all("—" not in v and v[:1].isdigit() for c in nums for v in c[1:]), ("通路卡片有空的數字", nums)
+    print("   通路卡片:", nums)
     r.mark("p_channels", focus=["#chs"])
     r.scroll_to("#h-trend", top=78)
     r.mark("p_charts", focus=[".charts > .card:nth-child(1)", ".charts > .card:nth-child(2)"])
@@ -82,19 +97,28 @@ def rec_portal(r, info):
     pg.mouse.move(box["x"] + box["width"] * .78, box["y"] + box["height"] * .45, steps=45); pg.wait_for_timeout(500)
     box = pg.locator("#c-bar svg").bounding_box()
     pg.mouse.move(box["x"] + box["width"] * .28, box["y"] + box["height"] * .5, steps=22)
-    # 停在三個通路都有出貨的那一天（提示框三個通路各一列，停在都是 0 的週末沒東西看）
+    # 停在四個通路都有出貨的那一天（提示框一個通路一列，停在都是 0 的週末沒東西看）
+    assert pg.locator("#lg-line span").count() == 4 and pg.locator("#lg-bar span").count() == 4, "兩張圖應該畫四個通路"
     chs = [c["ship_7d"] for c in s.tc.get("/api/portal/summary").get_json()["channels"] if c.get("ship_7d")]
     best = max(range(pg.locator("#c-bar .hb").count()), key=lambda i: (sum(1 for c in chs if c[i]["value"] > 0), -abs(i - 4)))
     hb = pg.locator("#c-bar .hb").nth(best).bounding_box()
     pg.mouse.move(hb["x"] + hb["width"] * .5, box["y"] + box["height"] * .5, steps=30); pg.wait_for_timeout(500)
     assert pg.locator("#c-bar .tip").is_visible(), "未來 7 天那張圖的提示框沒出來"
+    tip = pg.inner_text("#c-bar .tip").replace("\n", " ")
+    assert all(c[best]["value"] > 0 for c in chs) and len(chs) == 4, ("提示框那一天不是四個通路都有出貨", tip)
+    print("   提示框:", tip)
     r.mark("p_charts_tip", focus=[".charts > .card:nth-child(2)"])
     r.scroll_to(".content > .bottom", top=80)
+    # 本月改單（2026-11-23 版）：酷澎、蝦皮特選、MOMO 各一列（PChome 沒有改單統計，不在裡面），大數字是「有改單的訂單佔比」，
+    # 次數和拆解是下面的小字，最下面一行說明各通路計次方式不同
     assert pg.locator("#cost .cr").count() == 1 and pg.locator("#cost-ch .cr").count() == 2, "本月改單應該是三個通路各一列"
-    s.move_to("#cost .cr .v"); pg.wait_for_timeout(250)                      # 本月改單：酷澎、蝦皮特選、MOMO 各一列，游標一列一列帶過
+    assert pg.locator(".bottom .cr .v.pct").count() == 3 and "%" in pg.inner_text("#cost .cr .v") and pg.locator("#cost-ch .cost-foot").count() == 1, "本月改單的大數字應該是佔比"
+    print("   本月改單:", pg.evaluate("[...document.querySelectorAll('.bottom .cr')].map(c => c.innerText.replace(/\\s+/g, ' ').trim())"))
+    s.move_to("#cost .cr .v"); pg.wait_for_timeout(250)                      # 游標一列一列帶過
     s.move_to("#cost-ch .cr .v", nth=0); pg.wait_for_timeout(250); s.move_to("#cost-ch .cr .v", nth=1); pg.wait_for_timeout(250)
     s.move_to("#log tbody tr", nth=1)
-    r.mark("p_bottom", focus=["section[aria-labelledby='h-cost']", "section[aria-labelledby='h-log']"])
+    r.mark("p_bottom", focus=["section[aria-labelledby='h-cost']", "section[aria-labelledby='h-log']"], cost=["section[aria-labelledby='h-cost']"],
+           log=["section[aria-labelledby='h-log']"], rows=["#cost", "#cost-ch .cr:nth-of-type(1)", "#cost-ch .cr:nth-of-type(2)"], foot=["#cost-ch .cost-foot"])
     s.move_to("#nav a[href='/portal/stats']"); pg.wait_for_timeout(300)
     r.mark("p_go_stats", focus=["#nav a[href='/portal/stats']"])
     pg.wait_for_timeout(700)
@@ -108,7 +132,11 @@ def rec_stats(r, info):
     r.begin("/coupang", "#tbody tr", settle=1200)
     pg.mouse.move(700, 360, steps=10)
     r.scroll_to("#stat-due-card", top=78, hover=(420, 300))          # 游標放在篩選區上捲整頁（放在清單上會變成捲清單自己）
-    s.move_to(f"button[data-open='{po}']"); pg.wait_for_timeout(300)
+    # 游標先到這一列中間、再橫著移到單號：直接從上面斜著下來會經過上一列單號下面的小標（「11/27 完成後又改」），
+    # 它的說明框一跳出來剛好蓋在這一列的單號上，游標停進說明框裡就一直不消失（2026-12-02 版橫幅重排之後位置剛好對上）
+    s.move_to(row + " td:nth-child(7)"); pg.wait_for_timeout(200)
+    s.move_to(f"button[data-open='{po}']", steps=18); pg.wait_for_timeout(300)
+    assert not pg.evaluate("[...document.querySelectorAll('#tbody .rt-tip')].some(t => getComputedStyle(t).display !== 'none')"), "清單上有小標的說明框開著，會蓋到單號"
     r.mark("r_list", focus=[row])
     s.click(f"button[data-open='{po}']")
     pg.wait_for_selector("#dlg-po[open]", timeout=15000); pg.wait_for_selector("#po-rounds #rd-ok", timeout=10000); pg.wait_for_timeout(800)
@@ -132,10 +160,10 @@ def rec_stats(r, info):
     pg.wait_for_timeout(600)
     pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
 
-    # 改單統計：期間拉到十月，把灌的那幾個星期都算進來
-    r.go("/portal/stats", "#st-kpi .kpi"); pg.wait_for_timeout(900)
-    # 期間是 seed_portal 算的（info["period"]）：起始拉到十月；月底錄的時候有幾張 PO 下個月才到貨，結束月份也要往後拉，不然那幾張不算
-    # （2026-11-23 錄的那次：56 張裡有 3 張十二月到貨）。等的是統計那支 API 回來，不看表格列數（十月沒有 PO 的時候表格不會多一列）。
+    # 改單統計（2026-11-23 第三版）：頁面從上到下是「待處理：處理完成後又有改動的 PO」→ ① 改單概況 → ② 處理階段與改單原因 → ③ 各線別改單情形
+    # → ④ 明細資料（每月統計、各階段的處理內容、處理次數最多的 PO、計算方式說明，都收合；選好幾個月時每月統計自己展開）。
+    # 期間是 seed_portal 算的（info["period"]）：灌的資料最早、最晚到貨的月份。等的是統計那支 API 回來，不看表格列數。
+    r.go("/portal/stats", "#st-kpi .say"); pg.wait_for_timeout(900)
     for sel, v in (("#st-from", info["period"][0]), ("#st-to", info["period"][1])):
         if pg.input_value(sel) == v:
             continue
@@ -144,53 +172,95 @@ def rec_stats(r, info):
             pg.evaluate("([q, v]) => { const e = document.querySelector(q); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); }", [sel, v])
         pg.wait_for_timeout(700)
     assert (pg.input_value("#st-from"), pg.input_value("#st-to")) == tuple(info["period"]), "改單統計的期間沒設成"
-    s.move_to("#st-kpi .kpi", nth=1); pg.wait_for_timeout(250); s.move_to("#st-kpi .kpi", nth=2)
-    r.mark("t_cards", focus=["#st-kpi"])
-    r.scroll_to("#pending", top=78)
+    CP = "#st-coupang"
+    V = {1: f"{CP} section:has(#st-kpi)", 2: f"{CP} section:has(#st-who)", 3: f"{CP} section:has(#st-lines)"}     # 大標 1～3 各是一張卡；第 4 個大標底下是好幾張收合的卡
+    FOLD = {"months": "#st-fold-months", "stages": f"{CP} details:has(#st-stages)", "top": f"{CP} details:has(#st-top)", "how": f"{CP} details.st-how"}
+    heads = pg.evaluate("[...document.querySelectorAll('#st-coupang .qn')].map(q => q.textContent.trim() + ' ' + q.nextElementSibling.textContent.trim())")
+    assert heads == ["1 改單概況", "2 處理階段與改單原因", "3 各線別改單情形", "4 明細資料"], ("改單統計的大標變了", heads)
+    txt = lambda sel: pg.inner_text(sel).replace("\n", " ")      # noqa: E731
+    print("   酷澎 ①:", txt("#st-kpi"))
+    print("   酷澎 待處理:", txt("#pending .sec-h"), "|", pg.evaluate("[...document.querySelectorAll('#pd-table tbody tr')].map(t => t.innerText.replace(/\\s+/g, ' ').trim())"))
+    print("   酷澎 ②:", pg.evaluate("[...document.querySelectorAll('#st-who .ptile')].map(t => t.innerText.replace(/\\s+/g, ' ').trim())"),
+          pg.evaluate("[...document.querySelectorAll('#st-reasons .rcol')].map(c => [...c.querySelectorAll('tr')].map(t => t.innerText.replace(/\\s+/g, ' ').trim()))"))
+    print("   酷澎 ③:", pg.evaluate("[...document.querySelectorAll('#st-lines tr')].map(t => t.innerText.replace(/\\s+/g, ' ').trim())"))
+    print("   酷澎 ④ 每月:", pg.evaluate("[...document.querySelectorAll('#st-months tr')].map(t => t.innerText.replace(/\\s+/g, ' ').trim())"))
+
+    # ① 改單概況：一句話（幾張 PO、幾張有修改紀錄、佔比、處理幾次、平均每張幾次）。原本的四張數字卡沒有了，t_cards 拿掉
+    s.move_to("#st-kpi .say em", nth=0); pg.wait_for_timeout(250); s.move_to("#st-kpi .say em", nth=1)
+    r.mark("v1", focus=[V[1]], say=["#st-kpi .say"], since=["#st-since"], tabs=["#ch-tabs"])
+    # 待處理：處理完成後又有改動的 PO（在 ① 上面，不收合）
     s.move_to("#pd-table tbody tr", nth=0)
     r.mark("t_after", focus=["#pending"])
-    r.scroll_to("section:has(#st-months)", top=78)
-    s.move_to("#st-months tbody tr", nth=1)
-    r.mark("t_monthly", focus=["section:has(#st-months)"])
-    r.scroll_to("section:has(#st-lines)", top=78)
-    s.move_to("#st-lines tbody tr", nth=0)
+    # ② 處理階段與改單原因：上面一排階段、下面下修／改交期倉別／拆單各一欄主因
+    r.scroll_to(V[2], top=78)
+    s.move_to("#st-who .ptile", nth=1); pg.wait_for_timeout(250); s.move_to("#st-who .ptile", nth=3)
+    r.mark("v2", focus=[V[2]], who=["#st-who"], reasons=["#st-reasons"])
+    s.move_to("#st-reasons .rcol:nth-child(1) tbody tr", nth=0); pg.wait_for_timeout(250); s.move_to("#st-reasons .rcol:nth-child(2) tbody tr", nth=0)
+    r.mark("t_reasons", focus=["#st-reasons"], who=["#st-who"], block=[V[2]], qty=["#st-reasons .rcol:nth-child(1)"], date=["#st-reasons .rcol:nth-child(2)"], split=["#st-reasons .rcol:nth-child(3)"])
+    # 點一個階段（排單）：下面三欄只算那個階段。看完點回「全部階段」
+    with pg.expect_response(lambda x: "/api/master/stats/rounds?" in x.url and x.status == 200, timeout=10000):
+        s.click("#st-who .ptile[data-pick='2']")
+    pg.wait_for_function("document.querySelector(\"#st-who .ptile[data-pick='2']\").classList.contains('on') && document.querySelector('#st-reasons .rcol thead').innerText.includes('共')", timeout=8000)
+    pg.wait_for_timeout(500)
+    print("   酷澎 ② 點排單:", pg.evaluate("[...document.querySelectorAll('#st-reasons .rcol')].map(c => [...c.querySelectorAll('tr')].map(t => t.innerText.replace(/\\s+/g, ' ').trim()))"))
+    s.move_to("#st-reasons .rcol:nth-child(1) tbody tr", nth=0)
+    r.mark("v2_stage", focus=[V[2]], who=["#st-who"], reasons=["#st-reasons"], picked=["#st-who .ptile.on"])
+    pg.wait_for_timeout(500)
+    s.click("#st-who .ptile[data-pick='']")
+    pg.wait_for_function("document.querySelector(\"#st-who .ptile[data-pick='']\").classList.contains('on')", timeout=8000); pg.wait_for_timeout(400)
+    # ③ 各線別改單情形
+    r.scroll_to(V[3], top=78)
     # 2026-11-20 版各線別多了原始下單、目前出貨、少出三欄：1440 寬放得下（字會折行），哪天再加欄位放不下、要左右捲了，這裡會講
     over = pg.evaluate("(() => { const w = document.querySelector('#st-lines').closest('.tbl-wrap'); return w.scrollWidth - w.clientWidth; })()")
-    heads = pg.evaluate("[...document.querySelectorAll('#st-lines thead th')].map(x => x.innerText.trim())")
-    assert heads[-3:] == ["原始下單", "目前出貨", "少出"], ("各線別最後三欄不是金額那三欄", heads)
+    cols = pg.evaluate("[...document.querySelectorAll('#st-lines thead th')].map(x => x.innerText.trim())")
+    assert cols[-3:] == ["原始下單", "目前出貨", "少出"], ("各線別最後三欄不是金額那三欄", cols)
     if over > 1:
         print(f"  [警告] 各線別的表格比卡片寬 {over}px，右邊的欄位在畫面外")
-    r.mark("t_lines", focus=["section:has(#st-lines)"])
-    r.scroll_to("section:has(#st-reasons)", top=78)
-    s.move_to("#st-reasons tbody tr", nth=1)
-    r.mark("t_reasons", focus=["section:has(#st-reasons)", "section:has(#st-stages)"])
-    r.scroll_to("section:has(#st-top)", top=78)
+    r.mark("v3", focus=[V[3]])
+    s.move_to("#st-lines tbody tr", nth=0)
+    r.mark("t_lines", focus=[V[3]], table=["#st-lines"])
+    # ④ 明細資料：大標本身只是一行字，底下四張收合的卡（期間選了好幾個月，每月統計自己展開）
+    assert pg.evaluate("document.querySelector('#st-fold-months').open"), "每月統計沒有自己展開"
+    r.scroll_to(f"{CP} .sec-h.q5", top=78)
+    r.mark("v4", focus=[f"{CP} .sec-h.q5", FOLD["months"], FOLD["stages"], FOLD["top"], FOLD["how"]], head=[f"{CP} .sec-h.q5"])
+    s.move_to("#st-months tbody tr", nth=0)
+    r.mark("t_monthly", focus=[FOLD["months"]], table=["#st-months"])
+    # 處理次數最多的 PO：現在收合在明細資料裡，點開才看得到
+    s.click(FOLD["top"] + " > summary"); pg.wait_for_function("document.querySelector('#st-top').closest('details').open", timeout=5000); pg.wait_for_timeout(400)
+    r.scroll_to(FOLD["top"], top=78)
     s.move_to("#st-top tbody tr", nth=0)
-    r.mark("t_top", focus=["section:has(#st-top)"])
+    r.mark("t_top", focus=[FOLD["top"]])
     pg.wait_for_timeout(700)
 
-    # 切換通路：蝦皮特選、MOMO（2026-11-18 版）。每個通路三個記號：
-    #   c_xxx＝最上面那五張卡（訂單張數、改單次數、三種來源各幾次）＋每月統計＋各線別（含我方修改的主要原因）
-    #   c_xxx_why＝「通路修改內容」「我方修改原因」兩張表；c_xxx_detail＝明細（一次改單一列，寫改了什麼）
-    for ch, name in (("shopee", "蝦皮"), ("momo", "MOMO")):
+    # 切換通路：蝦皮特選、MOMO（改單統計沒有 PChome：chstats.CHANNELS 只有這兩個，通路那一排也只有三顆）。版面跟酷澎同一種排法：
+    #   ① 改單概況（一句話）→ ② 改單來源與原因（上面三個來源各一張卡，下面通路修改內容／我方修改原因／系統自動下修原因各一欄）→ ③ 各線別 → ④ 明細資料
+    #   c_xxx＝切過去之後最上面：改單概況那句話＋三個來源各幾次；c_xxx_why＝下面那三欄（改了什麼、為什麼改）
+    assert pg.evaluate("[...document.querySelectorAll('#ch-tabs .ch-tab')].map(b => b.dataset.ch).join()") == "coupang,shopee,momo", "改單統計的通路變了（有 PChome 的話要加 c_pchome）"
+    CX = "#st-chbox"
+    for ch, name in (("shopee", "蝦皮"), ("momo", "MOMO ")):
         pg.mouse.move(*EDGE, steps=16); pg.wait_for_timeout(150)
         r.wheel(-pg.evaluate("scrollY"), step=90, pause=24)
         assert pg.evaluate("scrollY") == 0
         s.click(f"#ch-tabs .ch-tab[data-ch='{ch}']")
-        pg.wait_for_function("n => document.querySelector('#cx-src0').textContent === n + '修改' && !document.querySelector('#st-chbox').hidden "
-                             "&& document.querySelectorAll('#cx-events tbody tr').length > 3", arg="MOMO " if ch == "momo" else name, timeout=10000)
+        pg.wait_for_function("n => !document.querySelector('#st-chbox').hidden && document.querySelector('#cx-who .ptile .pt') && document.querySelector('#cx-who .ptile .pt').textContent.startsWith(n + '修改') "
+                             "&& document.querySelectorAll('#cx-why .rcol').length === 3 && document.querySelectorAll('#cx-events tbody tr').length > 3", arg=name, timeout=10000)
         pg.wait_for_timeout(700)
-        r.scroll_to("#cx-kpi", top=78, hover=EDGE)
-        s.move_to("#cx-kpi .kpi", nth=2); pg.wait_for_timeout(250); s.move_to("#cx-kpi .kpi", nth=3); pg.wait_for_timeout(250); s.move_to("#cx-kpi .kpi", nth=4)
-        r.mark(f"c_{ch}", focus=["#cx-kpi", "section:has(#cx-lines)"], cards=["#cx-kpi"], lines=["section:has(#cx-lines)"], monthly=["section:has(#cx-months)"])
+        heads = pg.evaluate("[...document.querySelectorAll('#st-chbox .qn')].map(q => q.textContent.trim() + ' ' + q.nextElementSibling.textContent.trim())")
+        assert heads == ["1 改單概況", "2 改單來源與原因", "3 各線別改單情形", "4 明細資料"], ("改單統計的大標變了", heads)
+        print(f"   {ch} ①:", txt("#cx-kpi"), "|", txt("#st-since"))
+        print(f"   {ch} ②:", pg.evaluate("[...document.querySelectorAll('#cx-who .ptile')].map(t => t.innerText.replace(/\\s+/g, ' ').trim())"),
+              pg.evaluate("[...document.querySelectorAll('#cx-why .rcol')].map(c => [...c.querySelectorAll('tr')].map(t => t.innerText.replace(/\\s+/g, ' ').trim()))"))
+        print(f"   {ch} ③:", pg.evaluate("[...document.querySelectorAll('#cx-lines tr')].map(t => t.innerText.replace(/\\s+/g, ' ').trim())"))
+        print(f"   {ch} ④ 每月:", pg.evaluate("[...document.querySelectorAll('#cx-months tr')].map(t => t.innerText.replace(/\\s+/g, ' ').trim())"), "|", txt("#cx-detail > summary"))
+        K, W = f"{CX} section:has(#cx-kpi)", f"{CX} section:has(#cx-who)"
+        r.scroll_to(K, top=78, hover=EDGE)
+        s.move_to("#cx-who .ptile", nth=0); pg.wait_for_timeout(250); s.move_to("#cx-who .ptile", nth=1); pg.wait_for_timeout(250); s.move_to("#cx-who .ptile", nth=2)
+        r.mark(f"c_{ch}", focus=[K, "#cx-who"], cards=["#cx-who"], say=[K], block=[K, W])
         pg.wait_for_timeout(500)
-        r.scroll_to("#st-chbox .bottom", top=78, hover=EDGE)
-        s.move_to("#cx-what tbody tr", nth=0); pg.wait_for_timeout(250); s.move_to("#cx-why tbody tr", nth=0)
-        r.mark(f"c_{ch}_why", focus=["#st-chbox .bottom"], what=["section:has(#cx-what)"], why=["section:has(#cx-why)"])
-        pg.wait_for_timeout(500)
-        r.scroll_to("#cx-detail", top=78, hover=EDGE)
-        s.move_to("#cx-events tbody tr td:nth-child(7)", nth=1)
-        r.mark(f"c_{ch}_detail", focus=["#cx-detail"])
+        r.scroll_to(W, top=78, hover=EDGE)
+        s.move_to("#cx-why .rcol:nth-child(1) tbody tr", nth=0); pg.wait_for_timeout(250); s.move_to("#cx-why .rcol:nth-child(2) tbody tr", nth=0)
+        r.mark(f"c_{ch}_why", focus=["#cx-why"], what=["#cx-why .rcol:nth-child(1)"], why=["#cx-why .rcol:nth-child(2)"], auto=["#cx-why .rcol:nth-child(3)"], who=["#cx-who"], block=[W],
+               lines=[f"{CX} section:has(#cx-lines)"])
         pg.wait_for_timeout(700)
     return s.save("stats")
 
@@ -233,6 +303,32 @@ def rec_survey(r, info):
                          "&& document.querySelector('#lines').innerText.includes('已填 3 項')", timeout=8000)
     s.move_to("#state", dx=1.5, dy=.8); pg.wait_for_timeout(300)                # 游標停在「已儲存」右邊，不要蓋到字
     r.mark("q_saved", focus=[Q(1), Q(2), Q(3), ".bar"], bar=[".bar"], line=["#line-box"], asked=[Q(1), Q(2), Q(3)])
+    pg.wait_for_timeout(800)
+
+    # 填寫結果總表（/survey/result，2026-11-23 版新增，僅管理員）：一題一列、四個線別並排，各線別答案不一樣的那一列有底色。
+    # 寶僑、紙品、潔品那三份是 seed_survey 事先替同事填的；瑪氏那一份（另一位同事）留到這裡才送，原因寫在 seed_survey.py 開頭。
+    if info.get("survey_late"):
+        info["survey_late"]()
+    r.go("/survey/result", "#result tbody tr.step"); pg.wait_for_timeout(700)
+    who = pg.evaluate("[...document.querySelectorAll('#result thead th')].map(t => t.innerText.replace(/\\s+/g, ' ').trim())")
+    assert len(who) == 6 and all("尚無人填寫" not in w for w in who), ("總表有線別沒人填", who)
+    assert pg.locator("#result tbody tr.differ").count() == 6 and pg.locator("#result .none").count() > 0, "「答案不一致」的列數跟 seed_survey 編的不一樣"
+    print("   問卷總表:", who)
+    for row in pg.evaluate("[...document.querySelectorAll('#result tbody tr')].map(t => (t.className.trim() ? '[' + t.className.trim() + '] ' : '') + [...t.cells].map(c => c.innerText.replace(/\\s+/g, ' ').trim()).join(' | '))"):
+        print("     ", row)
+    HEAD = ["#result thead th:first-child", "#result thead th:last-child"]        # 表頭黏在上面的是每一格（th），不是 thead：表格捲下去之後 thead 自己在畫面外
+    pg.mouse.move(760, 430, steps=14); pg.wait_for_timeout(200)
+    s.move_to("#result tbody tr:nth-child(2) td:nth-child(4)"); pg.wait_for_timeout(250); s.move_to("#result tbody tr:nth-child(4) td:nth-child(3)")
+    r.mark("q_result", focus=[".tw"], head=HEAD, step1=[f"#result tbody tr:nth-child({i})" for i in (1, 2, 3, 4, 5)], differ=["#result tbody tr.differ"],
+           bar=[".wrap > .bar"], title=["header .in"])
+    pg.wait_for_timeout(600)
+    # 表格自己會捲（表頭黏在上面）：往下捲到步驟 3「待產 EIP 採購單」，這一步各線別答得最不一樣（下採單位、業務怎麼改下採、怎麼分檔）
+    STEP3 = "#result tbody tr:nth-child(10)"
+    assert "步驟 3" in pg.inner_text(STEP3)
+    th = pg.locator("#result thead").bounding_box()
+    r.scroll_to(STEP3, top=th["y"] + th["height"] + 2, hover=(760, 430))
+    s.move_to("#result tbody tr:nth-child(11) td:nth-child(3)"); pg.wait_for_timeout(250); s.move_to("#result tbody tr:nth-child(13) td:nth-child(4)")
+    r.mark("q_result_2", focus=[".tw"], head=HEAD, step3=[f"#result tbody tr:nth-child({i})" for i in (10, 11, 12, 13, 14, 15)])
     pg.wait_for_timeout(800)
     return s.save("survey")
 

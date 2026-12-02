@@ -1,9 +1,9 @@
 """錄四段：portal（首頁總覽）、stats（記一輪處理完成 → 改單統計 → 切換通路看蝦皮特選、MOMO）、
-guide（這一步怎麼做、歷程、手冊、講義、快到貨）、survey（通路作業問卷）。
+guide（這一步怎麼做、歷程、手冊、講義、快到貨）、survey（通路作業問卷 → 填寫結果總表）。
 用法：python rec_portal.py            全部錄
       python rec_portal.py --seed     只灌資料、印出首頁和改單統計的數字（不開瀏覽器）
       python rec_portal.py survey     只錄某一段（portal／stats／guide／survey，可以給好幾個）
-假資料：酷澎在 seed_portal.py，蝦皮特選、MOMO 在 seed_channels.py。
+假資料：酷澎在 seed_portal.py，蝦皮特選、MOMO 在 seed_channels.py，PChome 在 seed_pchome.py，問卷四個線別的答案在 seed_survey.py。
 """
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -59,6 +59,9 @@ def numbers(s, info):
         print("  我方修改原因:", [(x["name"], x["count"], x["cut"]) for x in cs["reasons"]])
         for e in cs["events"]:
             print("  明細:", e["at"], e["order"], e["date"], "、".join(e["lines"]), e["sku"], "|", e["src"], "|", e["what"], "|", "、".join(e["reasons"]), e["cut"] or "", e["who"])
+    sv = tc.get("/api/survey/all").get_json().get("people") or []
+    print("\n== 通路作業問卷 ==", [(p["line"], p["user"], p["updated_at"][:16], f"{len(p['answers'])} 項") for p in sv],
+          "（瑪氏那一份留到錄影時才送，見 seed_survey.py）" if info.get("survey_late") else "")
     o = tc.get("/api/orders?page_size=10").get_json()
     print("\n  訂單品項數:", o["total"], o["summary"])
     return d, st

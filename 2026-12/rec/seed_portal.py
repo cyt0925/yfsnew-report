@@ -6,7 +6,8 @@
 所以歷程、建檔日、修改紀錄的時間都是系統自己寫的，不用直接改資料庫。灌完把時鐘換回來。
 
 酷澎的部分在這個檔；蝦皮特選、MOMO 的訂單和改單（通路修改、我方修改、系統自動下修）在 seed_channels.py，
-這裡一天一天叫它（chan.run）。
+PChome 的訂單在 seed_pchome.py（2026-12-01 版首頁的 PChome 卡片接上數字），通路作業問卷四個線別的答案在 seed_survey.py，
+這裡一天一天叫它們（chan.run、pch.run、surv.run）。
 """
 import datetime as dt, io, os, random
 
@@ -44,6 +45,7 @@ LINE_SEQ = ['寶僑', '瑪氏', '寶僑', 'CPG-紙品', '瑪氏', '寶僑', 'CPG
 N_NEW = [3, 2, 4, 1, 3, 2, 5, 2, 3, 1, 4, 2, 3, 2, 4, 1, 3, 2, 3, 3, 3]
 WHS = ["TAO1", "TAO1", "TAO3", "TAO5", "TAO5", "TAO6", "TXRC8"]
 GROUP = {"寶僑": "寶僑", "瑪氏": "瑪氏", "CPG-紙品": "紙潔", "CPG-潔品": "紙潔"}
+DAYS_BACK = 19          # 從幾個工作天前開始演（seed_channels 的劇本最早寫到 -19）
 
 # 每張有改的 PO 要記哪幾輪：(階段, 做了什麼, 主因, 誰改的 c＝酷澎匯入／m＝我方手動, 說明)
 PLAN = {
@@ -88,13 +90,16 @@ def build(s, verbose=True):
     hol = due._holidays()
     is_work = lambda d: due._is_work(d, hol)      # noqa: E731
 
-    # 工作天清單：四個星期前到兩個多星期後；T＝今天（今天不是工作天就取之前最近的一天）
-    WD, d = [], today - dt.timedelta(days=28)
+    # 工作天清單：往前 19 個工作天到兩個多星期後；T＝今天（今天不是工作天就取之前最近的一天），固定是第 19 個。
+    # 原本是「今天往前 28 個日曆天」：那一段有沒有國定假日會讓工作天差一天（2026-11-23 錄的那次有 10/26 補假，20 天；12/2 再錄變 21 天），
+    # 多一天就多三張 PO，改單統計的張數跟著變。固定天數之後 PO 56 張、各線別的張數不會因為哪一天錄而變。
+    WD, d = [], today - dt.timedelta(days=45)
     while d <= today + dt.timedelta(days=24):
         if is_work(d):
             WD.append(d)
         d += dt.timedelta(days=1)
-    T = max(i for i, x in enumerate(WD) if x <= today)
+    WD = WD[max(i for i, x in enumerate(WD) if x <= today) - DAYS_BACK:]
+    T = DAYS_BACK
     idx_of = lambda day: max(i for i, x in enumerate(WD) if x <= day)      # noqa: E731
 
     class Clock:
@@ -278,6 +283,9 @@ def build(s, verbose=True):
     # ---------------------------------------------------------- 蝦皮特選、MOMO（劇本在 seed_channels.py）
     import seed_channels
     chan = seed_channels.Channels(app, db, ck, WD, T, {"alice": alice, "zhen": zhen}, today_at, verbose)
+    import seed_pchome, seed_survey
+    pch = seed_pchome.PChome(app, db, ck, WD, T, {"alice": alice, "zhen": zhen}, today_at, verbose)
+    surv = seed_survey.Survey(app, db, ck, WD, T, jerry, verbose)
 
     # ---------------------------------------------------------- 一天一天演
     n_rounds = 0
@@ -313,6 +321,8 @@ def build(s, verbose=True):
                           content_type="multipart/form-data"), "mars products")
         if not is_today:
             chan.run(k)                                                    # 蝦皮特選、MOMO 這一天的事（今天的分三段，排在下面）
+            pch.run(k)                                                     # PChome 這一天的事（今天的分兩段）
+            surv.run(k)                                                    # 通路作業問卷：同事填的那幾份
 
         # 上午：我方手動改（今天要記那幾輪的）
         tm(0.12, 10, rng.randint(5, 30))
@@ -363,6 +373,7 @@ def build(s, verbose=True):
         if is_today:
             # 今天的後半段：各系統各做一點事（首頁「最近操作紀錄」才看得到不同系統）
             chan.run(k, "am")                                              # MOMO 回填 EIP 單號；蝦皮重傳昨天那份、數量有變 → 差異待確認；填一筆缺貨
+            pch.run(k, "am")                                               # 0.24：PChome 潔品產 EIP 採購單
             today_at(0.42)
             for p in due_rounds:
                 stage, kinds, reasons, src, note = p["plan"].pop(0)
@@ -372,6 +383,7 @@ def build(s, verbose=True):
                 ok(zhen.post("/api/pos/review", json={"po_numbers": [p["no"] for p in handled]}), "review")
             today_at(0.50); move_date_manual(alice, afters[2], wh="TAO5" if afters[2]["wh"] != "TAO5" else "TAO3")
             chan.run(k, "momo_new")                                        # 0.58：MOMO 今天新進兩張
+            pch.run(k, "new")                                              # 0.62：PChome 今天新進寶僑 5 品
             today_at(0.66)
             try:                                                           # 採購表轉換（repo 裡的假通知單）
                 fp = os.path.join(OMS, "samples", "purchase", "fake", "假_永豐Mars採購單(箱單位)-GUM糖_TAO3_13000000900002.xlsx")
@@ -401,10 +413,13 @@ def build(s, verbose=True):
         print("   [注意] 還有沒演到的輪：", left)
     if chan.fail:
         print(f"   [注意] 蝦皮特選／MOMO 有 {chan.fail} 個動作沒成功，上面有列")
-    # 改單統計要看的期間（照到貨月份算）：從十月起；有 PO 下個月才到貨（月底灌的時候）就把結束月份往後拉，灌的每一張才都算得到
-    this = today.isoformat()[:7]
+    if pch.fail or surv.fail:
+        print(f"   [注意] PChome 有 {pch.fail} 個動作、問卷有 {surv.fail} 個動作沒成功，上面有列")
+    # 改單統計要看的期間（照到貨月份算）：從灌的資料最早到貨的那個月（酷澎的 PO、蝦皮特選和 MOMO 的訂單都看）到最晚到貨的那個月，
+    # 灌的每一張才都算得到。原本起始寫死十月，十二月再錄的時候十月已經沒有資料了。
+    months = [p["dd"].isoformat()[:7] for p in pos if p["born"]] + [o["date"][:7] for o in chan.shp.values()] + [o["date"].isoformat()[:7] for o in chan.mm.values()]
     info = {"today": today, "live": live["no"], "after": [p["no"] for p in afters], "stuck": stuck["no"], "rounds": n_rounds, "pos": len(pos),
-            "period": (min("2026-10", this), max([this] + [p["dd"].isoformat()[:7] for p in pos if p["born"]]))}
+            "period": (min(months), max(months)), "survey_late": surv.late()}
     if verbose:
         print("seed:", info)
     return info
