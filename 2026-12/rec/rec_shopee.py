@@ -2,8 +2,9 @@
     匯入訂單 → 比對差異 → 產出採購單 → 回填單號 → 核對缺貨（產拋單檔）→ 通知蝦皮、在蝦皮採購單 PDF 上畫缺貨
 用法：python rec_shopee.py            → deck/rec/shopee.json、deck/img/shopee_pdf_before.png、shopee_pdf_after.png
      DBG=1 python rec_shopee.py      → 每個 mark 另外拍一張到 rec/dbg_shopee/（不進錄影）
-全部是假資料：單號、數量、料號都是編的；品名用市面上買得到的品牌。做法照 test_shopee.py／test_master_ui.py【6e】。"""
-import io, os, re, shutil, sys
+全部是假資料：單號、數量、料號都是編的；品名用市面上買得到的品牌。做法照 test_shopee.py／test_master_ui.py【6e】。
+假資料的日期照執行當天推（2026-12-02 改，見「假資料」開頭的說明），哪一天重錄都可以。"""
+import datetime as _dt, io, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from rec_common import Session, DECK                                   # noqa: E402
@@ -15,10 +16,30 @@ if DBG:
     shutil.rmtree(DBG, ignore_errors=True); os.makedirs(DBG)
 
 # ── 假資料 ────────────────────────────────────────────────────────────────
-PR_A1, PR_A2 = "PRTWCOTWA202611160001", "PRTWCOTWA202611160002"       # 紙潔、還沒成 PO → 供應商直送 → EIP 採購單
-PR_B, PO_B, IN_B = "PRTWCOTWA202611130007", "POTWCTWA26111300B", "INTWA0002611130021"   # 寶僑、已成 PO、有入庫單號 → 竹運出貨 → 拋單檔
-EIP_PO = "PO202611160"
-D_A, D_B = "2026-11-20", "2026-11-19"
+# 日期全部照「執行當天」推（2026-12-02 改；原本寫死 2026-11-13～11-20。清單預設只顯示今天往前 7 天到貨的單，寫死的日期過一週就錄不到）。
+# 故事的時間軸：紙潔兩張是今天早上才開的 PR、今天之後第 3 個工作天到貨；寶僑那張是前兩個工作天開的 PR、前一個工作天成 PO，今天之後第 2 個工作天到貨。
+#   今天處理：蝦皮採購單下載檔、EIP 採購單號、竹運的兩份庫存檔，檔名和單號裡的日期都是今天。
+# 竹運各批的效期寫成「寶僑那張的到貨日＋幾天」：允收門檻是照到貨日算的，這樣哪一天重錄，歐蕾那批都是效期不足。
+TODAY = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))).date()      # 系統的「今天」是台灣時間（db.today），這裡用同一個算法
+
+
+def workday(n, start=None):
+    """從 start（預設今天）往後（n > 0）或往前（n < 0）數第 n 個工作天。只跳過六日，不看國定假日。"""
+    d, step = start or TODAY, _dt.timedelta(days=1 if n > 0 else -1)
+    for _ in range(abs(n)):
+        d += step
+        while d.weekday() >= 5:
+            d += step
+    return d
+
+
+DAY_A, DAY_B = workday(3), workday(2)                                   # 到貨日：紙潔兩張、寶僑那張
+DAY_PR_B, DAY_PO_B = workday(-2), workday(-1)                           # 寶僑那張：PR 開單日、成 PO 的日子
+PR_A1, PR_A2 = f"PRTWCOTWA{TODAY:%Y%m%d}0001", f"PRTWCOTWA{TODAY:%Y%m%d}0002"       # 紙潔、還沒成 PO → 供應商直送 → EIP 採購單
+PR_B, PO_B, IN_B = f"PRTWCOTWA{DAY_PR_B:%Y%m%d}0007", f"POTWCTWA{DAY_PR_B:%y%m%d}00B", f"INTWA000{DAY_PR_B:%y%m%d}0021"   # 寶僑、已成 PO、有入庫單號 → 竹運出貨 → 拋單檔
+EIP_PO = f"PO{TODAY:%Y%m%d}0"
+D_A, D_B = DAY_A.isoformat(), DAY_B.isoformat()
+lot = lambda days: f"{DAY_B + _dt.timedelta(days=days):%Y%m%d}"         # noqa: E731  寶僑那張的到貨日＋幾天
 #        蝦皮 SKU ID,             Supplier SKU ID,        品名,                                      數量, Selling Type
 A1 = [("28800116501_1001", "1022248_CNN", "五月花 厚棒抽取式衛生紙 110抽x12包", 240, "Pcs"),
       ("28800116502_1002", "1031507_CNN", "得意 連續抽取式花紋衛生紙 100抽x10包", 120, "Pcs"),
@@ -46,8 +67,8 @@ def purchase_xlsx(path, first_qty):
             if pr == PR_A1 and k == 0:
                 qty = first_qty
             r = dict.fromkeys(PO_HDR)
-            r.update({"PR ID": pr, "PO ID": po, "Is Jit": "No", "Warehouse": "TWA", "PR Creation Date": "2026-11-13 10:20" if po else "2026-11-16 09:12",
-                      "PO Creation Date": "2026-11-14 15:02" if po else None, "Expected Delivery Time": date, "Shopee SKU ID": sku, "Supplier SKU ID": sup,
+            r.update({"PR ID": pr, "PO ID": po, "Is Jit": "No", "Warehouse": "TWA", "PR Creation Date": f"{DAY_PR_B} 10:20" if po else f"{TODAY} 09:12",
+                      "PO Creation Date": f"{DAY_PO_B} 15:02" if po else None, "Expected Delivery Time": date, "Shopee SKU ID": sku, "Supplier SKU ID": sup,
                       "Shopee SKU Name": name, "Shopee Requested Qty (unit)": str(qty), "Shopee Requested Qty (pcs)": str(qty), "Unit Name": "Pieces",
                       "Tax %": "5", "Brand": "NON-BRAND", "EAN / UPC": sup.split("_")[0], "MOQ": "1", "Sourcing Status": "Available",
                       "Selling Type": st, "Inbound ID": inb})
@@ -89,22 +110,24 @@ def ec_xls(path):
     wb = xlwt.Workbook(); sh = wb.add_sheet("全商品")
     for j, h in enumerate(["結餘日期", "料號", "單位", "品名", "EC可用量"]):
         sh.write(0, j, h)
-    for i, row in enumerate([("2026/11/16", "4900000100017", "包", B[0][2], 320), ("2026/11/16", "4900000100024", "包", B[1][2], 84),
-                             ("2026/11/16", "4900000100031", "瓶", B[2][2], 60), ("2026/11/16", "4900000100048", "瓶", "飛柔 去屑洗髮乳 750ml", 212)], start=1):
+    day = f"{TODAY:%Y/%m/%d}"
+    for i, row in enumerate([(day, "4900000100017", "包", B[0][2], 320), (day, "4900000100024", "包", B[1][2], 84),
+                             (day, "4900000100031", "瓶", B[2][2], 60), (day, "4900000100048", "瓶", "飛柔 去屑洗髮乳 750ml", 212)], start=1):
         for j, v in enumerate(row):
             sh.write(i, j, v)
     wb.save(path); return path
 
 
 def lots_xlsx(path):
-    """竹運庫存效期表：歐蕾那批 2027-06-30 到期，到貨日 11/19 ＋ 1095×1/3 ＝ 2027-11-19 才允收 → 效期不足。"""
+    """竹運庫存效期表：歐蕾那批到貨日＋223 天到期，到貨日＋1095×1/3（＝365 天）才允收 → 效期不足。其他批都在到貨日＋680 天以後。
+    每一列最後兩個數字：效期＝到貨日＋幾天；製造日期＝效期－商品年限 1095 天。"""
     wb = openpyxl.Workbook(); ws = wb.active; ws.title = "sheet1"
     ws.append(["儲區", "客戶品號", "儲位", "可出貨量", "庫存量", "效期", "製造日期"])
-    for row in (("良品區", "4900000100017C", "A-01-03", 200, 200, "20290315", "20260316"), ("良品區", "4900000100017C", "A-01-04", 120, 120, "20290402", "20260403"),
-                ("良品區", "4900000100024C", "B-02-11", 84, 84, "20280930", "20251001"),
-                ("良品區", "4900000100031P", "C-05-02", 60, 60, "20270630", "20240630"),
-                ("良品區", "4900000100048P", "C-06-07", 212, 212, "20290110", "20260111")):
-        ws.append(list(row))
+    for area, code, loc, qty, days in (("良品區", "4900000100017C", "A-01-03", 200, 847), ("良品區", "4900000100017C", "A-01-04", 120, 865),
+                                       ("良品區", "4900000100024C", "B-02-11", 84, 681),
+                                       ("良品區", "4900000100031P", "C-05-02", 60, 223),
+                                       ("良品區", "4900000100048P", "C-06-07", 212, 783)):
+        ws.append([area, code, loc, qty, qty, lot(days), lot(days - 1095)])
     wb.save(path); return path
 
 
@@ -163,9 +186,9 @@ def render(pdf, png):
 
 
 F = lambda n: os.path.join(FILES, n)                                    # noqa: E731
-f_po1 = purchase_xlsx(F("PurchaseOrder_20261116.xlsx"), QTY_OLD)
-f_po2 = purchase_xlsx(F("PurchaseOrder_20261116(1).xlsx"), QTY_NEW)
-f_ec, f_lots = ec_xls(F("全商品_20261116.xls")), lots_xlsx(F("竹運庫存效期表_1116.xlsx"))
+f_po1 = purchase_xlsx(F(f"PurchaseOrder_{TODAY:%Y%m%d}.xlsx"), QTY_OLD)
+f_po2 = purchase_xlsx(F(f"PurchaseOrder_{TODAY:%Y%m%d}(1).xlsx"), QTY_NEW)
+f_ec, f_lots = ec_xls(F(f"全商品_{TODAY:%Y%m%d}.xls")), lots_xlsx(F(f"竹運庫存效期表_{TODAY:%m%d}.xlsx"))
 f_pdf = po_pdf(F(f"678050_{PO_B}_PO.pdf"))
 f_pg = price_xlsx(F("PG價格本整合.xlsx"), "價格本整合", [("4900000100017C", "包", B[0][2], 4), ("4900000100024C", "包", B[1][2], 12), ("4900000100031P", "瓶", B[2][2], 24),
                                                         ("4900000100048P", "瓶", "飛柔 去屑洗髮乳 750ml", 12)])

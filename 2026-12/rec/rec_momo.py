@@ -9,10 +9,12 @@
 排在 s4_done 之後、s5_drop 之前（跟畫面上格子的順序一樣）。
 2026-11-18.10 版重錄：竹運出貨的效期門檻預設改成「同蝦皮特選」，-1003 第二品那批不合格的效期跟著調（見 ZY_LOTS 上面的說明）；
 竹運出貨的短出也要畫入庫通知單，所以 -1003 產完拋單檔就進「待畫入庫通知單」，s6_list、s6_done 那一格是兩張（這段只丟 -1001 的通知單，-1003 留著）。
+2026-12-02 版（2026-12-02 重錄）：假資料的日期改成照執行當天推（見「假資料」開頭的說明），哪一天重錄都可以；
+待產拋單檔產出之後畫面不會自己往回捲了，z_done 之前補捲一下（見那一段的說明）。
 用法：python rec_momo.py          錄影
       python rec_momo.py --dry    只用 API 跑一遍流程、印出每一步結果（不開瀏覽器，用來確認假資料走得通）
 """
-import io, json, os, re, sys, zipfile
+import datetime as _dt, io, json, os, re, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -26,37 +28,60 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 DRY = "--dry" in sys.argv
 
 # ── 假資料 ───────────────────────────────────────────────────────────────────
-ARRIVE, BUY_DAY = "2026/11/20", "2026/11/13"
-NO_A, NO_B, NO_C = "26111358-1001", "26111358-1002", "26111358-1003"
-PO_A, PO_B = "PO202611168", "PO202611169"
+# 日期全部照「執行當天」推（2026-12-02 改；原本寫死 2026-11-13～11-20，過了就不合理：上傳日晚於到貨日）。
+# 故事的時間軸：今天往前第 3 個工作天 MOMO 下單（採購日，入庫單號開頭就是這一天）→ 今天處理（EIP 單號、竹運庫存檔、入庫通知單列印日都是今天）
+#   → 今天之後第 2 個工作天到貨（入庫預定日期）；勇信配送明細表的指送日期是到貨日的前一個工作天。
+# 效期類的日期（MOMO 入庫最低有效期限、竹運各批效期與製造日、勇信印的效期）一律寫成「到貨日＋幾天」，
+#   效期門檻是照到貨日算的，這樣哪一天重錄，待產拋單檔那三品的結果都一樣（OK／效期不足 24／庫存不足 18）。
+TODAY = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))).date()      # 系統的「今天」是台灣時間（db.today），這裡用同一個算法
+
+
+def workday(n, start=None):
+    """從 start（預設今天）往後（n > 0）或往前（n < 0）數第 n 個工作天。只跳過六日，不看國定假日。"""
+    d, step = start or TODAY, _dt.timedelta(days=1 if n > 0 else -1)
+    for _ in range(abs(n)):
+        d += step
+        while d.weekday() >= 5:
+            d += step
+    return d
+
+
+D_ARRIVE, D_BUY = workday(2), workday(-3)
+D_YX = workday(-1, D_ARRIVE)                                               # 勇信配送明細表的指送日期
+after = lambda days, fmt="%Y/%m/%d": f"{D_ARRIVE + _dt.timedelta(days=days):{fmt}}"   # noqa: E731  到貨日＋幾天
+ARRIVE, BUY_DAY = f"{D_ARRIVE:%Y/%m/%d}", f"{D_BUY:%Y/%m/%d}"
+NO_A, NO_B, NO_C = (f"{D_BUY:%y%m%d}58-{n}" for n in (1001, 1002, 1003))
+PO_A, PO_B = f"PO{TODAY:%Y%m%d}8", f"PO{TODAY:%Y%m%d}9"
+MIN540, MIN730 = after(240), after(365)                                   # MOMO 的入庫最低有效期限（保存天數 540／730 的品項）
 # (商品編號, 單品編號, MOMO 品名, 數量(盒), 商品原廠編號, 保存天數, 入庫最低有效期限)
-A_ITEMS = [("13800101", "001", "【喵愛餡】貓點心 化毛配方 60g（12入/盒）", 48, "M69072565_QMN", "540", "2027/07/18"),
-           ("13800102", "001", "【喵喵鮮】貓餐包 鮪魚 70g（24入/盒）", 96, "M80676511_QMN", "730", "2027/11/20"),
-           ("13800103", "001", "【喵愛餡】貓點心 潔牙配方 60g（12入/盒）", 36, "M69072570_QMN", "540", "2027/07/18"),
-           ("13800104", "001", "【喵喵鮮】貓餐包 雞肉 70g（24入/盒）", 48, "M80676520_QMN", "730", "2027/11/20")]
-B_ITEMS = [("13800201", "001", "【汪汪嚴選】狗點心 主廚牛肉 4入（12入/盒）", 24, "M66238912_QMN", "730", "2027/11/20"),
-           ("13800202", "001", "【汪汪嚴選】狗點心 潔牙骨 4入（12入/盒）", 60, "M66238920_QMN", "730", "2027/11/20")]
+A_ITEMS = [("13800101", "001", "【喵愛餡】貓點心 化毛配方 60g（12入/盒）", 48, "M69072565_QMN", "540", MIN540),
+           ("13800102", "001", "【喵喵鮮】貓餐包 鮪魚 70g（24入/盒）", 96, "M80676511_QMN", "730", MIN730),
+           ("13800103", "001", "【喵愛餡】貓點心 潔牙配方 60g（12入/盒）", 36, "M69072570_QMN", "540", MIN540),
+           ("13800104", "001", "【喵喵鮮】貓餐包 雞肉 70g（24入/盒）", 48, "M80676520_QMN", "730", MIN730)]
+B_ITEMS = [("13800201", "001", "【汪汪嚴選】狗點心 主廚牛肉 4入（12入/盒）", 24, "M66238912_QMN", "730", MIN730),
+           ("13800202", "001", "【汪汪嚴選】狗點心 潔牙骨 4入（12入/盒）", 60, "M66238920_QMN", "730", MIN730)]
 # 竹運出貨的那張：三個組合品（料號 AAA 開頭＝在竹運倉組好的，系統一律竹運出貨）。單位代碼 T＝組
-C_ITEMS = [("13800301", "001", "【喵喵鮮】貓餐包 綜合口味（6包/組）", 24, "AAAP260301_TNN", "730", "2027/11/20"),
-           ("13800302", "001", "【喵愛餡】貓點心 化毛＋潔牙（2包/組）", 36, "AAAP260302_TNN", "540", "2027/07/18"),
-           ("13800303", "001", "【汪汪嚴選】狗點心 主廚牛肉（3袋/組）", 48, "AAAP260303_TNN", "730", "2027/11/20")]
-# 竹運庫存（假的）。EC 即時庫存：(料號, 單位, 品名, EC可用量)；庫存效期表：(客戶品號＝料號＋單位代碼, 儲位, 可出貨量, 效期, 製造日期)
+C_ITEMS = [("13800301", "001", "【喵喵鮮】貓餐包 綜合口味（6包/組）", 24, "AAAP260301_TNN", "730", MIN730),
+           ("13800302", "001", "【喵愛餡】貓點心 化毛＋潔牙（2包/組）", 36, "AAAP260302_TNN", "540", MIN540),
+           ("13800303", "001", "【汪汪嚴選】狗點心 主廚牛肉（3袋/組）", 48, "AAAP260303_TNN", "730", MIN730)]
+# 竹運庫存（假的）。EC 即時庫存：(料號, 單位, 品名, EC可用量)；庫存效期表：(客戶品號＝料號＋單位代碼, 儲位, 可出貨量, 效期＝到貨日＋幾天, 商品年限)，製造日期＝效期－商品年限
 #   -301 要 24：EC 60、效期合格 60 → 全出
-#   -302 要 36：EC 50；兩批，30 組 2027/04/30 到期（不合格）、12 組 2028/02/28（合格）→ 出 12、效期不足 24
-#     效期門檻 2026-11-18 版起預設「同蝦皮特選」：到貨日 11/20 ＋ 保存天數 540 × 1/3 ＝ 2027/05/19（-301、-303 是 730 × 1/3 ＝ 2027/07/21）。
-#     原本那批是 2027/05/31，舊版拿 MOMO 的入庫最低有效期限 2027/07/18 比；改成 2027/04/30，新舊兩種門檻都不合格。
+#   -302 要 36：EC 50；兩批，30 組到貨日＋161 天到期（不合格）、12 組到貨日＋465 天（合格）→ 出 12、效期不足 24
+#     效期門檻 2026-11-18 版起預設「同蝦皮特選」：到貨日＋保存天數 540 × 1/3 ＝ 到貨日＋180 天（-301、-303 是 730 × 1/3 ＝ 到貨日＋243 天）。
+#     不合格那批（＋161 天）比這個門檻早、也比 MOMO 的入庫最低有效期限（＋240 天）早，兩種門檻都不合格。
 #   -303 要 48：EC 只有 30 → 出 30、庫存不足 18
 ZY_EC = [("AAAP260301", "組", "喵喵鮮 貓餐包 綜合口味 6包組", 60), ("AAAP260302", "組", "喵愛餡 貓點心 化毛＋潔牙 2包組", 50),
          ("AAAP260303", "組", "汪汪嚴選 狗點心 主廚牛肉 3袋組", 30), ("0199001", "箱", "【示範】抽取式衛生紙 100抽x72包", 140), ("0199002", "包", "【示範】廚房紙巾 60抽x6捲", 96)]
-ZY_LOTS = [("AAAP260301T", "K-01-02", 60, "20280930", "20261001"),
-           ("AAAP260302T", "K-01-05", 30, "20270430", "20251106"), ("AAAP260302T", "K-01-06", 12, "20280228", "20260906"),
-           ("AAAP260303T", "K-02-01", 30, "20281015", "20261016"),
-           ("0199001R", "P-11-03", 140, "20291031", "20261101"), ("0199002C", "P-12-08", 96, "20290915", "20260916")]
+ZY_LOTS = [(code, loc, qty, after(days, "%Y%m%d"), after(days - life, "%Y%m%d")) for code, loc, qty, days, life in [
+           ("AAAP260301T", "K-01-02", 60, 680, 730),
+           ("AAAP260302T", "K-01-05", 30, 161, 540), ("AAAP260302T", "K-01-06", 12, 465, 540),
+           ("AAAP260303T", "K-02-01", 30, 695, 730),
+           ("0199001R", "P-11-03", 140, 1076, 1095), ("0199002C", "P-12-08", 96, 1030, 1095)]]
 B_QTY_NEW = 36                                   # 第二站：MOMO 把主廚牛肉從 24 盒改成 36 盒
-# 勇信實際出的箱數與效期：(瑪氏貨號, 箱數, 效期)。A 的潔牙配方（69072570）沒印＝沒出；鮪魚訂 4 箱只出 3 箱
-YX_A = [("69072565", 4, "2028/03/11"), ("80676511", 3, "2028/08/20"), ("80676520", 2, "2028/09/02")]
-YX_B = [("66238912", 3, "2028/07/15"), ("66238920", 5, "2028/06/30")]
-EXP_A = {"13800101": "2028/03/11", "13800102": "2028/08/20", "13800103": "", "13800104": "2028/09/02"}   # 入庫通知單上印的商品有效日期
+# 勇信實際出的箱數與效期：(瑪氏貨號, 箱數, 效期＝到貨日＋幾天，都晚於 MOMO 的入庫最低有效期限)。A 的潔牙配方（69072570）沒印＝沒出；鮪魚訂 4 箱只出 3 箱
+YX_A = [("69072565", 4, after(477)), ("80676511", 3, after(639)), ("80676520", 2, after(652))]
+YX_B = [("66238912", 3, after(603)), ("66238920", 5, after(588))]
+EXP_A = {"13800101": YX_A[0][2], "13800102": YX_A[1][2], "13800103": "", "13800104": YX_A[2][2]}   # 入庫通知單上印的商品有效日期
 
 HDR = ["項次", "倉別", "到倉日", "採購日", "入庫單號", "入庫預定日期", "確認日期", "採購總量", "延遲訊息", "momo採購備註", "原入庫單號", "列印狀態",
        "課別", "配送溫層", "請採單號", "商品編號", "商品名稱", "單品編號", "單品詳細", "保存天數", "商品有效日期", "入庫最低有效期限", "採購數量",
@@ -104,7 +129,7 @@ def ec_xls(path):
     for j, h in enumerate(["結餘日期", "料號", "單位", "品名", "EC可用量"]):
         sh.write(0, j, h)
     for i, row in enumerate(ZY_EC, start=1):
-        for j, v in enumerate(("2026/11/18",) + row):
+        for j, v in enumerate((f"{TODAY:%Y/%m/%d}",) + row):
             sh.write(i, j, v)
     wb.save(path); return path
 
@@ -135,7 +160,7 @@ def yx_pdf(path, pages):
     """假的勇信配送明細表（文字排法照 test_momo.yx_pdf）：pages = [(EIP 單號, 倉, [(瑪氏貨號, 箱數, 效期)])]。"""
     doc = pymupdf.open()
     for eip, wh, items in pages:
-        lines = ["桃園市觀音區", "BMS100230-示範商店-momo", "出貨廠商名稱：A5888-示範瑪氏供應商（假資料）", "指送日期：2026/11/19",
+        lines = ["桃園市觀音區", "BMS100230-示範商店-momo", "出貨廠商名稱：A5888-示範瑪氏供應商（假資料）", f"指送日期：{D_YX:%Y/%m/%d}",
                  "配 送 明 細 表(預排鮮度)", "產品編號", "產品名稱", "入數", "配送數量", f"收貨單號：{eip}-momo-{wh}"]
         for n, (code, q, exp) in enumerate(items, start=1):
             lines += [f"58880{code}", str(n), f"假品名 {code} 1:12:1", f"{q}C  ", "625D1TAP01", exp]
@@ -162,7 +187,7 @@ def notice_pdf(path, no, wh, items, exps):
     T(63, 84, f"通知單號: {no}", 10); T(300, 84, f"入庫倉別: momo-{wh}", 10)
     T(63, 102, f"採購日期: {BUY_DAY}"); T(300, 102, f"入庫預定日期: {ARRIVE}")
     T(63, 118, "供應商: 示範供應商（假資料）"); T(300, 118, "配送溫層: 常溫　　課別: 寵物用品")
-    T(63, 134, "列印日期: 2026/11/18 15:20"); T(300, 134, "頁次: 1 / 1")
+    T(63, 134, f"列印日期: {TODAY:%Y/%m/%d} 09:10"); T(300, 134, "頁次: 1 / 1")
     xs = [43.5, 109.3, 135.6, 188.3, 254.1, 301.5, 348.8, 383.0, 417.3, 443.6, 469.9, 483.1, 496.2, 509.4, 551.5]
     heads = ["商品編碼", "單品", "原廠編號", "商品名稱", "單品詳細", "保存天數", "最低效期", "分類", "單位", "數量", "註", "備", "檢", ["商品有效", "日期"]]
 
@@ -214,8 +239,8 @@ F2 = unsend_xlsx(f("UnsendList_2.xlsx"), [("SDC", NO_B, B_ITEMS)])
 B_NEW = [B_ITEMS[0][:3] + (B_QTY_NEW,) + B_ITEMS[0][4:], B_ITEMS[1]]
 F2B = unsend_xlsx(f("UnsendList_2_重新下載.xlsx"), [("SDC", NO_B, B_NEW)])
 FEXP = unsend_xlsx(f("UnsendList_效期匯入.xlsx"), [("DC6", NO_A, A_ITEMS), ("SDC", NO_B, B_NEW)])
-FEC, FLOTS = ec_xls(f("全商品_20261118.xls")), lots_xlsx(f("竹運庫存效期表_1118.xlsx"))
-FYX = yx_pdf(f("勇信配送明細表_1119.pdf"), [(PO_A, "DC6", YX_A), (PO_B, "SDC", YX_B)])
+FEC, FLOTS = ec_xls(f(f"全商品_{TODAY:%Y%m%d}.xls")), lots_xlsx(f(f"竹運庫存效期表_{TODAY:%m%d}.xlsx"))
+FYX = yx_pdf(f(f"勇信配送明細表_{D_YX:%m%d}.pdf"), [(PO_A, "DC6", YX_A), (PO_B, "SDC", YX_B)])
 FNT = notice_pdf(f(f"入庫通知單_{NO_A}.pdf"), NO_A, "DC6", A_ITEMS, EXP_A)
 r = s.upload("/api/mars/products/import", master_xlsx(f("假_瑪氏商品總表.xlsx"))); assert r.status_code == 200, r.get_json()
 r = s.upload("/api/shopee/conv/import", price_xlsx(f("假_紙潔價格本整合.xlsx"))); assert r.status_code == 200, r.get_json()
@@ -378,17 +403,30 @@ pg.wait_for_selector("#toasts .toast", state="detached", timeout=8000); W(200)
 box = pg.locator("#tbl").bounding_box(); assert box["y"] > 0 and box["y"] + box["height"] < 800, box   # 整張清單都在畫面裡
 mark("z_list", ["#tbl"]); W(1800)
 s.click("#z-show"); pg.wait_for_selector("#z-show.on", timeout=5000)                           # 「顯示已產出」先打開：產出之後這張才會留在清單上（不然就離開這一格了）
-s.click(f"{ZROW} .zk"); pg.wait_for_selector("#z-go:not([disabled])", timeout=5000); s.move_to("#z-go"); W(500)
+s.click(f"{ZROW} .zk"); pg.wait_for_selector("#z-go:not([disabled])", timeout=5000)
+# 2026-12-02 版：產出之後每一品的 EC 可用底下多一行「MOMO已拋 N」，頁面不像以前縮那麼多，畫面不會自己往回捲；
+# 停在原地的話，右上角的提示會蓋住「待畫入庫通知單」那一格的數字。先往回捲一點，讓那排格子落在提示下緣（y=142，跟上一版同一個位置）。
+top = pg.locator(ZST).bounding_box()["y"]
+if top < 142:
+    wheel(top - 142, n=3)
+print("  產出前：格子上緣", top, "→", pg.locator(ZST).bounding_box()["y"], "scrollY", pg.evaluate("scrollY"))
+s.move_to("#z-go"); W(500)
 with pg.expect_download(timeout=15000) as dl:
     pg.click("#z-go")
 zy_zip = f(dl.value.suggested_filename); dl.value.save_as(zy_zip)
 print("  竹運拋單壓縮檔：", dl.value.suggested_filename, zipfile.ZipFile(zy_zip).namelist())
 pg.wait_for_function("document.querySelector('#toasts').innerText.includes('已產出 1 張入庫單的拋單檔')", timeout=8000)
 pg.wait_for_function(f"document.querySelector(\"{ZST} .n\").innerText.trim() === '0'", timeout=8000); pg.wait_for_selector(f"{ZROW} .z-undo", timeout=8000)
+gap = (lambda t, c: t["y"] + t["height"] - c["y"])(pg.locator("#toasts .toast").bounding_box(), pg.locator(ZST).bounding_box())
+print("  產出後：格子上緣", pg.locator(ZST).bounding_box()["y"], "scrollY", pg.evaluate("scrollY"), "提示蓋到", gap)
+if gap > 0:                                                    # 產出後清單變矮，瀏覽器會自己再調一次捲動位置；還蓋到就補捲一下（提示只留 2.8 秒，這裡不能慢慢捲）
+    pg.mouse.wheel(0, -gap - 2); W(150)
 ztxt = pg.inner_text("#tbl"); print("  產出之後：", " / ".join(ztxt.split("\n")))
 assert "已產出" in ztxt and "效期不足 24" in ztxt and "庫存不足 18" in ztxt, ztxt
 s.move_to(f"{ZROW} td:last-child .badge", steps=18); W(300)
 assert pg.is_visible("#toasts .toast")
+tb = pg.locator("#toasts .toast").bounding_box(); st = pg.locator(ZST).bounding_box(); box = pg.locator("#tbl").bounding_box()
+assert tb["y"] + tb["height"] <= st["y"] + 1 and box["y"] + box["height"] < 800, (tb, st, box)      # 提示沒蓋到那排格子的數字，清單也還在畫面裡
 mark("z_done", [ZST, "#toasts .toast"], table=["#tbl"], made=[f"{ZROW} td:last-child"]); W(1600)   # table／made：想改看清單、或只看「已產出」那一格時可以用的選擇器
 
 # 第五站 核對缺貨與效期：丟勇信配送明細表 → 系統一品一品比 → 短出的那品由人決定照出
