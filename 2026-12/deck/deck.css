@@ -352,3 +352,51 @@ p.dsub{font-size:36px;color:var(--ink);font-weight:900;top:100px;padding-left:20
 .demo{top:176px}
 /* 底下的章節列可以點 */
 #chapters span{cursor:pointer;padding:8px 2px} #chapters span:hover{color:var(--ink)}
+
+/* ───────── 12/3 成效為主：成果六格、原本的問題→現在、數據化、同仁得到什麼 ───────── */
+#s-nums .nums{top:244px;grid-template-columns:repeat(3,1fr);gap:24px}
+#s-nums .num{min-height:0;height:296px;padding:26px 32px 26px}
+#s-nums .num .v{font-size:86px;margin:8px 0 6px}
+#s-nums .num.pending .v{font-size:60px;margin-top:22px}
+#s-nums .num p{font-size:23px}
+#s-nums .num .icons img{width:56px}
+#s-nums .note-row{top:892px}
+
+.bf{position:absolute;left:96px;right:96px;top:236px;display:grid;gap:14px}
+.bf .hd,.bf .row{display:grid;grid-template-columns:230px 1fr 50px 1fr 360px;align-items:center;gap:22px;padding:0 34px}
+.bf .hd{font-size:20px;font-weight:700;color:var(--soft);height:30px}
+.bf .row{background:var(--paper);border-radius:20px;height:112px}
+.bf .row b{font-size:30px;font-weight:900;line-height:1.3}
+.bf .row p{margin:0;font-size:24px;line-height:1.5;font-weight:500}
+.bf .row .was{color:var(--soft)}
+.bf .row .now{font-weight:700}
+.bf .row .ar{font-style:normal;font-size:36px;color:var(--wine);font-weight:900;text-align:center}
+.bf .row .get{font-weight:900;color:var(--crimson);font-size:26px;border-left:5px solid var(--crimson);padding-left:18px}
+#s-before .closing{bottom:78px}
+
+#s-cmp .cmp{z-index:auto;background:none}
+#s-cmp .cmp h3{top:70px;font-size:60px}
+#s-cmp .cmp p.cap{top:156px}
+#s-cmp .cmp figure img.a,#s-cmp .cmp figure img.a.in{transform:translate(-50%,-50%)} #s-cmp .cmp figure img.a.in{opacity:1}
+#s-cmp .cmp .lab .a{transform:none} #s-cmp .cmp .lab .a.in{opacity:1}
+#s-cmp .cmp .lab:has(.a.in) .b{opacity:0}
+#s-cmp .cmp .tips.in{opacity:1;transform:none}
+#s-cmp.on .cmp h3{animation:rise .75s var(--ease) .12s backwards}
+
+.datas{position:absolute;left:96px;right:96px;top:250px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.data{background:var(--paper);border-radius:24px;padding:32px 36px 32px;height:560px;display:flex;flex-direction:column;border-top:10px solid var(--ink)}
+.data .was{font-size:22px;font-weight:700;color:var(--soft)}
+.data b{display:block;font-size:40px;font-weight:900;line-height:1.3;margin:10px 0 16px}
+.data p{margin:0;font-size:26px;line-height:1.65;font-weight:500}
+.data .fig{margin-top:auto;border-top:2px solid #eadfe3;padding-top:20px;font-size:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:128px}
+#s-data .note-row{top:856px}
+
+.gains{position:absolute;left:96px;right:96px;top:250px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.gain{background:var(--paper);border-radius:26px;padding:34px 38px 32px;height:540px;display:flex;flex-direction:column;border-top:10px solid var(--crimson)}
+.gain b{font-size:46px;font-weight:900;line-height:1.25}
+.gain p{margin:12px 0 0;font-size:26px;line-height:1.65;font-weight:500}
+.gain .q{margin-top:auto;font-size:29px;font-weight:700;line-height:1.55}
+.gain .q.pending{border:3px dashed #c9bcc2;border-radius:16px;padding:18px 22px;color:#b9aeb3}
+.gain .who{margin-top:14px;font-size:22px;font-weight:700;color:var(--soft)}
+.gain .q.pending + .who{color:#b9aeb3}
+.gain-row{position:absolute;left:98px;right:96px;top:846px;font-size:27px;font-weight:700;display:flex;gap:16px;align-items:center}

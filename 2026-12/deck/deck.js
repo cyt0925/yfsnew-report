@@ -138,22 +138,20 @@ function staticScene(sec) {
 //   h／p 這個重點的標題與說明；only 各通路自己不一樣的地方；go 三邊各演到哪個記號；from 先跳到哪個記號再開始演；focus 鏡頭看哪裡
 const KS = ['momo', 'shopee', 'pchome'], TV = { w: 1570, h: 224 };
 const TRIO = window.__LSTEPS = [
-  { no: 1, h: '一個上傳區　一排格子', p: '三個通路的畫面是同一個樣子：上面放檔案，中間的格子照作業順序排，數字歸零就是做完。',
+  { no: 1, auto: 4200, h: '一個上傳區　一排格子', p: '三個通路的畫面是同一個樣子：上面放檔案，中間的格子照作業順序排，數字歸零就是做完。',
     at: { momo: 's1_start', shopee: 's1_start', pchome: 'h_start' }, focus: { momo: ['#stages'], shopee: ['#stages'], pchome: ['#stages'] },
     only: { momo: '六格。多了核缺貨效期、畫入庫通知單。', shopee: '六格。多了差異待確認、待通知蝦皮。', pchome: '四格。幾乎不改單，流程最短。' } },
-  { no: 2, auto: 2600, h: '檔案放進來　系統自己認', p: '系統辨識是哪一種檔案，先列出預覽，確認之後才寫入。匯入完，格子上就出現要處理的數量。',
+  { no: 2, auto: 1500, h: '檔案放進來　系統自己認', p: '系統辨識是哪一種檔案，先列出預覽，確認之後才寫入。匯入完，格子上就出現要處理的數量。',
     go: { momo: 's1_preview', shopee: 's1_preview', pchome: 'h_preview' },
     only: { momo: '一次可以放多份未出貨清單。', shopee: '匯入時選履約方式。', pchome: '業務的檔與後台原檔都收。' } },
-  { no: 2, go: { momo: 's1_done', shopee: 's1_done', pchome: 'h_list' }, focus: { momo: ['#stages'], shopee: ['#stages'], pchome: ['#stages'] } },
-  { no: 3, h: '勾選訂單　一次產出採購單', p: '系統依價格本換算箱數，產出公司 EIP 系統要用的採購單，不必再用 Excel 查表。',
+  { no: 2, auto: 3200, go: { momo: 's1_done', shopee: 's1_done', pchome: 'h_list' }, focus: { momo: ['#stages'], shopee: ['#stages'], pchome: ['#stages'] } },
+  { no: 3, auto: 3800, h: '勾選訂單　一次產出採購單', p: '系統依價格本換算箱數，產出公司 EIP 系統要用的採購單，不必再用 Excel 查表。',
     from: { momo: 's3_list', shopee: 's3_list', pchome: 'h_eip_pick' }, go: { momo: 's3_done', shopee: 's3_done', pchome: 'h_eip' },
     focus: { momo: ['#stages'], shopee: ['#stages'], pchome: ['#stages'] },
     only: { momo: '多張入庫單合併成一張採購單。', shopee: '勾選的訂單合併產出。', pchome: '買斷與寄銷分開產出。' } },
   { no: 4, h: '同一份竹運庫存　同一套算法', p: '三個通路共用同一份竹運庫存，誰先拋單就先扣。系統依庫存與效期算出可以出貨的數量，缺貨直接列出來。',
     from: { momo: 'z_drop', shopee: 's5_drop', pchome: 'h_zy_drop' }, go: { momo: 'z_list', shopee: 's5_result', pchome: 'h_zy' },
     only: { momo: '原廠直出的訂單另外核對勇信明細。', shopee: '缺貨的品項列入「待通知蝦皮」。', pchome: '不換箱，依出貨數下單。' } },
-  { auto: 2400, cmp: 1 },
-  { cmp: 2 },
   { big: true },
 ];
 const L = { recs: {}, i: 0 };
@@ -171,7 +169,6 @@ function trioTexts(n) {
   const step = TRIO[n]; let t = n; while (t > 0 && !TRIO[t].h) t--;
   const s = TRIO[t]; $('#tk-no').textContent = s.no; swap($('#tk-h'), s.h); swap($('#tk-p'), s.p);
   for (const k of KS) swap($('#only-' + k), `<b>這個通路</b>${s.only[k]}`);
-  $('#cmp').classList.toggle('on', !!step.cmp); $('#cmp').classList.toggle('shown', step.cmp === 2);
   $('#lanes-big').classList.toggle('on', !!step.big);
 }
 const lanesScene = { el: $('#s-lanes'), steps: TRIO.length, script: TRIO, async go(n, fwd) {
@@ -191,7 +188,7 @@ const lanesScene = { el: $('#s-lanes'), steps: TRIO.length, script: TRIO, async 
 const PORTAL = [
   { auto: 1700, rec: 'portal', at: 'p_start', mini: true, wide: true, ring: false },
   { auto: 1800, at: 'p_start', wide: true, ring: false, sub: '酷澎、蝦皮特選、MOMO、PChome 共用的首頁。' },
-  { at: 'p_today', sub: '今天該處理的事，系統先列出來。', note: ['今日事項', '快到貨還沒完成的訂單、通路改過的訂單、還沒產出的出貨檔，都會列在這裡。點一下就到那一頁處理。'] },
+  { auto: 4200, at: 'p_today', sub: '今天該處理的事，系統先列出來。', note: ['今日事項', '快到貨還沒完成的訂單、通路改過的訂單、還沒產出的出貨檔，都會列在這裡。點一下就到那一頁處理。'] },
   { at: 'p_channels', sub: '四個通路的狀況放在同一頁。', note: ['各通路系統', '今天進了幾張新訂單、還有幾張等待出貨，不必分別登入各個後台查看。'] },
   { play: 'p_bottom', noteAt: 'br', sub: '改單佔比與操作紀錄。', note: ['本月改單與操作紀錄', '各通路這個月有多少比例的訂單改過、主要原因是什麼，以及最近誰在哪個系統做了什麼，都查得到。'] },
 ];
@@ -202,17 +199,13 @@ const STATS = [   // 記號見 rec/record_portal.py：r_* 記一筆修改紀錄�
   { play: 'r_done', sub: '沒有記錄，就不能結案。', note: ['處理完成', '紀錄填完才能按「處理完成」。這一步由系統把關，不靠同仁自己記得。'] },
   { auto: 3000, play: 'v1', sub: '一筆一筆的紀錄，累積成統計。', note: ['改單概況', '這段期間有幾張訂單、其中幾張改過、佔多少比例、總共處理幾次，一句話講完。'] },
   { play: 'v2', noteAt: 'br', sub: '改單發生在哪個階段、原因是什麼。', note: ['處理階段與改單原因', '上排是收單、排單、出貨各處理了幾次，下面是各種改法的原因。原因看得出來，才能回頭和通路、廠商討論如何減少改單。'] },
-  { play: 't_lines', noteAt: 'tl', sub: '哪一條線別改單最多。', note: ['各線別', '每條線別改了幾次、最常見的原因，以及原始下單與目前出貨差了多少金額，一眼就能比較。'] },
-  { auto: 3000, play: 'c_shopee', sub: '蝦皮特選與 MOMO 也有各自的統計。', note: ['蝦皮特選', '改單分成三種來源：蝦皮自己改的、我方改的、系統自動下修的，各佔多少分開計算。'] },
-  { play: 'c_momo', sub: '每個通路用同一種方式看。', note: ['MOMO', '同樣分成三種來源。各通路的計次方式不同，所以數字分開看，可以比較的是有改單的訂單佔比。'] },
-  { at: 'c_momo', ring: false, real: true, sub: '以上為示範資料。' },
 ];
 const HABITS = [
   { rec: 'guide', at: 'g_due' }, { rec: 'stats', at: 'r_filled' }, { rec: 'guide', at: 'g_help' }, { rec: 'guide', at: 'g_history' },
 ];
 
 // ───────── 導覽 ─────────
-const CHAPTERS = ['課題', '成果', '中控台', '三個通路', '改單統計', '留下做法', '配合同仁', '提出需求', '下一步', '總結'];
+const CHAPTERS = ['課題', '成果', '解決的問題', '三個通路', '數據化', '留下做法', '配合同仁', '同仁回饋', '提出需求', '下一步', '總結'];
 const SC = [];            // { id, ch 章節, topic 回應哪個課題, scene }
 let si = 0, step = 0, busy = false, queued = 0;
 function chrome() {
@@ -280,14 +273,16 @@ addEventListener('click', e => { if (e.clientX < innerWidth * .15) prev(); else 
     { ch: -1, scene: S('s-cover') },
     { ch: 0, scene: S('s-topics') },
     { ch: 1, scene: S('s-nums') }, { ch: 1, scene: S('s-timeline') }, { ch: 1, scene: S('s-promise') },
-    { ch: 2, topic: [1], scene: demoScene($('#s-portal'), dPortal, PORTAL) },
+    { ch: 2, scene: S('s-before') }, { ch: 2, scene: S('s-cmp') },
     { ch: 3, topic: [1], scene: lanesScene },
-    { ch: 4, topic: [1], scene: demoScene($('#s-stats'), dStats, STATS, (i, st) => $('#stats-real').classList.toggle('on', !!st.real)) },
+    { ch: 4, topic: [1], scene: S('s-data') }, { ch: 4, topic: [1], scene: demoScene($('#s-portal'), dPortal, PORTAL) },
+    { ch: 4, topic: [1], scene: demoScene($('#s-stats'), dStats, STATS) },
     { ch: 5, topic: [1], scene: habitScene },
-    { ch: 6, topic: [2], scene: S('s-fit') }, { ch: 6, topic: [2], scene: S('s-voices') },
-    { ch: 7, topic: [1, 2], scene: S('s-ask') },
-    { ch: 8, scene: S('s-next') },
-    { ch: 9, topic: [1, 2], scene: S('s-answer') },
+    { ch: 6, topic: [2], scene: S('s-fit') },
+    { ch: 7, topic: [1, 2], scene: S('s-gain') },
+    { ch: 8, topic: [1, 2], scene: S('s-ask') },
+    { ch: 9, scene: S('s-next') },
+    { ch: 10, topic: [1, 2], scene: S('s-answer') },
     { ch: -1, scene: S('s-thanks') },
   );
   SC.forEach(s => s.id = s.scene.el.id);
