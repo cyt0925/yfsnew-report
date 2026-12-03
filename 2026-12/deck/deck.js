@@ -117,9 +117,10 @@ function demoScene(sec, demo, steps, hook) {
 // 數字跳動：<span class="cnt" data-from="1" data-to="3">，所在的卡片出現時從 from 一格一格跳到 to
 function countUp(el) {
   const from = +el.dataset.from || 0, to = +el.dataset.to, n = Math.abs(to - from), dir = to > from ? 1 : -1;
-  if (!n) return; clearTimeout(el._t); el.textContent = from;
-  const gap = Math.max(40, Math.min(450, 900 / n)); let v = from;
-  const step = () => { v += dir; el.textContent = v; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); if (v !== to) el._t = setTimeout(step, gap); };
+  const fmt = v => v.toLocaleString('en-US');
+  if (!n) return; clearTimeout(el._t); el.textContent = fmt(from);
+  const hops = Math.min(n, 28), inc = Math.ceil(n / hops), gap = Math.max(40, Math.min(450, 900 / hops)); let v = from;
+  const step = () => { v = dir > 0 ? Math.min(to, v + inc) : Math.max(to, v - inc); el.textContent = fmt(v); el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); if (v !== to) el._t = setTimeout(step, gap); };
   el._t = setTimeout(step, 700);
 }
 // 純文字的場景：一頁只按一次。有 data-at="n" 的元素會依 n 的順序自己出現，不用逐一點擊（使用者指定）

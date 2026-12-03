@@ -400,3 +400,17 @@ p.dsub{font-size:36px;color:var(--ink);font-weight:900;top:100px;padding-left:20
 .gain .who{margin-top:14px;font-size:22px;font-weight:700;color:var(--soft)}
 .gain .q.pending + .who{color:#b9aeb3}
 .gain-row{position:absolute;left:98px;right:96px;top:846px;font-size:27px;font-weight:700;display:flex;gap:16px;align-items:center}
+
+/* ───────── 12/3 填入正式站數字 ───────── */
+.data .fig .n{font-size:23px;font-weight:700;line-height:1.45}
+.data .fig .n b{display:block;font-size:62px;font-weight:900;color:var(--crimson);margin:0 0 4px;line-height:1.05;font-variant-numeric:tabular-nums}
+.data .fig .s{font-size:21px;font-weight:700;color:var(--soft)}
+.data .fig{height:216px;min-height:0;justify-content:flex-start;gap:6px}
+#s-nums .num.pending .v{font-size:50px;margin:10px 0 8px}
+#s-nums .num.pending p{font-size:22px;line-height:1.55}
+.gain-row{gap:14px}
+.gain-row .mo{display:inline-flex;align-items:baseline;gap:8px;background:var(--paper);border-radius:14px;padding:6px 18px;font-size:22px;color:var(--soft)}
+.gain-row .mo b{font-size:40px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.gain-row .mo b::after{content:" 位";font-size:22px;font-weight:700;color:var(--soft)}
+.gain-row .mo:last-of-type b{color:var(--crimson)}
+.gain-row i{font-style:normal;color:#b9aeb3;font-weight:900}
