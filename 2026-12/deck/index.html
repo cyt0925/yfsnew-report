@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lib/rrweb.css">
-<link rel="stylesheet" href="deck.css?v=1202b">
+<link rel="stylesheet" href="deck.css?v=1203a">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -130,33 +130,29 @@
 
   <!-- 5 一條線 -->
   <section class="scene" id="s-lanes">
-    <h2>同一條線　兩個通路</h2>
-    <div class="legend"><span><i style="background:var(--pink)"></i>上面是 MOMO</span><span><i style="background:var(--wine)"></i>中間是兩邊共同的流程</span><span><i style="background:var(--orange)"></i>下面是蝦皮特選</span></div>
+    <h2>同一條線　三個通路</h2>
+    <div class="tk"><b id="tk-no">1</b><div><h3 id="tk-h"></h3><p id="tk-p"></p></div></div>
     <div class="lane momo" id="lane-momo">
       <div class="tag"><div class="who"><img src="sys/static/logo_momo.png" alt="">MOMO</div><div class="only" id="only-momo"></div></div>
-      <div class="view"><div class="cam" id="cam-momo"><div class="rr-host" id="rr-momo"></div></div><div class="veil" id="veil-momo"><span></span></div></div>
-    </div>
-    <div class="rail" id="rail">
-      <div class="no"><b id="rail-no">1</b><span><small>兩邊共同</small><span id="rail-name"></span></span></div>
-      <div class="track"><div class="fill" id="rail-fill"></div></div>
-      <div id="rail-stops"></div>
-      <div class="say2" id="rail-say"></div>
+      <div class="view"><div class="cam" id="cam-momo"><div class="rr-host" id="rr-momo"></div></div></div>
     </div>
     <div class="lane shopee" id="lane-shopee">
       <div class="tag"><div class="who"><img src="sys/static/logo_shopee.png" alt="">蝦皮特選</div><div class="only" id="only-shopee"></div></div>
-      <div class="view"><div class="cam" id="cam-shopee"><div class="rr-host" id="rr-shopee"></div></div><div class="veil" id="veil-shopee"><span></span></div></div>
+      <div class="view"><div class="cam" id="cam-shopee"><div class="rr-host" id="rr-shopee"></div></div></div>
     </div>
-    <div class="chip" id="chip-momo"><em>XLS</em><span></span></div>
-    <div class="chip" id="chip-shopee"><em>XLS</em><span></span></div>
+    <div class="lane pchome" id="lane-pchome">
+      <div class="tag"><div class="who"><img src="sys/static/logo_pchome.png" alt="">PChome</div><div class="only" id="only-pchome"></div></div>
+      <div class="view"><div class="cam" id="cam-pchome"><div class="rr-host" id="rr-pchome"></div></div></div>
+    </div>
     <div class="cmp" id="cmp">
       <h3>入庫通知單 由系統直接標示</h3>
       <p class="cap">以前由同仁拿筆在單據上逐項畫線、改數量、蓋章。現在把通知單上傳，系統依缺貨核對的結果標好。</p>
-      <figure><img class="b" src="img/momo_notice_before_crop.png?v=1202b" alt=""><img class="a" src="img/momo_notice_after_crop.png?v=1202b" alt="">
+      <figure><img class="b" src="img/momo_notice_before_crop.png?v=1203a" alt=""><img class="a" src="img/momo_notice_after_crop.png?v=1203a" alt="">
         </figure>
       <div class="lab"><span class="b">MOMO 的入庫通知單</span><span class="a">系統標示後</span></div>
       <div class="tips"><span>短出的品項：劃掉 96，寫上實際出貨的 72，並蓋章</span><span>不出貨的品項：整列畫線，並蓋章</span></div>
     </div>
-    <div class="big" id="lanes-big"><div><h3><span class="ul">同一套做法</span><br>MOMO 約兩週完成主要流程</h3><p>十月底收到需求，十一月中旬主要流程完成。<br>第四個通路 PChome，也是照這一條線做的。</p></div></div>
+    <div class="big" id="lanes-big"><div><h3><span class="ul">同一套做法</span><br>MOMO 兩週　PChome 一週</h3><p>MOMO 十月底收到需求，十一月中旬主要流程完成。<br>PChome 在問卷填完之後，一週做出第一版。</p></div></div>
   </section>
 
   <!-- 6 改單統計 -->
@@ -228,13 +224,7 @@
     <h2 class="dtitle">做下一個通路之前 先問清楚每一步</h2>
     <p class="dsub"></p>
     <div class="demo" id="d-survey"><div class="win"><div class="cam"></div></div></div>
-  </section>
-
-  <!-- 9c PChome：問完之後照同一套做法做出來 -->
-  <section class="scene" id="s-pchome">
-    <h2 class="dtitle">第四個通路 PChome 照同一套做法完成</h2>
-    <p class="dsub"></p>
-    <div class="demo" id="d-pchome"><div class="win"><div class="cam"></div></div></div>
+    <div class="wrapup" id="survey-wrap"><div><h3>問卷填完 <span class="ul">一週後</span><br>PChome 第一版上線</h3><p>十一月二十日四個線別填完，十一月二十五日做出第一版。</p></div></div>
   </section>
 
   <!-- 10 下一步 -->
@@ -291,7 +281,7 @@
 </div>
 
 <script src="lib/rrweb.min.js"></script>
-<script src="deck.js?v=1202b"></script>
+<script src="deck.js?v=1203a"></script>
 <div id="sweep"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i></div>
 </body>
 </html>
