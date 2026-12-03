@@ -207,13 +207,6 @@ const STATS = [   // 記號見 rec/record_portal.py：r_* 記一筆修改紀錄�
   { play: 'c_momo', sub: '每個通路用同一種方式看。', note: ['MOMO', '同樣分成三種來源。各通路的計次方式不同，所以數字分開看，可以比較的是有改單的訂單佔比。'] },
   { at: 'c_momo', ring: false, real: true, sub: '以上為示範資料。' },
 ];
-const SURVEY = [
-  { auto: 2600, rec: 'survey', at: 'q_start', focus: ['header .in', '.wrap > .lead', '.wrap > .lead + .box'], ring: false, sub: '開始做 PChome 之前，先請同仁填這份問卷。' },
-  { auto: 3200, play: 'q_step', ring: ['#s0 ~ .now'], sub: '照系統的步驟，一步一步問。', note: ['對照現有的做法', '每一步都先列出蝦皮特選與 MOMO 現在怎麼做，再問 PChome 是不是一樣、哪裡不同。'] },
-  { play: 'q_answer', focus: ['#s0', '#s0 + .lead', '#s0 ~ .now', '#s0 ~ .ask', ".q:has(input[name='q1'])", ".q:has(input[name='q2'])"], ring: [".q:has(input[name='q1'])", ".q:has(input[name='q2'])"], sub: '用選的，不必寫長篇說明。', note: ['選擇題', '同仁點選就能回答，系統自動儲存。答案會成為 PChome 的作業規則，不必再靠口頭轉述。'] },
-  { play: 'q_result', sub: '四個線別的答案，並排在一張表上（畫面為示範資料）。', note: ['填寫結果總表', '各線別答案不一樣的題目會標出來，這些就是 PChome 要依線別分開處理的地方。'] },
-  { at: 'q_result', ring: false, wrap: true, sub: '' },
-];
 const HABITS = [
   { rec: 'guide', at: 'g_due' }, { rec: 'stats', at: 'r_filled' }, { rec: 'guide', at: 'g_help' }, { rec: 'guide', at: 'g_history' },
 ];
@@ -268,13 +261,13 @@ addEventListener('click', e => { if (e.clientX < innerWidth * .15) prev(); else 
     const sp = e.target.closest('span'); if (!sp) return; e.stopPropagation();
     const i = SC.findIndex(s => s.ch === [...sp.parentNode.children].indexOf(sp)); if (i >= 0 && !busy) goto(i, 0, true);
   });
-  const dPortal = new Demo($('#d-portal')), dStats = new Demo($('#d-stats')), dHabit = new Demo($('#d-habit')), dSurvey = new Demo($('#d-survey'));
+  const dPortal = new Demo($('#d-portal')), dStats = new Demo($('#d-stats')), dHabit = new Demo($('#d-habit'));
   const safe = p => p.catch(err => console.warn('錄影載入失敗', err));
   await Promise.all([
-    safe(dPortal.add('portal')), safe(dStats.add('stats')), safe(dSurvey.add('survey')), safe(dHabit.add('guide')), safe(dHabit.add('stats')),
+    safe(dPortal.add('portal')), safe(dStats.add('stats')), safe(dHabit.add('guide')), safe(dHabit.add('stats')),
     safe(load('momo').then(ev => L.recs.momo = new Rec(ev, $('#rr-momo')))), safe(load('shopee').then(ev => L.recs.shopee = new Rec(ev, $('#rr-shopee')))), safe(load('pchome').then(ev => L.recs.pchome = new Rec(ev, $('#rr-pchome')))),
   ]);
-  dPortal.use('portal'); dStats.use('stats'); if (dSurvey.recs.survey) dSurvey.use('survey'); if (dHabit.recs.guide) dHabit.use('guide');
+  dPortal.use('portal'); dStats.use('stats'); if (dHabit.recs.guide) dHabit.use('guide');
   const habitScene = { el: $('#s-habit'), steps: HABITS.length + 1, script: [{ auto: 3800 }, { auto: 3800 }, { auto: 3800 }, {}, {}], async go(i) {
     $$('#s-habit .habit').forEach((e, k) => { e.classList.toggle('now', k === i); e.classList.toggle('seen', k < i || i >= HABITS.length); });
     $('#habit-wrap').classList.toggle('on', i >= HABITS.length);
@@ -292,7 +285,7 @@ addEventListener('click', e => { if (e.clientX < innerWidth * .15) prev(); else 
     { ch: 4, topic: [1], scene: demoScene($('#s-stats'), dStats, STATS, (i, st) => $('#stats-real').classList.toggle('on', !!st.real)) },
     { ch: 5, topic: [1], scene: habitScene },
     { ch: 6, topic: [2], scene: S('s-fit') }, { ch: 6, topic: [2], scene: S('s-voices') },
-    { ch: 7, topic: [1, 2], scene: S('s-ask') }, { ch: 7, topic: [1, 2], scene: demoScene($('#s-survey'), dSurvey, SURVEY, (i, st) => $('#survey-wrap').classList.toggle('on', !!st.wrap)) },
+    { ch: 7, topic: [1, 2], scene: S('s-ask') },
     { ch: 8, scene: S('s-next') },
     { ch: 9, topic: [1, 2], scene: S('s-answer') },
     { ch: -1, scene: S('s-thanks') },
