@@ -380,7 +380,8 @@ p.dsub{font-size:36px;color:var(--ink);font-weight:900;top:100px;padding-left:20
 #s-cmp .cmp figure img.a,#s-cmp .cmp figure img.a.in{transform:translate(-50%,-50%)} #s-cmp .cmp figure img.a.in{opacity:1}
 #s-cmp .cmp .lab .a{transform:none} #s-cmp .cmp .lab .a.in{opacity:1}
 #s-cmp .cmp .lab:has(.a.in) .b{opacity:0}
-#s-cmp .cmp .tips.in{opacity:1;transform:none}
+#s-cmp .cmp .tips{transition:opacity .45s, transform .5s var(--ease)} #s-cmp .cmp .tips.in{opacity:1;transform:none}
+#s-cmp .cmp figure img{transition:opacity .6s ease}
 #s-cmp.on .cmp h3{animation:rise .75s var(--ease) .12s backwards}
 
 .datas{position:absolute;left:96px;right:96px;top:250px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
