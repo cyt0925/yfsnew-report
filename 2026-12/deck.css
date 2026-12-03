@@ -331,3 +331,24 @@ body[data-scene="s-cover"] #bleed,body[data-scene="s-thanks"] #bleed{opacity:1}
 .voice .who::before{content:"";width:6px;height:28px;background:var(--crimson);margin-right:16px}
 .voice.pending{background:transparent;border:3px dashed #c9bcc2;box-shadow:none}
 .voice.pending .q{color:#b9aeb3} .voice.pending .who::before{background:#c9bcc2}
+
+/* ───────── 同一條線 三個通路（2026-12-03 重做：三條並排、只講共同點，一個重點一個畫面）───────── */
+.tk{position:absolute;left:44px;right:44px;top:88px;height:132px;display:flex;align-items:center;gap:26px}
+.tk b{font-size:112px;font-weight:900;color:var(--crimson);line-height:1;width:84px;text-align:center;font-variant-numeric:tabular-nums}
+.tk h3{margin:0;font-size:54px;font-weight:900;line-height:1.2;transition:opacity .35s ease}
+.tk p{margin:8px 0 0;font-size:26px;color:var(--soft);font-weight:500;line-height:1.5;transition:opacity .35s ease}
+.tk .swap{opacity:0}
+#s-lanes .lane{height:244px}
+#lane-momo{top:232px} #lane-shopee{top:492px} #lane-pchome{top:752px}
+.lane.pchome{background:#e4ecfb} .lane.pchome .tag{background:var(--pchome)} .lane.pchome .only b{color:var(--pchome)}
+#s-lanes .lane .tag{left:40px;top:10px;bottom:10px;width:250px;border-radius:22px;padding:14px 16px}
+#s-lanes .lane .tag .who{font-size:28px;gap:10px} #s-lanes .lane .tag .who img{width:54px}
+#s-lanes .lane .tag .only{font-size:18px;padding:9px 12px 10px;border-radius:12px;line-height:1.45}
+#s-lanes .lane .tag .only b{font-size:14px}
+#s-lanes .lane .view{left:310px;right:40px;top:10px;bottom:10px}
+
+/* 示範場景每一步的重點句放大（原本是灰色小字，不夠顯眼） */
+p.dsub{font-size:36px;color:var(--ink);font-weight:900;top:100px;padding-left:20px;border-left:8px solid var(--crimson);line-height:1.25}
+.demo{top:176px}
+/* 底下的章節列可以點 */
+#chapters span{cursor:pointer;padding:8px 2px} #chapters span:hover{color:var(--ink)}
