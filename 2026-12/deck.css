@@ -414,3 +414,6 @@ p.dsub{font-size:36px;color:var(--ink);font-weight:900;top:100px;padding-left:20
 .gain-row .mo b::after{content:" 位";font-size:22px;font-weight:700;color:var(--soft)}
 .gain-row .mo:last-of-type b{color:var(--crimson)}
 .gain-row i{font-style:normal;color:#b9aeb3;font-weight:900}
+
+/* 數字後面一定要跟著單位（使用者指定） */
+.data .fig .n b small{font-size:30px;font-weight:900;margin-left:6px}
