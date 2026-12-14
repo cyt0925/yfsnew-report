@@ -587,3 +587,9 @@ body.ov #ov{display:block}
 #ov button.now{outline:4px solid var(--crimson)}
 #ov button:hover{background:#f3e9ed}
 #s-apx-b figure.shot.wide:nth-of-type(1){top:300px}
+/* 12/14 QA 手冊、SOP 的正式站數字（data/結果_QA_2026-12-14.md） */
+.self .stats{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.self .stat{border-top:10px solid var(--crimson)}
+.self .stat .v{color:var(--ink);font-size:92px}
+.self .stat .v small{font-size:38px;margin-left:6px}
+.self .stat p b{color:var(--ink);font-weight:900}
