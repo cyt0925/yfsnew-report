@@ -434,4 +434,4 @@ p.dsub{font-size:36px;color:var(--ink);font-weight:900;top:100px;padding-left:20
 #s-next .goal:first-child{border-top:8px solid #2f3a4a}
 .road .stop.next small{display:block;font-size:20px;font-weight:700;color:var(--soft);margin-top:2px}
 .road .stop.next i{background:var(--bg)}
-.road .stop.next img{width:auto;height:140px;margin-top:20px}
+.road .stop.next img{width:auto;height:160px;margin-top:0}
