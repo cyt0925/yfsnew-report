@@ -153,7 +153,6 @@ const TRIO = window.__LSTEPS = [
   { no: 4, h: '同一份竹運庫存　同一套算法', p: '三個通路共用同一份竹運庫存，誰先拋單就先扣。系統依庫存與效期算出可以出貨的數量，缺貨直接列出來。',
     from: { momo: 'z_drop', shopee: 's5_drop', pchome: 'h_zy_drop' }, go: { momo: 'z_list', shopee: 's5_result', pchome: 'h_zy' },
     only: { momo: '原廠直出的訂單另外核對勇信明細。', shopee: '缺貨的品項列入「待通知蝦皮」。', pchome: '不換箱，依出貨數下單。' } },
-  { big: true },
 ];
 const L = { recs: {}, i: 0 };
 function trioMark(n, k) {                                   // 第 n 步時，某一邊應該停在哪個記號
@@ -188,20 +187,18 @@ const lanesScene = { el: $('#s-lanes'), steps: TRIO.length, script: TRIO, async 
 // ───────── 各場景的劇本 ─────────
 const PORTAL = [
   { auto: 1700, rec: 'portal', at: 'p_start', mini: true, wide: true, ring: false },
-  { auto: 1800, at: 'p_start', wide: true, ring: false, sub: '每個通路共用同一個首頁。' },
-  { auto: 4200, at: 'p_today', sub: '今天該處理的事，系統先列出來。', note: ['今日事項', '快到貨還沒完成的訂單、通路改過的訂單、還沒產出的出貨檔，都會列在這裡。點一下就到那一頁處理。'] },
-  { at: 'p_channels', noteAt: 'br', sub: '各通路的狀況放在同一頁。', note: ['各通路系統', '今天進了幾張新訂單、還有幾張等待出貨，不必分別登入各個後台查看。'] },
-  { play: 'p_bottom', noteAt: 'br', sub: '改單佔比與操作紀錄。', note: ['本月改單與操作紀錄', '各通路這個月改單的比例、主要原因是什麼，以及最近誰在哪個系統做了什麼，都查得到。'] },
+  { auto: 2600, at: 'p_start', wide: true, ring: false, sub: '每天上班先開這一頁：今天的事、各通路、本月改單，一頁看完。' },
+  { auto: 3400, at: 'p_today', sub: '今天該處理的事，系統先列出來。' },
+  { auto: 3400, at: 'p_channels', sub: '各通路的狀況放在同一頁。' },
+  { play: 'p_bottom', sub: '本月改單的比例，以及誰在什麼時候做了什麼。' },
 ];
-const STATS = [   // 記號見 rec/record_portal.py：r_* 記一筆修改紀錄；v1～v4 是改單統計頁的四個大標；c_* 切換通路
-  { auto: 2400, rec: 'stats', at: 'r_list', wide: true, ring: false, sub: '通路改了數量或到貨日，同仁處理完之後，要記下這一次做了什麼。' },
-  { auto: 2000, play: 'r_open', sub: '每張訂單都有自己的修改紀錄。', note: ['修改紀錄', '打開訂單，系統已經列出這張單被改了哪些地方。'] },
-  { auto: 2200, play: 'r_filled', sub: '用點選的方式記錄，不必打字。', note: ['記下這一次處理', '選擇處理的階段、做了什麼、主要原因。幾個點選就完成。'] },
-  { play: 'r_done', sub: '沒有記錄，就不能結案。', note: ['處理完成', '紀錄填完才能按「處理完成」。這一步由系統把關，不靠同仁自己記得。'] },
-  { auto: 3000, play: 'v1', sub: '一筆一筆的紀錄，累積成統計。', note: ['改單概況', '這段期間有幾張訂單、其中幾張改過、佔多少比例、總共處理幾次，一句話講完。'] },
-  { play: 'f_fun', noteAt: 'br', sub: '改單最後造成多少影響，一眼看得到。', note: ['從訂單到出貨', '酷澎原本下單多少、進系統時調整成多少、最後實際出貨多少，每一段少了幾箱、多少金額。畫面為示範資料。'] },
-  { play: 'f_cats', noteAt: 'br', sub: '少出集中在哪些品類、哪些商品。', note: ['各品類出貨情形', '每個品類少出多少，點開就看得到是哪幾個商品、哪幾張訂單。可以拿來和原廠、通路討論。'] },
-  { play: 'v2', noteAt: 'br', sub: '改單發生在哪個階段、原因是什麼。', note: ['處理階段與改單原因', '上排是收單、排單、出貨各處理了幾次，下面是各種改法的原因。原因看得出來，才能回頭和通路、廠商討論如何減少改單。'] },
+const STATS = [   // 先給結果再看做法（Great Demo! 的 do the last thing first）。記號見 rec/record_portal.py
+  { auto: 4000, rec: 'stats', at: 'f_fun', ring: false, sub: '結果先看：酷澎原本下單多少、實際出貨多少，少了幾箱。（示範資料）' },
+  { at: 'f_cats', ring: false, sub: '少出集中在哪些品類、哪些商品，點開就看得到。' },
+  { auto: 2200, at: 'r_list', wide: true, ring: false, sub: '這些數字從哪裡來：同仁每處理完一次改單，就記一筆。' },
+  { auto: 2000, play: 'r_open', ring: false, sub: '打開訂單，系統已經列出改了哪些地方。' },
+  { auto: 2200, play: 'r_filled', ring: false, sub: '點選階段與原因，不必打字。' },
+  { play: 'r_done', ring: false, sub: '沒有記錄就不能結案。' },
 ];
 const HABITS = [
   { rec: 'guide', at: 'g_due' }, { rec: 'stats', at: 'r_filled' }, { rec: 'guide', at: 'g_help' }, { rec: 'guide', at: 'g_history' },
@@ -264,7 +261,7 @@ addEventListener('click', e => { if (e.clientX < innerWidth * .15) prev(); else 
     safe(load('momo').then(ev => L.recs.momo = new Rec(ev, $('#rr-momo')))), safe(load('shopee').then(ev => L.recs.shopee = new Rec(ev, $('#rr-shopee')))), safe(load('pchome').then(ev => L.recs.pchome = new Rec(ev, $('#rr-pchome')))),
   ]);
   dPortal.use('portal'); dStats.use('stats'); if (dHabit.recs.guide) dHabit.use('guide');
-  const habitScene = { el: $('#s-habit'), steps: HABITS.length + 1, script: [{ auto: 3800 }, { auto: 3800 }, { auto: 3800 }, {}, {}], async go(i) {
+  const habitScene = { el: $('#s-habit'), steps: HABITS.length + 1, script: [{ auto: 3800 }, { auto: 3800 }, { auto: 3800 }, { auto: 3800 }, {}], async go(i) {
     $$('#s-habit .habit').forEach((e, k) => { e.classList.toggle('now', k === i); e.classList.toggle('seen', k < i || i >= HABITS.length); });
     $('#habit-wrap').classList.toggle('on', i >= HABITS.length);
     const h = HABITS[Math.min(i, HABITS.length - 1)]; if (!dHabit.recs[h.rec]) return;
