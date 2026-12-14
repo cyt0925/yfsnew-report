@@ -538,3 +538,52 @@ p.dsub{font-size:36px;color:var(--ink);font-weight:900;top:100px;padding-left:20
 
 /* 收尾標語頁（12/14）：跟封面同樣兩行、左右對齊 */
 .close h1{top:330px}
+
+/* ───────── 12/14 第三版：兩段式、截圖、簡報筆 ───────── */
+.two{position:absolute;left:96px;right:96px;top:650px;display:grid;grid-template-columns:1fr 1.25fr;gap:28px}
+.two > div{background:var(--paper);border-radius:22px;padding:24px 30px;border-left:10px solid var(--ink)}
+.two > div.me{border-left-color:var(--crimson)}
+.two .n{display:block;font-size:24px;font-weight:900;color:var(--soft)}
+.two .me .n{color:var(--crimson)}
+.two b{display:block;margin-top:6px;font-size:34px;font-weight:900;line-height:1.4}
+
+.turn{position:absolute;left:96px;right:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.turn small{font-size:30px;font-weight:900;color:var(--crimson)}
+.turn h2{margin:18px 0 0;font-size:96px;font-weight:900;line-height:1.3}
+.turn h2 .r{color:var(--crimson)}
+.turn p{margin:36px 0 0;font-size:32px;color:var(--soft);font-weight:700}
+
+figure.shot{margin:0;background:#fff;border-radius:18px;padding:12px;box-shadow:0 24px 60px -28px rgba(60,10,30,.45)}
+figure.shot img{display:block;width:100%;border-radius:8px}
+figure.shot figcaption{margin:14px 6px 4px;font-size:24px;line-height:1.6;font-weight:500;color:var(--soft)}
+figure.shot figcaption b{display:block;color:var(--ink);font-size:28px;font-weight:900}
+figure.shot figcaption em{font-style:normal;font-weight:900;color:var(--crimson);font-size:32px}
+#s-habit1 .h1wrap{grid-template-columns:600px 1fr;gap:56px}
+
+.self{position:absolute;left:96px;right:96px;top:270px;display:grid;grid-template-columns:1fr 470px;gap:56px;align-items:start}
+.self .left{display:grid;gap:26px}
+.self .stat,.self .story{background:var(--paper);border-radius:24px;padding:30px 34px}
+.self .pending{background:transparent;border:3px dashed #c9bcc2}
+.self .k{font-size:26px;font-weight:900;color:var(--crimson)}
+.self .v{font-size:84px;font-weight:900;color:#b9aeb3;line-height:1.2;margin-top:6px}
+.self p{margin:8px 0 0;font-size:26px;line-height:1.6;color:var(--soft);font-weight:500}
+.self figure.shot.tall img{max-height:640px;width:auto;margin:0 auto}
+.self figure.shot figcaption{text-align:center}
+
+.apx figure.shot.full{position:absolute;left:50%;top:236px;transform:translateX(-50%);width:auto;max-width:1728px}
+.apx figure.shot.full img{max-height:760px;width:auto}
+.apx figure.shot.wide{position:absolute;left:96px;right:96px}
+#s-apx-b figure.shot.wide:nth-of-type(1){top:236px}
+#s-apx-b figure.shot.wide:nth-of-type(2){top:640px;max-height:400px;overflow:hidden}
+#s-apx-b figure.shot.wide:nth-of-type(2) img{width:80%;margin:0 auto}
+#s-apx-b figure.shot.wide:nth-of-type(2){left:300px;right:300px}
+
+body.black::after{content:"";position:fixed;inset:0;background:#000;z-index:9999}
+#ov{position:fixed;inset:0;z-index:9998;background:rgba(30,18,24,.92);display:none;overflow:auto;padding:40px}
+body.ov #ov{display:block}
+#ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;max-width:1500px;margin:0 auto}
+#ov button{all:unset;cursor:pointer;background:#fff;border-radius:14px;padding:16px 18px;font:700 18px/1.4 inherit;color:var(--ink);min-height:80px}
+#ov button small{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+#ov button.now{outline:4px solid var(--crimson)}
+#ov button:hover{background:#f3e9ed}
+#s-apx-b figure.shot.wide:nth-of-type(1){top:300px}
