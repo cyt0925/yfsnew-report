@@ -40,6 +40,28 @@ CATALOG = {
                ("威猛先生", "威猛先生 地板清潔劑 2000ml", "瓶", 6, 119), ("花仙子", "花仙子 驅塵氏 除塵紙 30張", "包", 24, 69)],
 }
 PREFIX = {"寶僑": ("P", 1), "瑪氏": ("M", 2), "CPG-紙品": ("T", 3), "CPG-潔品": ("C", 4)}
+# 改單統計「各品類出貨情形」（2026-12-10 版）用的品類。系統的分法：寶僑看商品主檔填的品類（正式站有填），瑪氏看瑪氏商品總表的 Category，
+# 紙潔照線別分紙品／潔品。這裡替上面那些假商品各填一個：寶僑在商品主檔（POST /api/master/products），瑪氏加進匯入的瑪氏商品總表（mars_master）。
+# 沒填的話寶僑會一個品牌一列、瑪氏全部掉進「瑪氏其他」（待補清單），表格又長又看不出品類。
+PG_CAT = {"飛柔": "洗髮護髮", "潘婷": "洗髮護髮", "海倫仙度絲": "洗髮護髮", "Ariel": "衣物清潔", "Downy": "衣物清潔", "風倍清": "衣物清潔",
+          "幫寶適": "個人護理", "好自在": "個人護理", "歐樂B": "個人護理", "吉列": "個人護理"}
+MARS_CAT = {"M&M's": "Chocolate", "士力架": "Chocolate", "德芙": "Chocolate", "Skittles": "Gum & Candy", "Extra": "Gum & Candy", "Airwaves": "Gum & Candy",
+            "偉嘉": "Petcare", "寶路": "Petcare", "西莎": "Petcare", "皇家": "Petcare", "Sheba": "Petcare"}
+
+
+def item_codes(line, j):
+    """CATALOG[line] 第 j 個商品的 SKU ID、國條、永豐料號（訂單檔、商品主檔、瑪氏商品總表都用這一套，才對得起來）。"""
+    pre, n = PREFIX[line]
+    return f"9{n}{j + 1:02d}{(j * 37 + 11) % 100:02d}55", f"47199{n}{j + 1:02d}{(j * 53 + 7) % 1000:03d}08", f"{pre}9{n}00{j + 1:03d}"
+
+
+def mars_master():
+    """repo 裡那份假的瑪氏商品總表，再加上面 CATALOG 瑪氏那幾個假商品（永豐料號對得上酷澎訂單，Category 照 MARS_CAT）。瑪氏貨號是編的 9200 開頭。"""
+    wb = openpyxl.load_workbook(os.path.join(OMS, "samples", "mars", "fake", "假_瑪氏商品總表.xlsx")); ws = wb["商品表"]
+    for j, (brand, name, unit, box, price) in enumerate(CATALOG["瑪氏"]):
+        _sku, _bc, yf = item_codes("瑪氏", j)
+        ws.append([f"9200{j + 1:04d}", MARS_CAT[brand], brand, yf, name, price * box, 1, box, box, f"{yf}箱", f"{yf}R", "箱", "R", 1, "", 540, "", ""])
+    buf = io.BytesIO(); wb.save(buf); return buf.getvalue()
 LINE_SEQ = ['寶僑', '瑪氏', '寶僑', 'CPG-紙品', '瑪氏', '寶僑', 'CPG-潔品', '瑪氏', '寶僑', '瑪氏',
             '寶僑', 'CPG-紙品', '瑪氏', '寶僑', 'CPG-潔品', '寶僑', '瑪氏', 'CPG-紙品', '瑪氏', '寶僑']
 N_NEW = [3, 2, 4, 1, 3, 2, 5, 2, 3, 1, 4, 2, 3, 2, 4, 1, 3, 2, 3, 3, 3]
@@ -63,7 +85,7 @@ PLAN = {
     ],
     "瑪氏": [
         [("1", ["qty"], ["未達出貨數"], "m", "不足一棧板"), ("2", ["qty"], ["效期不足"], "m", "效期不到允收"), ("3", ["qty"], ["效期問題"], "m", "")],
-        [("2", ["qty"], ["效期不足"], "m", ""), ("3", ["date"], ["約倉問題"], "c", "酷澎改到貨日")],
+        [("2", ["qty"], ["雙效期"], "m", "原廠分兩批效期，只出一批"), ("3", ["date"], ["約倉問題"], "c", "酷澎改到貨日")],      # 雙效期：2026-12-08 版新增的原因
         [("1", ["date"], ["約倉問題"], "m", ""), ("2", ["qty"], ["效期不足"], "m", "")],
         [("1", ["qty"], ["酷澎取消"], "c", ""), ("2", ["date"], ["約倉問題"], "m", "")],
         [("2", ["date", "qty"], ["效期不足", "車趟考量"], "m", "瑪氏改 11 月車趟")],
@@ -142,14 +164,19 @@ def build(s, verbose=True):
             for j in sorted(items):
                 brand, name, unit, box, price = CATALOG[line][j]
                 boxes = rng.choice([10, 12, 15, 20, 24, 30, 36, 40, 50]) * (3 if box == 1 else 1)
-                pre, n = PREFIX[line]
-                rows.append({"sku": f"9{n}{j + 1:02d}{(j * 37 + 11) % 100:02d}55", "barcode": f"47199{n}{j + 1:02d}{(j * 53 + 7) % 1000:03d}08", "yf": f"{pre}9{n}00{j + 1:03d}",
+                sku, bc, yf = item_codes(line, j)
+                rows.append({"sku": sku, "barcode": bc, "yf": yf,
                              "brand": brand, "name": name, "unit": unit, "box": box, "price": price, "qty": boxes * box, "ship": boxes * box})
             g = min(k + rng.choice([4, 5, 5, 6, 6, 7, 8]), len(WD) - 1)
             pos.append({"seq": seq, "no": str(no), "line": line, "grp": GROUP[line], "wh": rng.choice(WHS), "f": k, "dd": WD[g], "rows": rows, "status": "",
                         "pulled": False, "plan": [], "off": [], "last_round": -9, "type": "一般", "parent": "", "role": "", "recv": "未驗收", "born": False})
             seq += 1
     g_of = lambda p: idx_of(p["dd"])      # noqa: E731
+    # 改單統計「從訂單到出貨」（2026-12-10 版）是三格：原始下單 → 進系統時的出貨量 → 目前出貨。同事常在匯入前就先在整合表改掉出貨數量
+    # （原廠先說缺貨），第一格到第二格才會有差。每 5 張挑一張，第一品的出貨數量比下單少約 1/6（至少一箱）。不用亂數，其他假資料才不會跟著變。
+    for p in pos:
+        if p["seq"] % 5 == 2:
+            r = p["rows"][0]; r["pre"] = max(1, r["qty"] // r["box"] // 6) * r["box"]
 
     # ---------------------------------------------------------- 特別的幾張
     def pick(line, f_lo, f_hi, role, dd_idx=None):
@@ -216,7 +243,7 @@ def build(s, verbose=True):
                     continue
                 n += 1
                 ws.append([p["type"], p["line"], p["no"], p["wh"], f"桃園市示範區物流路 {p['seq'] % 40 + 1} 號（{p['wh']} 倉）", dt.datetime.combine(p["dd"], dt.time()), n,
-                           r["sku"], r["barcode"], r["yf"], r["brand"], r["name"], r["qty"], r["qty"], r["unit"], r["box"], round(r["qty"] / r["box"], 2),
+                           r["sku"], r["barcode"], r["yf"], r["brand"], r["name"], r["qty"], max(r["box"], r["qty"] - r.get("pre", 0)), r["unit"], r["box"], round(r["qty"] / r["box"], 2),
                            r["price"], r["price"], "相符", "", r["price"] * r["box"], r["price"] * r["qty"], 540, "(M)-\n(E)2027-12-31", "", None, None, "YYYY/MM/DD", None, p["parent"]])
         buf = io.BytesIO(); wb.save(buf)
         return buf.getvalue(), f"Coupang_PO_Integration_{day:%Y%m%d}.xlsx"
@@ -317,8 +344,12 @@ def build(s, verbose=True):
                     p["born"] = True; p["status"] = "已建立"
         if k == 2:
             ck.add(25)
-            ok(alice.post("/api/mars/products/import", data={"file": (open(os.path.join(OMS, "samples", "mars", "fake", "假_瑪氏商品總表.xlsx"), "rb"), "假_瑪氏商品總表.xlsx")},
+            ok(alice.post("/api/mars/products/import", data={"file": (io.BytesIO(mars_master()), "假_瑪氏商品總表.xlsx")},
                           content_type="multipart/form-data"), "mars products")
+            ck.add(12)
+            for j, (brand, name, unit, box, price) in enumerate(CATALOG["寶僑"]):      # 商品主檔：寶僑的品類（見 PG_CAT）
+                sku, bc, yf = item_codes("寶僑", j)
+                ok(jerry.post("/api/master/products", json={"barcode": bc, "sku_id": sku, "yf_sku": yf, "brand": brand, "product_name": name, "category": PG_CAT[brand]}), "master product")
         if not is_today:
             chan.run(k)                                                    # 蝦皮特選、MOMO 這一天的事（今天的分三段，排在下面）
             pch.run(k)                                                     # PChome 這一天的事（今天的分兩段）

@@ -245,7 +245,7 @@ FNT = notice_pdf(f(f"入庫通知單_{NO_A}.pdf"), NO_A, "DC6", A_ITEMS, EXP_A)
 r = s.upload("/api/mars/products/import", master_xlsx(f("假_瑪氏商品總表.xlsx"))); assert r.status_code == 200, r.get_json()
 r = s.upload("/api/shopee/conv/import", price_xlsx(f("假_紙潔價格本整合.xlsx"))); assert r.status_code == 200, r.get_json()
 r = s.upload("/api/momo/stamp", stamp_png(f("假_業務專用章.png"))); assert r.status_code == 200, r.get_json()
-IMG = os.path.join(DECK, "img"); os.makedirs(IMG, exist_ok=True)
+IMG = os.environ.get("REC_IMG") or os.path.join(DECK, "img"); os.makedirs(IMG, exist_ok=True)      # REC_IMG：單據圖改存別的地方（只重錄錄影、不換簡報上的單據圖時用）
 DRAWN = f(f"入庫通知單_{NO_A}_已畫.pdf")
 
 
@@ -327,7 +327,7 @@ def drop(id, paths, focus, shown=None, **kw):
 
 pg.goto(s.base + "/momo"); pg.wait_for_selector("#stages .st", timeout=15000)
 pg.evaluate("document.addEventListener('mousemove', e => { window.__mxy = [e.clientX, e.clientY]; }, true)")
-pg.mouse.move(760, 330); W(900)
+pg.mouse.move(720, 560); W(900)                     # 2026-12-14 版上傳區變矮、格子往上移，原本的 (760, 330) 會停在「待核缺貨與效期」的字上
 
 # 第一站 匯入訂單：一次丟兩個 MOMO 下載檔 → 合在一起預覽 → 確認匯入
 mark("s1_start", [".dzbox", "#stages"]); W(1200)
@@ -396,9 +396,9 @@ drop("z_drop", [FEC, FLOTS], [".dzbox"], files=[os.path.basename(FEC), os.path.b
 pg.wait_for_function("(() => { const t = document.querySelector('#tbl').innerText; return t.includes('效期不足') && t.includes('庫存不足') && !t.includes('請先上傳'); })()", timeout=15000)
 W(900); s.shot(os.path.join(LIVE, "x_z_toast.png"))
 ztxt = pg.inner_text("#tbl"); print("  待產拋單檔：", " / ".join(ztxt.split("\n")))
-assert all(k in ztxt for k in ("要出", "EC 可用", "合格效期可出", "出貨量", "結果", "OK", "效期不足 24", "庫存不足 18", "缺 42")), ztxt
+assert all(k in ztxt for k in ("要出", "EC 可用", "合格效期可出", "出貨量", "結果", "可出貨", "效期不足 24", "庫存不足 18", "缺 42")), ztxt
 pg.mouse.move(700, 560, steps=14); wheel(185)                                                  # 清單在畫面下緣被切掉，往下捲一點（2026-11-18 版這一格的說明多兩行，多捲 35，下面那排「效期門檻」才看得到）
-s.move_to(f"{ZROW} + tr + tr td:nth-child(8)", steps=14)
+s.move_to(f"{ZROW} + tr + tr td:nth-child(4)", steps=14)                                 # 停在倉別那一格（品項列是空的）：2026-12-14 版欄位變了，原本第 8 格會壓在「合格效期可出」的數字旁
 pg.wait_for_selector("#toasts .toast", state="detached", timeout=8000); W(200)
 box = pg.locator("#tbl").bounding_box(); assert box["y"] > 0 and box["y"] + box["height"] < 800, box   # 整張清單都在畫面裡
 mark("z_list", ["#tbl"]); W(1800)
@@ -458,7 +458,7 @@ assert pg.evaluate("scrollY") == 0
 mark("s6_list", ["#stages", "#tbl"]); W(1600)
 drop("s6_drop", [FNT], [".dzbox"])
 pg.wait_for_selector(".pv a.btn", timeout=15000); pg.wait_for_selector("#tbl a.btn", timeout=8000)
-assert pg.locator("#tbl tr.og").count() == 2 and "還沒收到" in pg.inner_text(ROW(NO_C)), pg.inner_text("#tbl")   # 2026-11-18 版：竹運出貨短出的 -1003 也在這一格，這次只丟 -1001 的通知單，它留著
+assert pg.locator("#tbl tr.og").count() == 2 and "尚未收到" in pg.inner_text(ROW(NO_C)), pg.inner_text("#tbl")   # 2026-11-18 版：竹運出貨短出的 -1003 也在這一格，這次只丟 -1001 的通知單，它留著
 wheel(60, n=4)                                               # 清單現在有兩列，第二列被畫面下緣切掉：往下捲一點
 box = pg.locator("#tbl").bounding_box(); top = pg.locator(".pv").bounding_box()["y"]; assert top > 0 and box["y"] + box["height"] < 806, (top, box)
 s.move_to(".pv a.btn", dx=.9, dy=.85); W(200)

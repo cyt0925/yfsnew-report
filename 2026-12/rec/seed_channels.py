@@ -195,10 +195,10 @@ class Channels:
                 return next(x for x in g["items"] if x["supplier_sku_id"] == sup)
         raise KeyError((url, key, code))
 
-    def s_adjust(self, c, key, code, qty, reason):
-        """改下採數量（待產 EIP 採購單那一格）。"""
+    def s_adjust(self, c, key, code, qty, reason, note=""):
+        """改下採數量（待產 EIP 採購單那一格）。2026-12-09 版起原因要從選項選（chstats.ADJ_REASONS），說明放備註。"""
         x = self.s_item(c, f"/api/shopee/purchase/plan?fulfil={self.shp[key]['fulfil']}", key, code)
-        self.ok(c.post("/api/shopee/purchase/adjust", json={"order_id": x["order_id"], "qty": qty, "reason": reason}), f"shopee adjust {key} {code}")
+        self.ok(c.post("/api/shopee/purchase/adjust", json={"order_id": x["order_id"], "qty": qty, "reason": reason, "note": note}), f"shopee adjust {key} {code}")
 
     def s_eip(self, c, *keys):
         """產出 EIP 採購單（數量不成箱的，系統在這裡自動下修）。"""
@@ -288,9 +288,10 @@ class Channels:
                 return next(x for x in g["items"] if (x.get("factory_code") or "") == MM[code][2] or (x.get("product_no") or "") == MM[code][0])
         raise KeyError((url, key, code))
 
-    def m_adjust(self, c, key, code, qty, reason):
+    def m_adjust(self, c, key, code, qty, reason, note=""):
+        """改下採數量。原因跟蝦皮特選一樣要從選項選（2026-12-09 版），說明放備註。"""
         x = self.m_item(c, "/api/momo/purchase/plan", key, code)
-        self.ok(c.post("/api/momo/purchase/adjust", json={"order_id": x["order_id"], "qty": qty, "reason": reason}), f"momo adjust {key} {code}")
+        self.ok(c.post("/api/momo/purchase/adjust", json={"order_id": x["order_id"], "qty": qty, "reason": reason, "note": note}), f"momo adjust {key} {code}")
 
     def m_eip(self, c, *keys):
         self.ok(c.post("/api/momo/purchase/generate", json={"inbound_nos": [self.m_no(k) for k in keys]}), f"momo eip {keys}")
@@ -384,12 +385,12 @@ class Channels:
               (-7, "09:25", "alice", lambda c: (qty("S4", "P3", 84), up(c, ["S4"]))),
               (-7, "09:50", "alice", lambda c: (self.shp["S5"].update(date=self.plus(-8, 10).isoformat()), up(c, ["S5"], f"PurchaseOrder_{self.day(-7):%Y%m%d}(1).xlsx"))),
               (-7, "10:35", "zhen", lambda c: self.s_confirm(c, "S4", "S5")),
-              (-6, "10:10", "alice", seq(lambda c: self.s_adjust(c, "S4", "P1", 48, "原廠配額不足，先下一半"), lambda c: self.s_eip(c, "S4"))),
+              (-6, "10:10", "alice", seq(lambda c: self.s_adjust(c, "S4", "P1", 48, "原廠缺貨", "原廠配額不足，先下一半"), lambda c: self.s_eip(c, "S4"))),
               (-5, "11:05", "alice", seq(self.s_eip_po, lambda c: self.s_short(c, "S4", [("P3", 24, ["效期不足"], "原廠這批效期太近")])))]
         new("S6", -5, DIRECT, 6, [("Z3", 200), ("Z4", 48), ("Z6", 144)])                 # 紙潔直送：改下採、系統自動下修、兩品缺貨
         new("C2", -5, SHIP, 5, [("P1", 120), ("P3", 60)])                                # 沒改的
         S += [(-5, "09:40", "alice", seq(lambda c: up(c, ["S6"]), lambda c: up(c, ["C2"], f"PurchaseOrder_{self.day(-5):%Y%m%d}(1).xlsx"))),
-              (-4, "09:55", "alice", seq(lambda c: self.s_adjust(c, "S6", "Z6", 72, "檔期結束，業務通知減量"), lambda c: self.s_eip(c, "S6"))),
+              (-4, "09:55", "alice", seq(lambda c: self.s_adjust(c, "S6", "Z6", 72, "業務調整數量", "檔期結束，業務通知減量"), lambda c: self.s_eip(c, "S6"))),
               (-4, "10:30", "zhen", seq(lambda c: self.stock(c, lots={"Z1": [(30, "20271215"), (60, "20280630")]}, ec={"Z1": 100, "Z2": 60}), lambda c: self.s_ship(c, "S5", "C2"))),
               (-3, "11:15", "alice", self.s_eip_po),
               (-2, "14:10", "alice", lambda c: self.s_short(c, "S6", [("Z4", 12, ["庫存不足"], "原廠缺貨"), ("Z3", 128, ["效期不足"], "到貨效期不到允收，只出 1 箱")]))]
@@ -430,7 +431,7 @@ class Channels:
         M += [(-10, "09:50", "alice", lambda c: mu(c, ["M4", "C2"])),
               (-9, "09:35", "alice", lambda c: (mq("M4", "A", 96), self.mm["M4"].update(date=self.after(self.mm["M4"]["date"])), mu(c, ["M4"], "UnsendList(1).xlsx"))),
               (-9, "10:20", "zhen", lambda c: self.m_confirm(c, "M4")),
-              (-9, "10:45", "alice", seq(lambda c: self.m_adjust(c, "M4", "E", 24, "原廠通知缺貨，先下 2 箱"), lambda c: self.m_eip(c, "M4", "C2"))),
+              (-9, "10:45", "alice", seq(lambda c: self.m_adjust(c, "M4", "E", 24, "原廠缺貨", "原廠通知缺貨，先下 2 箱"), lambda c: self.m_eip(c, "M4", "C2"))),
               (-8, "11:20", "alice", self.m_eip_po),
               (-6, "14:30", "alice", seq(lambda c: self.m_yx(c, "M4", {"E": 1}), lambda c: self.m_noship(c, "M4", "E")))]
         mn("M5", -6, "SDC", 6, [("D", 100), ("C", 5)])                                   # MOMO 改到貨日；貓餐包 100 盒、24 盒一箱 → 系統捨去成 96
@@ -450,7 +451,7 @@ class Channels:
         M += [(-2, "09:40", "alice", lambda c: mu(c, ["M9", "M10"])),
               (-1, "09:45", "alice", lambda c: (mq("M9", "H", 24), mu(c, ["M9"], "UnsendList(1).xlsx"))),
               (-1, "10:20", "zhen", lambda c: self.m_confirm(c, "M9")),
-              (-1, "10:45", "alice", seq(lambda c: self.m_adjust(c, "M10", "F", 0, "贈品，不下採"), lambda c: self.m_eip(c, "M9", "M10"))),
+              (-1, "10:45", "alice", seq(lambda c: self.m_adjust(c, "M10", "F", 0, "其他", "贈品，不下採"), lambda c: self.m_eip(c, "M9", "M10"))),
               (0, 0.27, "alice", self.m_eip_po, "am")]
         mn("M11", 0, "DC6", 6, [("A", 72), ("E", 24)])                                   # 今天新進的兩張
         mn("M12", 0, "DC1(自)", 7, [("I", 96), ("J", 60)])

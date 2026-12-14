@@ -1,6 +1,6 @@
 """錄四段：portal（首頁總覽）、stats（記一輪處理完成 → 改單統計 → 切換通路看蝦皮特選、MOMO）、
 guide（這一步怎麼做、歷程、手冊、講義、快到貨）、survey（通路作業問卷 → 填寫結果總表）。
-用法：python rec_portal.py            全部錄
+用法：python rec_portal.py            錄 portal、stats、guide 三段（survey 簡報已經不用，不指定就不錄）
       python rec_portal.py --seed     只灌資料、印出首頁和改單統計的數字（不開瀏覽器）
       python rec_portal.py survey     只錄某一段（portal／stats／guide／survey，可以給好幾個）
 假資料：酷澎在 seed_portal.py，蝦皮特選、MOMO 在 seed_channels.py，PChome 在 seed_pchome.py，問卷四個線別的答案在 seed_survey.py。
@@ -47,7 +47,13 @@ def numbers(s, info):
         print("  完成後又改:", p)
     for p in st["top_pos"][:8]:
         print("  最多次:", p["po_number"], p["lines"], p["rounds"], p["reasons"])
-    for ch in ("shopee", "momo"):
+    # 2026-12-10 版：從訂單到出貨（funnel）、各品類出貨情形（cats）
+    fn = st.get("funnel") or {}
+    print("  從訂單到出貨:", fn.get("pos"), "張 PO、", fn.get("items"), "品項", [(x["name"], x["boxes"], x["amt"]) for x in fn.get("steps", [])], "沒箱入數", fn.get("nobox"))
+    for c in st.get("cats") or []:
+        print("  品類:", c["name"], c["items"], "項", c["orig_amount"], "→", c["cur_amount"], "少", c["short_amount"], f"{c['short_pct']}%", "有少出", c["short_items"], "項",
+              "商品", c["goods_total"], "列出", len(c["goods"]), (c["top"] or {}).get("name"))
+    for ch in ("shopee", "momo", "pchome"):
         cs = tc.get(f"/api/portal/chstats?ch={ch}&month={m0}&month_to={m1}").get_json()
         print(f"\n== 改單統計（{cs['name']}）{m0}～{m1} ==")
         print("  合計:", cs["total"], cs["srcs"])
@@ -55,6 +61,10 @@ def numbers(s, info):
             print("  月:", m)
         for r in cs["lines"]:
             print("  線別:", r)
+        fn = cs.get("funnel") or {}
+        print("  從訂單到出貨:", {k: v for k, v in fn.items() if k not in ("steps",)}, [(x.get("name"), x.get("boxes")) for x in fn.get("steps", [])])
+        for c in cs.get("cats") or []:
+            print("  品類:", {k: v for k, v in c.items() if k not in ("goods",)}, "商品", len(c.get("goods") or []))
         print(f"  {cs['srcs'][0]}內容:", [(x["name"], x["count"]) for x in cs["what"]])
         print("  我方修改原因:", [(x["name"], x["count"], x["cut"]) for x in cs["reasons"]])
         for e in cs["events"]:

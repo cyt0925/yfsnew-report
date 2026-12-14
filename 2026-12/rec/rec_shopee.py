@@ -375,8 +375,8 @@ total = (s.events[-1]["timestamp"] - s.events[0]["timestamp"]) / 1000
 s.save("shopee"); s.close()
 
 # ── 第 6 站的靜態圖：原本的採購單、系統畫好的採購單 ────────────────────────
-os.makedirs(os.path.join(DECK, "img"), exist_ok=True)
-render(f_pdf, os.path.join(DECK, "img", "shopee_pdf_before.png")); render(f_drawn, os.path.join(DECK, "img", "shopee_pdf_after.png"))
+IMG = os.environ.get("REC_IMG") or os.path.join(DECK, "img"); os.makedirs(IMG, exist_ok=True)      # REC_IMG：單據圖改存別的地方（只重錄錄影、不換簡報上的單據圖時用）
+render(f_pdf, os.path.join(IMG, "shopee_pdf_before.png")); render(f_drawn, os.path.join(IMG, "shopee_pdf_after.png"))
 print("\n各記號的 focus 與那一刻的範圍 [x0, y0, x1, y1]：")
 for id, focus, box in FRAMES:
     print(f"  {id:<15} {box}  {focus}")
