@@ -418,3 +418,20 @@ p.dsub{font-size:36px;color:var(--ink);font-weight:900;top:100px;padding-left:20
 
 /* 數字後面一定要跟著單位（使用者指定） */
 .data .fig .n b small{font-size:30px;font-weight:900;margin-left:6px}
+
+/* 12/14 時間軸 11 個點：間距變窄，字縮一點 */
+#s-timeline .tl .ev{width:220px;margin-left:-110px}
+#s-timeline .tl .ev b{font-size:25px}
+#s-before .bf{top:226px;gap:12px}
+#s-before .bf .row{height:96px}
+#s-before .bf .row b{font-size:28px}
+#s-before .bf .row p{font-size:23px}
+#s-before .closing{bottom:70px}
+#s-next .goals{grid-template-columns:repeat(5,1fr);gap:20px}
+#s-next .goal{padding:24px 24px 26px}
+#s-next .goal b{font-size:27px}
+#s-next .goal p{font-size:21px}
+#s-next .goal:first-child{border-top:8px solid #2f3a4a}
+.road .stop.next small{display:block;font-size:20px;font-weight:700;color:var(--soft);margin-top:2px}
+.road .stop.next i{background:var(--bg)}
+.road .stop.next img{width:auto;height:140px;margin-top:20px}

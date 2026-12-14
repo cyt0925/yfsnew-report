@@ -144,7 +144,7 @@ const TRIO = window.__LSTEPS = [
     only: { momo: '六格。多了核缺貨效期、畫入庫通知單。', shopee: '六格。多了差異待確認、待通知蝦皮。', pchome: '四格。幾乎不改單，流程最短。' } },
   { no: 2, auto: 1500, h: '檔案放進來　系統自己認', p: '系統辨識是哪一種檔案，先列出預覽，確認之後才寫入。匯入完，格子上就出現要處理的數量。',
     go: { momo: 's1_preview', shopee: 's1_preview', pchome: 'h_preview' },
-    only: { momo: '一次可以放多份未出貨清單。', shopee: '匯入時選履約方式。', pchome: '業務的檔與後台原檔都收。' } },
+    only: { momo: '一次可以放多份未出貨清單。', shopee: '同一張單重傳，只標出有變的地方。', pchome: '業務的檔與後台原檔都收。' } },
   { no: 2, auto: 3200, go: { momo: 's1_done', shopee: 's1_done', pchome: 'h_list' }, focus: { momo: ['#stages'], shopee: ['#stages'], pchome: ['#stages'] } },
   { no: 3, auto: 3800, h: '勾選訂單　一次產出採購單', p: '系統依價格本換算箱數，產出公司 EIP 系統要用的採購單，不必再用 Excel 查表。',
     from: { momo: 's3_list', shopee: 's3_list', pchome: 'h_eip_pick' }, go: { momo: 's3_done', shopee: 's3_done', pchome: 'h_eip' },
@@ -188,10 +188,10 @@ const lanesScene = { el: $('#s-lanes'), steps: TRIO.length, script: TRIO, async 
 // ───────── 各場景的劇本 ─────────
 const PORTAL = [
   { auto: 1700, rec: 'portal', at: 'p_start', mini: true, wide: true, ring: false },
-  { auto: 1800, at: 'p_start', wide: true, ring: false, sub: '酷澎、蝦皮特選、MOMO、PChome 共用的首頁。' },
+  { auto: 1800, at: 'p_start', wide: true, ring: false, sub: '每個通路共用同一個首頁。' },
   { auto: 4200, at: 'p_today', sub: '今天該處理的事，系統先列出來。', note: ['今日事項', '快到貨還沒完成的訂單、通路改過的訂單、還沒產出的出貨檔，都會列在這裡。點一下就到那一頁處理。'] },
-  { at: 'p_channels', sub: '四個通路的狀況放在同一頁。', note: ['各通路系統', '今天進了幾張新訂單、還有幾張等待出貨，不必分別登入各個後台查看。'] },
-  { play: 'p_bottom', noteAt: 'br', sub: '改單佔比與操作紀錄。', note: ['本月改單與操作紀錄', '各通路這個月有多少比例的訂單改過、主要原因是什麼，以及最近誰在哪個系統做了什麼，都查得到。'] },
+  { at: 'p_channels', noteAt: 'br', sub: '各通路的狀況放在同一頁。', note: ['各通路系統', '今天進了幾張新訂單、還有幾張等待出貨，不必分別登入各個後台查看。'] },
+  { play: 'p_bottom', noteAt: 'br', sub: '改單佔比與操作紀錄。', note: ['本月改單與操作紀錄', '各通路這個月改單的比例、主要原因是什麼，以及最近誰在哪個系統做了什麼，都查得到。'] },
 ];
 const STATS = [   // 記號見 rec/record_portal.py：r_* 記一筆修改紀錄；v1～v4 是改單統計頁的四個大標；c_* 切換通路
   { auto: 2400, rec: 'stats', at: 'r_list', wide: true, ring: false, sub: '通路改了數量或到貨日，同仁處理完之後，要記下這一次做了什麼。' },
@@ -199,6 +199,8 @@ const STATS = [   // 記號見 rec/record_portal.py：r_* 記一筆修改紀錄�
   { auto: 2200, play: 'r_filled', sub: '用點選的方式記錄，不必打字。', note: ['記下這一次處理', '選擇處理的階段、做了什麼、主要原因。幾個點選就完成。'] },
   { play: 'r_done', sub: '沒有記錄，就不能結案。', note: ['處理完成', '紀錄填完才能按「處理完成」。這一步由系統把關，不靠同仁自己記得。'] },
   { auto: 3000, play: 'v1', sub: '一筆一筆的紀錄，累積成統計。', note: ['改單概況', '這段期間有幾張訂單、其中幾張改過、佔多少比例、總共處理幾次，一句話講完。'] },
+  { play: 'f_fun', noteAt: 'br', sub: '改單最後造成多少影響，一眼看得到。', note: ['從訂單到出貨', '酷澎原本下單多少、進系統時調整成多少、最後實際出貨多少，每一段少了幾箱、多少金額。畫面為示範資料。'] },
+  { play: 'f_cats', noteAt: 'br', sub: '少出集中在哪些品類、哪些商品。', note: ['各品類出貨情形', '每個品類少出多少，點開就看得到是哪幾個商品、哪幾張訂單。可以拿來和原廠、通路討論。'] },
   { play: 'v2', noteAt: 'br', sub: '改單發生在哪個階段、原因是什麼。', note: ['處理階段與改單原因', '上排是收單、排單、出貨各處理了幾次，下面是各種改法的原因。原因看得出來，才能回頭和通路、廠商討論如何減少改單。'] },
 ];
 const HABITS = [
