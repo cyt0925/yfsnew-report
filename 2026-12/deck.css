@@ -258,7 +258,7 @@ p.dsub.swap{opacity:0}
 #bleed svg{position:absolute;display:block}
 #bleed .c1{left:0;top:0;width:calc(var(--k,1)*300px);height:calc(var(--k,1)*170px)}
 #bleed .c2{left:calc(var(--bx,64%) - var(--k,1)*620px);bottom:0;width:calc(var(--k,1)*620px);height:calc(var(--k,1)*200px)}
-body[data-scene="s-cover"] #bleed,body[data-scene="s-thanks"] #bleed{opacity:1}
+body[data-scene="s-cover"] #bleed,body[data-scene="s-thanks"] #bleed,body[data-scene="s-close"] #bleed{opacity:1}
 
 @keyframes rise{from{transform:translateY(70px);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(-10% 0 -10% 0)}}
 @keyframes fadeup{from{opacity:0;transform:translateY(18px)}}
@@ -535,3 +535,6 @@ p.dsub{font-size:36px;color:var(--ink);font-weight:900;top:100px;padding-left:20
 .issue{top:270px} .issue .hero{padding:44px 38px} .issue .mine{padding:30px 30px}
 .speed{top:270px;grid-template-columns:460px 1fr} .speed .steps{gap:24px} .speed .s{padding:20px 24px}
 .h1wrap{top:270px} .users .cols{height:470px} .facts{gap:28px} .facts .f{padding:32px 34px}
+
+/* 收尾標語頁（12/14）：跟封面同樣兩行、左右對齊 */
+.close h1{top:330px}
