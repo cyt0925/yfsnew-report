@@ -208,7 +208,7 @@ const HABITS = [
 ];
 
 // ───────── 導覽 ─────────
-const CHAPTERS = ['課題', '成果', '解決的問題', '三個通路', '數據化', '留下做法', '配合同仁', '同仁回饋', '提出需求', '下一步', '總結'];
+const CHAPTERS = ['課題', '成果', '例子', '課題一', '課題二', '下一步', '總結', '附錄'];
 const SC = [];            // { id, ch 章節, topic 回應哪個課題, scene }
 let si = 0, step = 0, busy = false, queued = 0;
 function chrome() {
@@ -275,18 +275,18 @@ addEventListener('click', e => { if (e.clientX < innerWidth * .15) prev(); else 
   SC.push(
     { ch: -1, scene: S('s-cover') },
     { ch: 0, scene: S('s-topics') },
-    { ch: 1, scene: S('s-nums') }, { ch: 1, scene: S('s-timeline') }, { ch: 1, scene: S('s-promise') },
-    { ch: 2, scene: S('s-before') }, { ch: 2, scene: S('s-cmp') },
-    { ch: 3, topic: [1], scene: lanesScene },
-    { ch: 4, topic: [1], scene: S('s-data') }, { ch: 4, topic: [1], scene: demoScene($('#s-portal'), dPortal, PORTAL) },
-    { ch: 4, topic: [1], scene: demoScene($('#s-stats'), dStats, STATS) },
-    { ch: 5, topic: [1], scene: habitScene },
-    { ch: 6, topic: [2], scene: S('s-fit') },
-    { ch: 7, topic: [1, 2], scene: S('s-gain') },
-    { ch: 8, topic: [1, 2], scene: S('s-ask') },
-    { ch: 9, scene: S('s-next') },
-    { ch: 10, topic: [1, 2], scene: S('s-answer') },
+    { ch: 1, scene: S('s-nums') }, { ch: 1, scene: S('s-scale') },
+    { ch: 2, scene: S('s-cmp') }, { ch: 2, topic: [1], scene: S('s-issue') }, { ch: 2, scene: S('s-speed') },
+    { ch: 3, topic: [1], scene: S('s-habit1') },
+    { ch: 4, topic: [2], scene: S('s-fit') }, { ch: 4, topic: [2], scene: S('s-gain') },
+    { ch: 5, scene: S('s-next') },
+    { ch: 6, topic: [1, 2], scene: S('s-answer') },
     { ch: -1, scene: S('s-thanks') },
+    { ch: 7, scene: S('s-appx') },
+    { ch: 7, scene: lanesScene },
+    { ch: 7, scene: demoScene($('#s-portal'), dPortal, PORTAL) },
+    { ch: 7, scene: demoScene($('#s-stats'), dStats, STATS) },
+    { ch: 7, scene: habitScene },
   );
   SC.forEach(s => s.id = s.scene.el.id);
   // 網址後面加 #場景/步驟 可以直接跳過去（排練用），例如 #s-lanes/4
