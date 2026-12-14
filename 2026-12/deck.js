@@ -1,5 +1,6 @@
 /* AI 流程再造 落實制度化 —— 簡報引擎
-   系統畫面不是影片也不是截圖：是用 rrweb 把「在本機假資料系統上的操作」錄成網頁事件，這裡重播。
+   （2026-12-14 起簡報不再重播錄影，系統畫面改用 rec/shots.py 從錄影截的圖；下面重播的程式留著備用）
+   原本的做法：系統畫面不是影片也不是截圖，是用 rrweb 把「在本機假資料系統上的操作」錄成網頁事件，這裡重播。
    所以放大不會糊，而且每一步由講者按鍵才往下走。
    錄影檔在 rec/*.json，裡面的記號（mark）是每一步的分界；錄製腳本在 repo 的 tools/ 底下。 */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -129,7 +130,7 @@ function staticScene(sec) {
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
   return { el: sec, steps: 1, async go() {                 // 只有一步：按一下進到這頁，內容自己依 data-at 的順序出現
       clear(); sec.classList.add('go');
-      els.forEach(e => { if (!e.classList.contains('in')) timers.push(setTimeout(() => { e.classList.add('in'); $$('.cnt', e).forEach(countUp); }, 350 + (+e.dataset.at - 1) * 480)); }); },
+      els.forEach(e => { if (!e.classList.contains('in')) timers.push(setTimeout(() => { e.classList.add('in'); $$('.cnt', e).forEach(countUp); }, 250 + (+e.dataset.at - 1) * 320)); }); },
     leave() { clear(); sec.classList.remove('go'); setTimeout(() => { if (!sec.classList.contains('on')) els.forEach(e => e.classList.remove('in')); }, 500); } };
 }
 
@@ -205,7 +206,7 @@ const HABITS = [
 ];
 
 // ───────── 導覽 ─────────
-const CHAPTERS = ['課題', '成果', '例子', '課題一', '課題二', '下一步', '總結', '附錄'];
+const CHAPTERS = ['課題', '成果', '系統做的事', '同仁做到的事', '配合同仁', '下一步', '總結', '附錄'];
 const SC = [];            // { id, ch 章節, topic 回應哪個課題, scene }
 let si = 0, step = 0, busy = false, queued = 0;
 function chrome() {
@@ -238,14 +239,26 @@ function prev() {
 }
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (document.body.classList.contains('black') && !['b', 'B', '.'].includes(e.key)) document.body.classList.remove('black');
   if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.code === 'KeyF') { e.preventDefault(); document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === 'b' || e.key === 'B' || e.key === '.') { e.preventDefault(); document.body.classList.toggle('black'); }   // 簡報筆的黑畫面鍵
+  else if (e.key === 'g' || e.key === 'G' || e.key === 'o' || e.key === 'O') { e.preventDefault(); overview(); }             // 全部頁面，點一下跳過去
+  else if (e.key === 'Escape' && document.body.classList.contains('ov')) { e.preventDefault(); overview(false); }
   else if (e.key === 'Home') goto(0, 0, false);
   else if (e.key === 'End') goto(SC.length - 1, 0, false);
 });
 setInterval(() => { const ae = document.activeElement; if (ae && ae.tagName === 'IFRAME') { ae.blur(); window.focus(); } }, 200);
-addEventListener('click', e => { if (e.clientX < innerWidth * .15) prev(); else next(); });
+addEventListener('click', e => { if (document.body.classList.contains('ov') || e.target.closest('#ov')) return; if (e.clientX < innerWidth * .15) prev(); else next(); });
+function overview(show = !document.body.classList.contains('ov')) {   // 全部頁面一覽：按 G 打開，點一頁跳過去，Esc 關掉
+  let ov = $('#ov');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'ov'; document.body.appendChild(ov);
+    ov.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { overview(false); goto(+b.dataset.i, 0, true); } else overview(false); }); }
+  if (show) ov.innerHTML = '<div class="g">' + SC.map((s, i) => { const t = s.scene.el.querySelector('h2, h1, h3'); const name = (t ? t.innerHTML.replace(/<br\s*\/?>|<\/span>/g, ' ').replace(/<[^>]+>/g, '') : s.id).replace(/\s+/g, ' ').trim();
+    return `<button data-i="${i}" class="${i === si ? 'now' : ''}"><small>${i + 1}${s.ch >= 0 ? '　' + CHAPTERS[s.ch] : ''}</small>${name}</button>`; }).join('') + '</div>';
+  document.body.classList.toggle('ov', show);
+}
 
 // ───────── 啟動 ─────────
 (async function boot() {
@@ -254,36 +267,20 @@ addEventListener('click', e => { if (e.clientX < innerWidth * .15) prev(); else 
     const sp = e.target.closest('span'); if (!sp) return; e.stopPropagation();
     const i = SC.findIndex(s => s.ch === [...sp.parentNode.children].indexOf(sp)); if (i >= 0 && !busy) goto(i, 0, true);
   });
-  const dPortal = new Demo($('#d-portal')), dStats = new Demo($('#d-stats')), dHabit = new Demo($('#d-habit'));
-  const safe = p => p.catch(err => console.warn('錄影載入失敗', err));
-  await Promise.all([
-    safe(dPortal.add('portal')), safe(dStats.add('stats')), safe(dHabit.add('guide')), safe(dHabit.add('stats')),
-    safe(load('momo').then(ev => L.recs.momo = new Rec(ev, $('#rr-momo')))), safe(load('shopee').then(ev => L.recs.shopee = new Rec(ev, $('#rr-shopee')))), safe(load('pchome').then(ev => L.recs.pchome = new Rec(ev, $('#rr-pchome')))),
-  ]);
-  dPortal.use('portal'); dStats.use('stats'); if (dHabit.recs.guide) dHabit.use('guide');
-  const habitScene = { el: $('#s-habit'), steps: HABITS.length + 1, script: [{ auto: 3800 }, { auto: 3800 }, { auto: 3800 }, { auto: 3800 }, {}], async go(i) {
-    $$('#s-habit .habit').forEach((e, k) => { e.classList.toggle('now', k === i); e.classList.toggle('seen', k < i || i >= HABITS.length); });
-    $('#habit-wrap').classList.toggle('on', i >= HABITS.length);
-    const h = HABITS[Math.min(i, HABITS.length - 1)]; if (!dHabit.recs[h.rec]) return;
-    dHabit.use(h.rec); dHabit.cur.jump(h.at); await sleep(220);
-    const focus = h.focus || dHabit.cur.focusOf(h.at); dHabit.frame(focus, { pad: 30 }); dHabit.spot(null);
-  } };
+  // 2026-12-14 起不再現場重播錄影：系統畫面改成截圖（rec/shots.py），每按一次就是下一頁
   const S = id => staticScene($('#' + id));
   SC.push(
     { ch: -1, scene: S('s-cover') },
     { ch: 0, scene: S('s-topics') },
     { ch: 1, scene: S('s-nums') }, { ch: 1, scene: S('s-scale') },
-    { ch: 2, scene: S('s-cmp') }, { ch: 2, topic: [1], scene: S('s-issue') }, { ch: 2, scene: S('s-speed') },
-    { ch: 3, topic: [1], scene: S('s-habit1') },
+    { ch: 2, scene: S('s-cmp') }, { ch: 2, scene: S('s-speed') },
+    { ch: 3, topic: [1], scene: S('s-turn') }, { ch: 3, topic: [1], scene: S('s-issue') },
+    { ch: 3, topic: [1], scene: S('s-habit1') }, { ch: 3, topic: [1], scene: S('s-self') },
     { ch: 4, topic: [2], scene: S('s-fit') }, { ch: 4, topic: [2], scene: S('s-gain') },
     { ch: 5, scene: S('s-next') },
     { ch: 6, topic: [1, 2], scene: S('s-answer') },
     { ch: -1, scene: S('s-close') },
-    { ch: 7, scene: S('s-appx') },
-    { ch: 7, scene: lanesScene },
-    { ch: 7, scene: demoScene($('#s-portal'), dPortal, PORTAL) },
-    { ch: 7, scene: demoScene($('#s-stats'), dStats, STATS) },
-    { ch: 7, scene: habitScene },
+    { ch: 7, scene: S('s-appx') }, { ch: 7, scene: S('s-apx-a') }, { ch: 7, scene: S('s-apx-b') }, { ch: 7, scene: S('s-apx-c') }, { ch: 7, scene: S('s-apx-d') },
     { ch: -1, scene: S('s-thanks') },
   );
   SC.forEach(s => s.id = s.scene.el.id);
