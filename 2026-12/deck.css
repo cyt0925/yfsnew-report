@@ -604,3 +604,6 @@ body.ov #ov{display:block}
 .speed figure.lanes3 .ln span{background:var(--c);color:#fff;font-weight:900;font-size:21px;border-radius:10px;padding:10px 0;text-align:center}
 .speed figure.lanes3 .ln img{width:100%;display:block;border-radius:8px;border:1px solid #eee}
 .apx figure.shot.full img{max-width:1704px}
+
+/* 12/28 謝謝大家下面加「敬請指教」 */
+.thanks .sub{top:640px}
