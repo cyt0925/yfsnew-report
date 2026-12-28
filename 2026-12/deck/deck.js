@@ -277,7 +277,7 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
     { ch: 2, scene: S('s-dash') }, { ch: 2, scene: S('s-dash2') },
     { ch: 3, scene: S('s-speed') }, { ch: 3, scene: S('s-cmp') }, { ch: 3, scene: S('s-tools') },
     { ch: 4, scene: S('s-chain') }, { ch: 4, scene: S('s-issue') }, { ch: 4, scene: S('s-statsf') }, { ch: 4, scene: S('s-impact') },
-    { ch: 5, scene: S('s-habit1') }, { ch: 5, scene: S('s-self') },
+    { ch: 5, scene: S('s-habit1') }, { ch: 5, scene: S('s-sop') }, { ch: 5, scene: S('s-self') },
     { ch: 6, scene: S('s-fit') }, { ch: 6, scene: S('s-gain') },
     { ch: 7, scene: S('s-next') },
     { ch: 8, scene: S('s-answer') },

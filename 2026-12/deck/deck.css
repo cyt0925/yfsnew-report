@@ -794,3 +794,13 @@ p.lead .demo{display:inline-block;margin-left:14px;vertical-align:4px;font-size:
 
 .feats{gap:20px} .feats .f{padding:22px 26px 20px} .feats .f b{font-size:30px} .feats .f p{font-size:22px} .feats .f span{font-size:22px}
 .tools2 .t{padding:36px 42px 30px} .tools2 .hd b{font-size:56px;margin-bottom:20px} .tools2 .row{padding:22px 0;grid-template-columns:130px 1fr} .tools2 .row small{font-size:25px} .tools2 .row p{font-size:29px}
+
+/* 12/28 SOP 搬進系統之後 */
+.sop4{top:250px}
+.sopfoot{position:absolute;left:96px;right:96px;top:600px;display:grid;gap:18px}
+.sopfoot>div{display:grid;grid-template-columns:160px 1fr;align-items:center;background:#fff;border-radius:18px;padding:22px 30px;box-shadow:0 16px 40px -30px rgba(60,10,30,.45)}
+.sopfoot span{font-size:24px;font-weight:900;color:var(--crimson)}
+.sopfoot b{font-size:30px;font-weight:900}
+
+.tools2 .row.use p b{color:var(--crimson);font-size:1.25em;font-weight:900}
+.tools2 .t{padding-top:28px;padding-bottom:22px} .tools2 .hd b{margin-bottom:12px} .tools2 .row{padding:16px 0}
