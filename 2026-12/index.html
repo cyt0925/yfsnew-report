@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1228i">
+<link rel="stylesheet" href="deck.css?v=1228k">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -186,7 +186,7 @@
         <div class="mine" data-at="5"><div class="k">MOMO 改單 40 次</div><div class="v"><b>28</b> 次是我方修改</div><p>MOMO 自己改的 7 次</p></div>
       </div>
     </div>
-    <div class="closing small" data-at="6">改單大多出在車趟、缺貨，可以拿這些數字和物流、採購一起檢討。<span class="todo">待補：酷澎從訂單到出貨，少出幾 %</span></div>
+    <div class="closing small" data-at="6">改單大多出在車趟、缺貨，可以拿這些數字和物流、採購一起檢討。</div>
   </section>
 
   <!-- 例子三：複製的速度。三排格子是 rec/shots.py 截的 shot_lane_*（順序跟左邊清單一樣） -->
@@ -212,14 +212,35 @@
   <!-- 改單最後少出多少：中控台「本月改單」點進去的改單統計（原本附錄的兩張截圖）。系統 12/9 為了主管要看「最後造成什麼影響」而加 -->
   <section class="scene" id="s-impact">
     <h2 class="title">改單最後少出多少</h2>
-    <p class="lead">從中控台的本月改單點進去，看得到改單最後造成的影響。（畫面為示範資料）</p>
-    <div class="impact">
-      <div class="col">
-        <figure class="shot" data-at="1"><img src="img/shot_fun.jpg?v=1228h" alt=""><figcaption><b>從訂單到出貨</b>原本下單多少、進系統時剩多少、最後出了多少，每一段少了幾箱。</figcaption></figure>
-        <div class="why12" data-at="3"><b>為什麼加這兩塊</b><p>12/9 加上：主管看過之後，要知道改單最後造成什麼影響。少出的箱數和品類，可以拿來和原廠、通路討論。</p></div>
+    <p class="lead">從中控台的本月改單點進去，看得到每個通路原本下單多少、最後出了多少。</p>
+    <div class="funnel">
+      <div class="fr" data-at="1" style="--c:var(--red)">
+        <div class="who"><img src="sys/static/logo_coupang.png" alt="">酷澎</div>
+        <div class="bar"><i style="width:74%"></i><span class="to">目前出貨 176,456 箱</span></div>
+        <div class="pct"><b>74</b><small>%</small></div>
+        <p><b class="o">原始下單 244,206 箱</b>少 67,750 箱，大多是進系統之後改單少掉的。少出比例最高的品類：Fem、Hair、寵物，都在三成以上。</p>
       </div>
-      <figure class="shot" data-at="2"><img src="img/shot_cats.jpg?v=1228h" alt=""><figcaption><b>各品類出貨情形</b>少出集中在哪些品類、哪些商品，點開就看得到是哪幾張訂單。</figcaption></figure>
+      <div class="fr" data-at="2" style="--c:var(--orange)">
+        <div class="who"><img src="sys/static/logo_shopee.png" alt="">蝦皮特選</div>
+        <div class="bar"><i style="width:91%"></i><span class="to">目前出貨 99,618 箱</span></div>
+        <div class="pct"><b>91</b><small>%</small></div>
+        <p><b class="o">原始下單 109,303 箱</b>少 9,685 箱，主要是出貨前原廠缺貨下修，寵物最多。</p>
+      </div>
+      <div class="fr" data-at="3" style="--c:var(--pink)">
+        <div class="who"><img src="sys/static/logo_momo.png" alt="">MOMO</div>
+        <div class="bar"><i style="width:63%"></i><span class="to">目前出貨 12,747 箱</span></div>
+        <div class="pct"><b>63</b><small>%</small></div>
+        <p><b class="o">原始下單 20,153 箱</b>少 7,406 箱：收單後業務調整少 5,885 箱，出貨前缺貨再少 1,521 箱。</p>
+      </div>
+      <div class="fr" data-at="4" style="--c:var(--pchome)">
+        <div class="who"><img src="sys/static/logo_pchome.png" alt="">PChome</div>
+        <div class="bar"><i style="width:100%"></i><span class="to">目前出貨 8,094 箱</span></div>
+        <div class="pct"><b>100</b><small>%</small></div>
+        <p><b class="o">原始下單 8,093 箱</b>十二月起，幾乎沒有少出。</p>
+      </div>
     </div>
+    <div class="fn-note" data-at="5">數字來自正式站改單統計，全部期間，統計到 12/28。比例是「目前出貨占原始下單」，酷澎依金額計（同一張單有箱、盒、包），其他通路依箱數。</div>
+    <div class="fn-why" data-at="5"><b>為什麼要看這個</b>12/9 加上：主管看過之後，要知道改單最後造成什麼影響。少出的量和原因，可以拿去和原廠、通路討論缺貨和下單量。</div>
   </section>
 
   <!-- 課題一的回答：做法變成習慣（看每月使用人數、改單紀錄） -->
@@ -356,7 +377,7 @@
   </div>
 </div>
 
-<script src="deck.js?v=1228i"></script>
+<script src="deck.js?v=1228k"></script>
 <div id="sweep"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i></div>
 </body>
 </html>
