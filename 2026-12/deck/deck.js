@@ -213,7 +213,8 @@ function chrome() {
   const s = SC[si]; $('#foot').classList.toggle('hide', s.ch < 0); document.body.dataset.scene = s.id; document.body.dataset.step = step;
   $$('#chapters span').forEach((e, i) => e.classList.toggle('now', i === s.ch));
   $('#tp1').classList.toggle('on', (s.topic || []).includes(1)); $('#tp2').classList.toggle('on', (s.topic || []).includes(2));
-  $('#pageno').textContent = `${si + 1} / ${SC.length}`;
+  const main = SC.filter(x => !x.appx).length;   // 頁碼只算正文；附錄顯示「附錄」
+  $('#pageno').textContent = s.appx ? '附錄' : `${si + 1} / ${main}`;
 }
 let autoT = 0;                                            // 「自動接下一步」的計時器
 async function goto(i, st, fwd) {
@@ -231,7 +232,7 @@ async function goto(i, st, fwd) {
   const sc = SC[i].scene.script, ms = fwd && !window.__noauto && sc && sc[st] && sc[st].auto;
   if (ms) autoT = setTimeout(() => { if (si === i && step === st && !busy) next(); }, ms);
 }
-function next() { if (busy) { queued = 1; return; } if (step < SC[si].scene.steps - 1) goto(si, step + 1, true); else if (si < SC.length - 1) goto(si + 1, 0, true); }
+function next() { if (busy) { queued = 1; return; } if (step < SC[si].scene.steps - 1) goto(si, step + 1, true); else if (si < SC.length - 1 && !(SC[si + 1].appx && !SC[si].appx)) goto(si + 1, 0, true); }   // 謝謝大家是最後一頁：附錄不在按鍵的順序裡
 function prev() {
   if (busy) { queued = -1; return; }
   if (step > 0) { const sc = SC[si].scene.script; let s = step - 1; while (s > 0 && sc && sc[s - 1] && sc[s - 1].auto) s--; goto(si, s, false); }   // 往回時跳過自動接上的那幾步，回到上一次按的地方
@@ -280,8 +281,8 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
     { ch: 5, scene: S('s-next') },
     { ch: 6, topic: [1, 2], scene: S('s-answer') },
     { ch: -1, scene: S('s-close') },
-    { ch: 7, scene: S('s-appx') }, { ch: 7, scene: S('s-apx-a') }, { ch: 7, scene: S('s-apx-b') }, { ch: 7, scene: S('s-apx-c') }, { ch: 7, scene: S('s-apx-d') },
     { ch: -1, scene: S('s-thanks') },
+    { ch: 7, appx: true, scene: S('s-appx') }, { ch: 7, appx: true, scene: S('s-apx-a') }, { ch: 7, appx: true, scene: S('s-apx-b') }, { ch: 7, appx: true, scene: S('s-apx-c') }, { ch: 7, appx: true, scene: S('s-apx-d') },
   );
   SC.forEach(s => s.id = s.scene.el.id);
   // 網址後面加 #場景/步驟 可以直接跳過去（排練用），例如 #s-lanes/4
