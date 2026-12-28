@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1228u">
+<link rel="stylesheet" href="deck.css?v=1228y">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -61,18 +61,18 @@
     <div class="closing" data-at="3">這次的報告，就是這兩個課題的回答。</div>
   </section>
 
-  <!-- 3 先講結果（講稿第 3 頁）。數字見 data/結果_2026-12-03.md -->
+  <!-- 3 先講結果（講稿第 3 頁）。數字見 data/結果_2026-12-28.md -->
   <section class="scene" id="s-nums">
     <h2 class="title">三個月 從一個通路做到四個通路</h2>
-    <p class="lead">九月到十二月初</p>
+    <p class="lead">九月到十二月底</p>
     <div class="hero4">
       <div class="h" data-at="1"><div class="v">1<i>→</i><span class="cnt" data-from="1" data-to="4">4</span><small>個</small></div><div class="k">通路共用一套系統</div></div>
-      <div class="h" data-at="2"><div class="v"><span class="cnt" data-from="0" data-to="846">846</span><small>張</small></div><div class="k">訂單經系統處理</div></div>
-      <div class="h" data-at="3"><div class="v">約 <span class="cnt" data-from="0" data-to="20">20</span><small>萬箱</small></div><div class="k">出貨量</div></div>
+      <div class="h" data-at="2"><div class="v"><span class="cnt" data-from="0" data-to="1446">1,446</span><small>張</small></div><div class="k">訂單經系統處理</div></div>
+      <div class="h" data-at="3"><div class="v">約 <span class="cnt" data-from="0" data-to="28">28</span><small>萬箱</small></div><div class="k">出貨量</div></div>
       <div class="h" data-at="4"><div class="v"><span class="cnt" data-from="0" data-to="13">13</span><small>位</small></div><div class="k">同仁在用</div></div>
     </div>
     <div class="kept" data-at="5">上次承諾的寶僑商品主檔自動化、瑪氏出貨，都已上線</div>
-    <div class="src-row" data-at="5">數字統計至 12/3</div>
+    <div class="src-row" data-at="5">數字統計至 12/28</div>
   </section>
 
   <!-- 這三個月做了哪些功能：照上線日期排，十二月的標紅（日期見 yfs git log） -->
@@ -87,7 +87,7 @@
       <div class="f" data-at="2"><span>10/7</span><b>蝦皮特選訂單管理</b><p>上傳採購單到產拋單檔</p></div>
       <div class="f" data-at="2"><span>10/28</span><b>MOMO 訂單管理</b><p>入庫單、缺貨核對、入庫通知單標示</p></div>
       <div class="f" data-at="2"><span>11/4</span><b>新人手冊、營運講義</b><p>新人照著學，每一步都有說明</p></div>
-      <div class="f" data-at="2"><span>11/11</span><b>後扣防護</b><p>平台後台的同意書，按下前先提醒</p></div>
+      <div class="f" data-at="2"><span>11/11</span><b>後扣防護</b><p>同意書按下前先提醒；提醒 104 次，取消 28 次</p></div>
       <div class="f" data-at="3"><span>11/25</span><b>PChome 訂單管理</b><p>業務的檔和後台原檔都收</p></div>
       <div class="f new" data-at="3"><span>12/4</span><b>SOP 檢索、營運 QA 手冊</b><p>SOP 搬進系統，問題同仁自己記</p></div>
       <div class="f new" data-at="3"><span>12/8</span><b>竹運進貨</b><p>勇信效期表填進竹運嘜頭</p></div>
@@ -99,24 +99,24 @@
   <!-- 系統管了多少：各通路箱數（長條＝箱數）、系統產出的文件 -->
   <section class="scene" id="s-scale">
     <h2 class="title">系統管了多少訂單</h2>
-    <p class="lead">10 月中到 12/3，經系統處理的量</p>
+    <p class="lead">10 月中到 12/28，經系統處理的量</p>
     <div class="scale">
       <div class="col">
         <h3 data-at="1">各通路出貨箱數</h3>
-      <div class="br" data-at="2"><div class="bl"><img src="sys/static/logo_coupang.png" alt="">酷澎</div><div class="bt"><i style="width:100.0%;--c:var(--red)"></i></div><div class="bv"><b>111,756</b> 箱<small>487 張訂單</small></div></div>
-      <div class="br" data-at="3"><div class="bl"><img src="sys/static/logo_shopee.png" alt="">蝦皮特選</div><div class="bt"><i style="width:71.0%;--c:var(--orange)"></i></div><div class="bv"><b>79,397</b> 箱<small>211 張訂單</small></div></div>
-      <div class="br" data-at="4"><div class="bl"><img src="sys/static/logo_momo.png" alt="">MOMO</div><div class="bt"><i style="width:8.7%;--c:var(--pink)"></i></div><div class="bv"><b>9,672</b> 箱<small>94 張訂單</small></div></div>
-      <div class="br" data-at="5"><div class="bl"><img src="sys/static/logo_pchome.png" alt="">PChome</div><div class="bt"><i style="width:1.3%;--c:var(--pchome)"></i></div><div class="bv"><b>1,464</b> 箱<small>54 張訂單，十二月起</small></div></div>
+      <div class="br" data-at="2"><div class="bl"><img src="sys/static/logo_coupang.png" alt="">酷澎</div><div class="bt"><i style="width:100.0%;--c:var(--red)"></i></div><div class="bv"><b>162,715</b> 箱<small>605 張訂單</small></div></div>
+      <div class="br" data-at="3"><div class="bl"><img src="sys/static/logo_shopee.png" alt="">蝦皮特選</div><div class="bt"><i style="width:61.2%;--c:var(--orange)"></i></div><div class="bv"><b>99,618</b> 箱<small>304 張訂單</small></div></div>
+      <div class="br" data-at="4"><div class="bl"><img src="sys/static/logo_momo.png" alt="">MOMO</div><div class="bt"><i style="width:8.8%;--c:var(--pink)"></i></div><div class="bv"><b>14,255</b> 箱<small>149 張訂單</small></div></div>
+      <div class="br" data-at="5"><div class="bl"><img src="sys/static/logo_pchome.png" alt="">PChome</div><div class="bt"><i style="width:5.0%;--c:var(--pchome)"></i></div><div class="bv"><b>8,094</b> 箱<small>388 張訂單，十二月起</small></div></div>
       </div>
       <div class="col">
-        <h3 data-at="2">系統產出的文件　<b>1,743</b> 份</h3>
-      <div class="br doc" data-at="3"><div class="bl">驗收單電子簽名</div><div class="bt"><i style="width:100.0%"></i></div><div class="bv"><b>765</b> 份</div></div>
-      <div class="br doc" data-at="3"><div class="bl">EIP 採購單</div><div class="bt"><i style="width:40.4%"></i></div><div class="bv"><b>309</b> 份</div></div>
-      <div class="br doc" data-at="3"><div class="bl">瑪氏拆單檔</div><div class="bt"><i style="width:23.9%"></i></div><div class="bv"><b>183</b> 份</div></div>
-      <div class="br doc" data-at="4"><div class="bl">酷澎出貨表</div><div class="bt"><i style="width:20.9%"></i></div><div class="bv"><b>160</b> 份</div></div>
-      <div class="br doc" data-at="4"><div class="bl">單據標示、嘜頭</div><div class="bt"><i style="width:17.6%"></i></div><div class="bv"><b>135</b> 份</div></div>
-      <div class="br doc" data-at="4"><div class="bl">採購表</div><div class="bt"><i style="width:15.3%"></i></div><div class="bv"><b>117</b> 份</div></div>
-      <div class="br doc" data-at="5"><div class="bl">拋單檔、效期檔</div><div class="bt"><i style="width:9.7%"></i></div><div class="bv"><b>74</b> 份</div></div>
+        <h3 data-at="2">系統產出的文件　<b>2,427</b> 份</h3>
+      <div class="br doc" data-at="3"><div class="bl">驗收單電子簽名</div><div class="bt"><i style="width:100.0%"></i></div><div class="bv"><b>878</b> 份</div></div>
+      <div class="br doc" data-at="3"><div class="bl">EIP 採購單</div><div class="bt"><i style="width:54.7%"></i></div><div class="bv"><b>480</b> 份</div></div>
+      <div class="br doc" data-at="3"><div class="bl">瑪氏拆單檔</div><div class="bt"><i style="width:32.1%"></i></div><div class="bv"><b>282</b> 份</div></div>
+      <div class="br doc" data-at="4"><div class="bl">酷澎出貨表</div><div class="bt"><i style="width:27.0%"></i></div><div class="bv"><b>237</b> 份</div></div>
+      <div class="br doc" data-at="4"><div class="bl">單據標示、嘜頭</div><div class="bt"><i style="width:29.3%"></i></div><div class="bv"><b>257</b> 份</div></div>
+      <div class="br doc" data-at="4"><div class="bl">採購表</div><div class="bt"><i style="width:18.6%"></i></div><div class="bv"><b>163</b> 份</div></div>
+      <div class="br doc" data-at="5"><div class="bl">拋單檔、效期檔</div><div class="bt"><i style="width:14.8%"></i></div><div class="bv"><b>130</b> 份</div></div>
         <p class="foot" data-at="6">以前都是同仁手動做</p>
       </div>
     </div>
@@ -161,7 +161,7 @@
         <div class="s" data-at="1" style="--c:var(--orange)"><img src="sys/static/logo_shopee.png" alt=""><div><b>蝦皮特選</b><small>10/7 上線</small></div></div>
         <div class="s" data-at="2" style="--c:var(--pink)"><img src="sys/static/logo_momo.png" alt=""><div><b>MOMO</b><small>10/28 上線，約兩週</small></div></div>
         <div class="s" data-at="3" style="--c:var(--pchome)"><img src="sys/static/logo_pchome.png" alt=""><div><b>PChome</b><small>11/25 上線，一週做出第一版</small></div></div>
-        <div class="s soon" data-at="4" style="--c:#2f3a4a"><img src="sys/static/other_house_v2.png" alt=""><div><b>其他通路</b><small>12/11 第一版，博客來、雅虎、東森</small></div></div>
+        <div class="s soon" data-at="4" style="--c:#2f3a4a"><img src="sys/static/other_house_v2.png" alt=""><div><b>其他通路</b><small>12/11 第一版，博客來、雅虎、東森，已進 142 筆訂單</small></div></div>
       </div>
       <figure class="lanes3" data-at="2">
         <div class="ln" style="--c:var(--orange)"><span>蝦皮特選</span><img src="img/shot_lane_shopee.jpg?v=1228a" alt=""></div>
@@ -176,11 +176,11 @@
   <section class="scene" id="s-cmp">
     <div class="cmp on">
       <h3>單據不用再手寫</h3>
-      <p class="cap">以前拿筆畫線、改數量、蓋章　→　現在系統照缺貨結果標好，已標 <b>109</b> 份</p>
+      <p class="cap">以前拿筆畫線、改數量、蓋章　→　現在系統照缺貨結果標好，已標 <b>197</b> 份</p>
       <figure><img class="b" src="img/momo_notice_before_crop.png?v=1203a" alt=""><img class="a" data-at="2" src="img/momo_notice_after_crop.png?v=1203a" alt="">
         </figure>
       <div class="lab"><span class="b">MOMO 的入庫通知單</span><span class="a" data-at="2">系統標示後</span></div>
-      <div class="tips" data-at="3"><span>系統產出的文件　1,743 份</span><span>短出：劃掉 96，寫上實出 72，蓋章</span><span class="todo">待補：一份以前手寫要幾分鐘</span></div>
+      <div class="tips" data-at="3"><span>系統產出的文件　2,427 份</span><span>短出：劃掉 96，寫上實出 72，蓋章</span><span class="todo">待補：一份以前手寫要幾分鐘</span></div>
     </div>
   </section>
 
@@ -193,12 +193,14 @@
         <div class="hd"><span>12/14</span><b>寶僑嘜頭</b></div>
         <div class="row"><small>原本</small><p>同仁用自己做的配置工具，對單號、對商品、核數量</p></div>
         <div class="row"><small>現在</small><p>讀寶僑缺貨信，一鍵把出貨量改成核單量<br>直接產出嘜頭 PDF、Word</p></div>
+        <div class="row use"><small>用了多少</small><p><b>10</b> 批・<b>30</b> 張採購單・下載 <b>56</b> 次</p></div>
         <div class="row hi"><small>特別的是</small><p>這是一位營運同仁自己做的工具，花一個月測出規則<br>照她的規則搬進系統，三批真實資料比對，結果一致</p></div>
       </div>
       <div class="t" data-at="2">
         <div class="hd"><span>12/8</span><b>竹運進貨</b></div>
         <div class="row"><small>原本</small><p>勇信效期表上的箱數、效期，一頁一頁手打到竹運嘜頭</p></div>
         <div class="row"><small>現在</small><p>兩份檔案上傳，系統對好直接填上<br>雙效期一批一頁，缺貨的那頁不產出</p></div>
+        <div class="row use"><small>用了多少</small><p><b>21</b> 張採購單・<b>310</b> 頁嘜頭・<b>2,464</b> 箱</p></div>
         <div class="row hi"><small>來由</small><p>瑪氏之後要改進竹運，營運同仁開完會提出</p></div>
       </div>
     </div>
@@ -217,12 +219,12 @@
     <div class="hub"><b>連鎖反應</b><p>10 月到現在<br>持續在轉</p></div>
     <div class="st q1"><span class="k">中控台</span><b>各系統數據收在一頁</b><p>本月改單一打開就看到</p></div>
     <div class="st q2"><span class="k">看到現況</span><b>各通路改單次數差很多</b><p>只有次數，看不出原因</p></div>
-    <div class="st q3"><span class="k">同仁記下原因</span><b>10/20 起每次改單記原因</b><p>主因：車趟考量、缺貨、未達出貨數</p></div>
+    <div class="st q3"><span class="k">同仁記下原因</span><b>10/20 起每次改單記原因</b><p>主因：車趟考量、未達出貨數、缺貨</p></div>
     <div class="st q4"><span class="k">系統跟著調整</span><b>照同仁實際情況修正</b><p>提醒補記、補雙效期與重開單<br>12/9 加「最後少出多少」</p></div>
     <div class="closing" data-at="1">記原因 → 找出問題 → 改系統，<span class="ul">這一圈每個月都在轉</span></div>
   </section>
 
-  <!-- 例子二：系統抓出的問題。原因次數是酷澎 302 筆修改紀錄裡勾的（一筆可以勾多個） -->
+  <!-- 例子二：系統抓出的問題。原因次數是酷澎 453 筆修改紀錄裡勾的（一筆可以勾多個） -->
   <section class="scene" id="s-issue">
     <h2 class="title">改單的原因找出來了</h2>
     <p class="lead">以前只能說「改單很多」；10/20 起每次改單都記原因</p>
@@ -231,19 +233,19 @@
         <b>十一月到貨的酷澎訂單<br>四張有三張改過</b><p>204 張中 154 張</p></div>
       <div class="why">
         <h3 data-at="2">最常見的改單原因</h3>
-      <div class="br why" data-at="2"><div class="bl">車趟考量</div><div class="bt"><i style="width:100.0%"></i></div><div class="bv"><b>125</b> 次</div></div>
-      <div class="br why" data-at="2"><div class="bl">缺貨</div><div class="bt"><i style="width:62.4%"></i></div><div class="bv"><b>78</b> 次</div></div>
-      <div class="br why" data-at="2"><div class="bl">未達出貨數</div><div class="bt"><i style="width:61.6%"></i></div><div class="bv"><b>77</b> 次</div></div>
-      <div class="br why" data-at="3"><div class="bl">備貨時間不及</div><div class="bt"><i style="width:19.2%"></i></div><div class="bv"><b>24</b> 次</div></div>
-      <div class="br why" data-at="3"><div class="bl">商品配貨</div><div class="bt"><i style="width:13.6%"></i></div><div class="bv"><b>17</b> 次</div></div>
-        <p class="foot" data-at="4">酷澎 302 筆修改紀錄（一筆可勾多個原因）</p>
+      <div class="br why" data-at="2"><div class="bl">車趟考量</div><div class="bt"><i style="width:100.0%"></i></div><div class="bv"><b>193</b> 次</div></div>
+      <div class="br why" data-at="2"><div class="bl">未達出貨數</div><div class="bt"><i style="width:63.2%"></i></div><div class="bv"><b>122</b> 次</div></div>
+      <div class="br why" data-at="2"><div class="bl">缺貨</div><div class="bt"><i style="width:60.6%"></i></div><div class="bv"><b>117</b> 次</div></div>
+      <div class="br why" data-at="3"><div class="bl">商品配貨</div><div class="bt"><i style="width:27.5%"></i></div><div class="bv"><b>53</b> 次</div></div>
+      <div class="br why" data-at="3"><div class="bl">停產</div><div class="bt"><i style="width:13.5%"></i></div><div class="bv"><b>26</b> 次</div></div>
+        <p class="foot" data-at="4">酷澎 453 筆修改紀錄（一筆可勾多個原因）</p>
       </div>
       <div class="side">
-        <div class="mine" data-at="5"><div class="k">蝦皮特選 改單 127 次</div><div class="v"><b>113</b> 次是我方修改</div><p>蝦皮修改 10 次</p></div>
-        <div class="mine" data-at="5"><div class="k">MOMO 改單 40 次</div><div class="v"><b>28</b> 次是我方修改</div><p>MOMO 修改 7 次</p></div>
+        <div class="mine" data-at="5"><div class="k">蝦皮特選 改單 202 次</div><div class="v"><b>185</b> 次是我方修改</div><p>蝦皮修改 11 次</p></div>
+        <div class="mine" data-at="5"><div class="k">MOMO 改單 72 次</div><div class="v"><b>59</b> 次是我方修改</div><p>MOMO 修改 8 次</p></div>
       </div>
     </div>
-    <div class="closing small" data-at="6">主因集中在車趟和缺貨，大多是我方修改</div>
+    <div class="closing small" data-at="6">前三大原因：車趟考量、未達出貨數、缺貨；大多是我方修改</div>
   </section>
 
   <!-- 改單統計 看得到最後影響：系統畫面（示範資料），下一頁是正式站的真實數字 -->
@@ -304,7 +306,23 @@
           <div class="u"><div class="bar"><i style="height:100%"></i></div><b>12<small>位</small></b><span>11 月</span></div>
         </div>
       </div>
-      <figure class="shot" data-at="2"><img src="img/shot_rounds.jpg?v=1228a" alt=""><figcaption><b>改單處理完要記原因，沒記不能結案</b>10/20 至今 <em>302</em> 筆，用點選，不用打字</figcaption></figure>
+      <figure class="shot" data-at="2"><img src="img/shot_rounds.jpg?v=1228a" alt=""><figcaption><b>改單處理完要記原因，沒記不能結案</b>10/20 至今 <em>453</em> 筆，用點選，不用打字</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- SOP 搬進系統之後：數字見 data/結果_SOP_2026-12-28.md（12/4 搬家那一筆整批匯入不算同仁修改） -->
+  <section class="scene" id="s-sop">
+    <h2 class="title">SOP 搬進系統之後</h2>
+    <p class="lead">上次報告的 SOP 檢索網站，12/4 搬進訂單系統，同仁自己寫、自己改</p>
+    <div class="hero4 sop4">
+      <div class="h" data-at="1"><div class="v"><span class="cnt" data-from="0" data-to="83">83</span><small>篇</small></div><div class="k">目前的 SOP</div></div>
+      <div class="h" data-at="2"><div class="v"><span class="cnt" data-from="0" data-to="17">17</span><small>篇</small></div><div class="k">同仁新增的</div></div>
+      <div class="h" data-at="2"><div class="v"><span class="cnt" data-from="0" data-to="150">150</span><small>次</small></div><div class="k">同仁修改，30 篇更新過</div></div>
+      <div class="h" data-at="3"><div class="v"><span class="cnt" data-from="0" data-to="213">213</span><small>張</small></div><div class="k">同仁上傳的操作截圖</div></div>
+    </div>
+    <div class="sopfoot">
+      <div data-at="4"><span>內容</span><b>步驟 529 步・例外處理 139 條</b></div>
+      <div data-at="4"><span>涵蓋通路</span><b>酷澎 18・蝦皮 16・MOMO 10・PChome 9・博客來、雅虎、東森 各 5・通用 12</b></div>
     </div>
   </section>
 
@@ -316,7 +334,7 @@
       <div class="left">
         <div class="stats">
           <div class="stat" data-at="1"><div class="k">QA 手冊　12/4 上線</div><div class="v"><span class="cnt" data-from="0" data-to="58">58</span><small>筆</small></div><p>遇到的問題和處理方式<br>十天內 <b>6</b> 位同仁新增或修改，共改 <b>24</b> 次</p></div>
-          <div class="stat" data-at="2"><div class="k">SOP 檢索　12/4 搬進系統</div><div class="v"><span class="cnt" data-from="0" data-to="120">120</span><small>次</small></div><p><b>8</b> 位同仁自己修改 SOP<br>目前 <b>78</b> 篇</p></div>
+          <div class="stat" data-at="2"><div class="k">SOP 檢索　12/4 搬進系統</div><div class="v"><span class="cnt" data-from="0" data-to="150">150</span><small>次</small></div><p><b>8</b> 人自己修改 SOP<br>目前 <b>83</b> 篇</p></div>
         </div>
         <p class="quiz" data-at="3">營運講義測驗：三回 150 題，考每天的工作在做什麼、為什麼，不考按鈕</p>
       </div>
@@ -363,7 +381,7 @@
       <div class="stop next" style="left:90%;color:#2f3a4a;transition-delay:1.2s"><img src="sys/static/other_house_v2.png" alt=""><i></i><span>其他通路</span><small>博客來、雅虎、東森</small></div>
     </div>
     <div class="goals">
-      <div class="goal" data-at="1"><b>其他通路</b><p>博客來、雅虎、東森<br>已能直接讀後台的單</p></div>
+      <div class="goal" data-at="1"><b>其他通路</b><p>博客來、雅虎、東森<br>已進 142 筆，能直接讀後台的單</p></div>
       <div class="goal" data-at="1"><b>PChome 補齊細節</b><p>嘜頭、收貨資料等規則<br>和同仁確認後補上</p></div>
       <div class="goal" data-at="1"><b>缺貨通知</b><p>MOMO、PChome 缺貨怎麼通知通路</p></div>
       <div class="goal me" data-at="1"><b>每月追蹤少出比例</b><p>每月看一次改單統計<br>追各通路少出比例</p></div>
@@ -382,7 +400,7 @@
       <div class="tcard t1" data-at="1">
         <div class="no">課題一</div>
         <div class="k">如何讓同仁養成正確的作業習慣</div>
-        <p class="answer"><span class="ul">做法放進每天的作業</span><br>改單沒記原因不能結案，302 筆找出主因<br>每月 12 位同仁在用<br>QA 手冊、SOP 同仁自己寫、自己改</p>
+        <p class="answer"><span class="ul">做法放進每天的作業</span><br>改單沒記原因不能結案，453 筆找出主因<br>每月 12 位同仁在用<br>QA 手冊、SOP 同仁自己寫、自己改</p>
       </div>
       <div class="tcard t2" data-at="2">
         <div class="no">課題二</div>
@@ -422,7 +440,7 @@
   </div>
 </div>
 
-<script src="deck.js?v=1228u"></script>
+<script src="deck.js?v=1228y"></script>
 <div id="sweep"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i></div>
 </body>
 </html>
