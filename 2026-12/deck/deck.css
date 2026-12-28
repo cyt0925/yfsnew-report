@@ -736,3 +736,8 @@ body.ov #ov{display:block}
 #s-next .goal.me{border-top:8px solid var(--crimson)}
 .asks{grid-template-columns:auto 1fr 1fr}
 .seen{top:742px} .seen > div{padding:16px 26px 14px}
+
+/* 12/28 文字重寫配套：資料來源小字、示範資料小標籤、觀察卡的下一步 */
+.note-row .src{margin-left:18px;font-size:.8em;color:#9a8f95}
+p.lead .demo{display:inline-block;margin-left:14px;vertical-align:4px;font-size:18px;font-weight:900;color:#fff;background:#9a8f95;border-radius:999px;padding:2px 12px}
+.seen p.nx{color:var(--crimson);font-weight:900}
