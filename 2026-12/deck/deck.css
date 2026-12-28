@@ -607,3 +607,34 @@ body.ov #ov{display:block}
 
 /* 12/28 謝謝大家下面加「敬請指教」 */
 .thanks .sub{top:640px}
+
+/* ───────── 12/28 為什麼會有中控台、看到數據回頭改系統 ───────── */
+.dash{position:absolute;left:96px;right:96px;top:250px;display:grid;grid-template-columns:600px 1fr;gap:50px;align-items:start}
+.why3{display:grid;gap:18px}
+.why3 .w{display:flex;gap:18px;background:var(--paper);border-radius:22px;padding:22px 26px}
+.why3 .w.on{border-left:10px solid var(--crimson)}
+.why3 .n{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:24px}
+.why3 .w.on .n{background:var(--crimson)}
+.why3 b{display:block;font-size:30px;font-weight:900;line-height:1.35}
+.why3 p{margin:6px 0 0;font-size:22px;line-height:1.6;font-weight:500;color:var(--soft)}
+.tag{display:inline-block;margin-top:10px;border-radius:999px;padding:3px 14px;font-size:18px;font-weight:900;color:#fff}
+.tag.t1{background:var(--wine)} .tag.t2{background:var(--ink)}
+
+.loop{position:absolute;left:96px;right:96px;top:236px;height:620px;display:grid;grid-template-columns:1fr 360px 1fr;grid-template-rows:1fr 1fr;gap:34px 0}
+.loop .node{background:var(--paper);border-radius:22px;padding:24px 30px;box-shadow:0 18px 44px -30px rgba(60,10,30,.45)}
+.loop .n1{grid-column:1;grid-row:1} .loop .n2{grid-column:3;grid-row:1} .loop .n3{grid-column:3;grid-row:2} .loop .n4{grid-column:1;grid-row:2}
+.loop .node .k{font-size:21px;font-weight:900;color:var(--crimson)}
+.loop .node b{display:block;margin-top:6px;font-size:31px;font-weight:900;line-height:1.35}
+.loop .node p{margin:8px 0 0;font-size:22px;line-height:1.6;font-weight:500;color:var(--soft)}
+.loop .core{grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:center;width:270px;height:270px;border-radius:50%;background:var(--crimson);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.loop .core b{font-size:44px;font-weight:900}
+.loop .core p{margin:10px 0 0;font-size:21px;line-height:1.6;font-weight:700;color:#ffe3ea}
+.loop .ar{position:absolute;font-style:normal;font-size:46px;font-weight:900;color:var(--wine)}
+.loop .a12{left:50%;top:22%;transform:translate(-50%,-50%) translateY(-120px)}
+.loop .a34{left:50%;top:78%;transform:translate(-50%,-50%) translateY(120px)}
+.loop .a23{right:16%;top:50%;transform:translate(50%,-50%)}
+.loop .a41{left:16%;top:50%;transform:translate(-50%,-50%)}
+#s-chain .closing{bottom:80px}
+/* 箭頭放在兩格之間的正中間 */
+.loop .a12{top:23.5%;transform:translate(-50%,-50%)}
+.loop .a34{top:76.5%;transform:translate(-50%,-50%)}
