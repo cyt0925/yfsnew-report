@@ -344,8 +344,8 @@ stage("notify"); pg.wait_for_selector(f"#k-tbl tr.og[data-k='{PO_B}']", timeout=
 s.click("#k-tbl input.k-ck"); W(300)
 s.move_to("#k-go")
 mark("s6_notify_list", ["#k-tbl", "#k-go"])
-pg.once("dialog", lambda d: d.accept())
-pg.click("#k-go"); pg.wait_for_selector("#dlg-notify[open] #dn-msgs textarea", timeout=10000); W(500)
+pg.click("#k-go"); s.confirm()                                # 2026-12-24 版：確認視窗改成系統自己的（ui.js），不再是瀏覽器的 confirm()
+pg.wait_for_selector("#dlg-notify[open] #dn-msgs textarea", timeout=10000); W(500)
 line_text = [pg.input_value("#dn-msgs textarea.dn-text >> nth=%d" % i) for i in range(pg.locator("#dn-msgs textarea.dn-text").count())]
 s.move_to("#dn-msgs textarea.dn-text", dx=.4, dy=.4)
 mark("s6_notify", ["#dn-msgs .pv"])

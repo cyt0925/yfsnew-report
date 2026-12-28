@@ -40,7 +40,7 @@ INIT = RRWEB + """
 class Session:
     def __init__(self, name, fresh=True):
         self.name = name
-        data = os.path.join(PROTO, "data_" + name)
+        data = os.path.join(os.environ.get("REC_TMP") or PROTO, "data_" + name)     # REC_TMP：系統資料放暫存區（不設就放 2026-12/data_*，已列入 .gitignore）
         if fresh and os.path.isdir(data):
             shutil.rmtree(data)
         os.makedirs(data, exist_ok=True)
@@ -99,6 +99,11 @@ class Session:
 
     def type(self, sel, text, nth=0, delay=70):
         self.move_to(sel, nth=nth); self.pg.locator(sel).nth(nth).click(); self.pg.keyboard.type(text, delay=delay); self.pg.wait_for_timeout(250)
+
+    def confirm(self, timeout=10000):
+        """2026-12-24 版起全站的確認視窗是系統自己的 <dialog id="ui-ask">（ui.js 的 uiConfirm），不是瀏覽器的 confirm()：等它開、按「確定」。"""
+        self.pg.wait_for_selector("#ui-ask[open] .ok", timeout=timeout); self.pg.wait_for_timeout(500)
+        self.click("#ui-ask .ok"); self.pg.wait_for_function("!document.querySelector('#ui-ask').open", timeout=timeout)
 
     def save(self, name):
         s = json.dumps(self.events, ensure_ascii=False).replace(self.base + "/static/", "sys/static/").replace(self.base, "")

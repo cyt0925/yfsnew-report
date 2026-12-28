@@ -17,11 +17,15 @@ SHOTS = {
     "today":     ("portal", "p_today", None, 14),
     "rounds":    ("stats", "r_filled", None, 12),
     "fun":       ("stats", "f_fun", None, 12),
-    "cats":      ("stats", "f_cats", None, 12),
+    "cats":      ("stats", "f_cats", "#st-cats", 2),         # 只截表格、留白 2：表格下面緊接著一行說明文字，留白大了會截到半行
     "reasons":   ("stats", "v2", None, 12),
     "help":      ("guide", "g_help", None, 0),
     "history":   ("guide", "g_history", None, 10),
     "due":       ("guide", "g_due", None, 14),
+    # 三個通路上方那排格子（lanes.py 把這三張上下疊成 deck/img/lanes_same.jpg）
+    "lane_momo":   ("momo", "s1_start", "#stages", 10),
+    "lane_shopee": ("shopee", "s1_start", "#stages", 10),
+    "lane_pchome": ("pchome", "h_start", "#stages", 10),
 }
 
 s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
@@ -39,7 +43,8 @@ PAGE = """<!doctype html><meta charset=utf-8><link rel=stylesheet href=lib/rrweb
 window.go = name => fetch('rec/' + name + '.json').then(r => r.json()).then(ev => { const t0 = ev[0].timestamp;
   document.getElementById('c').innerHTML = '';
   window.rp = new rrweb.Replayer(ev, { root: document.getElementById('c'), mouseTail: false, showWarning: false, triggerFocus: false,
-    insertStyleRules: ['#admin-box{visibility:hidden !important}', '.ch-f .ch-go{white-space:nowrap;flex:none}'] });
+    insertStyleRules: ['#admin-box{visibility:hidden !important}', '.ch-f .ch-go{white-space:nowrap;flex:none}',
+      ':focus-visible{outline:none !important}'] });   // 重播時視窗 showModal 會把焦點放到關閉鈕，2026-12-24 版 ui.css 的焦點框（藍框）就會截進去
   window.marks = Object.fromEntries(ev.filter(e => e.type === 5).map(e => [e.data.payload.id, { t: e.timestamp - t0, focus: e.data.payload.focus || [] }]));
   window.end = ev[ev.length - 1].timestamp - t0; return true; });
 window.box = sels => { const d = rp.iframe.contentDocument, f = rp.iframe.getBoundingClientRect(); let b = null;
@@ -62,6 +67,8 @@ try:
                 pg.evaluate("n => { window.marks = null; return go(n); }", rec); pg.wait_for_function("!!window.marks"); cur = rec
             m = pg.evaluate("k => marks[k]", mark)
             pg.evaluate("([t, e]) => rp.pause(Math.min(t + 60, e))", [m["t"], pg.evaluate("end")]); pg.wait_for_timeout(700)
+            if isinstance(sel, str) and sel != "page":
+                sel = [sel]
             if sel == "page":
                 clip = {"x": 0, "y": 0, "width": 1440, "height": 810}
             else:
@@ -71,7 +78,7 @@ try:
                 clip = {"x": x0, "y": y0, "width": min(1440, bx["x"] + bx["w"] + pad) - x0, "height": min(810, bx["y"] + bx["h"] + pad) - y0}
             im = Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert("RGB")
             out = os.path.join(DECK, "img", f"shot_{key}.jpg"); im.save(out, quality=88, optimize=True)
-            print(f"  {key:<9} {rec}/{mark:<10} {im.size[0]}×{im.size[1]}  {os.path.getsize(out) // 1024} KB")
+            print(f"  {key:<11} {rec}/{mark:<10} {im.size[0]}×{im.size[1]}  {os.path.getsize(out) // 1024} KB")
         b.close()
 finally:
     os.remove(tmp)

@@ -325,6 +325,11 @@ def drop(id, paths, focus, shown=None, **kw):
     pg.set_input_files("#file", paths)
 
 
+def settled():
+    """2026-12-24 版：上傳時上方多一個進度框（ui.js 的 uiFiles，class 也是 .pv），認出檔案後約 1.6 秒自己收掉。等它收掉、版面不再跳，再記號或量位置。"""
+    pg.wait_for_function("!document.querySelector('.ui-file')", timeout=15000); W(400)
+
+
 pg.goto(s.base + "/momo"); pg.wait_for_selector("#stages .st", timeout=15000)
 pg.evaluate("document.addEventListener('mousemove', e => { window.__mxy = [e.clientX, e.clientY]; }, true)")
 pg.mouse.move(720, 560); W(900)                     # 2026-12-14 版上傳區變矮、格子往上移，原本的 (760, 330) 會停在「待核缺貨與效期」的字上
@@ -332,14 +337,14 @@ pg.mouse.move(720, 560); W(900)                     # 2026-12-14 版上傳區變
 # 第一站 匯入訂單：一次丟兩個 MOMO 下載檔 → 合在一起預覽 → 確認匯入
 mark("s1_start", [".dzbox", "#stages"]); W(1200)
 drop("s1_drop", [F1, F2], [".dzbox"])
-pg.wait_for_selector(".pv [data-a=ok]", timeout=15000); W(400)
+pg.wait_for_selector(".pv [data-a=ok]", timeout=15000); W(400); settled()
 mark("s1_preview", [".pv"]); W(1800)
 s.click(".pv [data-a=ok]"); pg.wait_for_function("document.querySelectorAll('#tbl tr.og').length === 2", timeout=15000); W(500)
 mark("s1_done", ["#stages", "#tbl"]); W(2600)
 
 # 第二站 比對差異：MOMO 把一品從 24 盒改成 36 盒，重新下載再丟一次
 drop("s2_drop", [F2B], [".dzbox"])
-pg.wait_for_selector(".pv [data-a=ok]", timeout=15000); W(400)
+pg.wait_for_selector(".pv [data-a=ok]", timeout=15000); W(400); settled()
 mark("s2_preview", [".pv"]); W(2200)
 s.click(".pv [data-a=ok]"); pg.wait_for_selector(f"{ROW(NO_B)}.blk", timeout=15000); W(1300)
 s.click(f"{ROW(NO_B)} td:nth-child(2)"); pg.wait_for_selector("#sd-diff-ok", timeout=10000); W(1600); s.shot(os.path.join(LIVE, "x_s2_diff.png"))      # 點那張單 → 視窗裡列出 MOMO 改了什麼
@@ -425,6 +430,11 @@ ztxt = pg.inner_text("#tbl"); print("  產出之後：", " / ".join(ztxt.split("
 assert "已產出" in ztxt and "效期不足 24" in ztxt and "庫存不足 18" in ztxt, ztxt
 s.move_to(f"{ZROW} td:last-child .badge", steps=18); W(300)
 assert pg.is_visible("#toasts .toast")
+for _ in range(3):                                             # 2026-12-24 版：清單的動態（做完的列離開、數字滾動）跑完，頁面又變一次高度，捲完還可能差幾 px，再補
+    gap = (lambda t, c: t["y"] + t["height"] - c["y"])(pg.locator("#toasts .toast").bounding_box(), pg.locator(ZST).bounding_box())
+    if gap <= 0:
+        break
+    pg.mouse.wheel(0, -gap - 4); W(250)
 tb = pg.locator("#toasts .toast").bounding_box(); st = pg.locator(ZST).bounding_box(); box = pg.locator("#tbl").bounding_box()
 assert tb["y"] + tb["height"] <= st["y"] + 1 and box["y"] + box["height"] < 800, (tb, st, box)      # 提示沒蓋到那排格子的數字，清單也還在畫面裡
 mark("z_done", [ZST, "#toasts .toast"], table=["#tbl"], made=[f"{ZROW} td:last-child"]); W(1600)   # table／made：想改看清單、或只看「已產出」那一格時可以用的選擇器
@@ -434,7 +444,7 @@ s.click("#stages .st[data-st='yx']"); pg.wait_for_function("document.querySelect
 wheel(-240); assert pg.evaluate("scrollY") == 0                                                # 捲回最上面，之後幾站的畫面位置才跟以前一樣
 pg.wait_for_selector("#toasts .toast", state="detached", timeout=10000); W(300)               # 等「已產出拋單檔」的提示消失再丟下一個檔
 drop("s5_drop", [FYX], [".dzbox", "#tbl"])
-pg.wait_for_selector(".pv h3:has-text('勇信配送明細表')", timeout=15000); pg.wait_for_selector(f"{ROW(NO_A)}.ask", timeout=8000); W(500)
+pg.wait_for_selector(".pv h3:has-text('勇信配送明細表')", timeout=15000); pg.wait_for_selector(f"{ROW(NO_A)}.ask", timeout=8000); W(500); settled()
 wheel(70, n=4)                                                # 上傳區多了竹運兩顆燈、格子多一格，頁面比以前高：往下捲一點，預覽和兩張單才都在畫面裡
 box = pg.locator("#tbl").bounding_box(); top = pg.locator(".pv").bounding_box()["y"]; assert top > 0 and box["y"] + box["height"] < 806, (top, box)
 mark("s5_preview", [".pv", "#tbl"]); W(2600)
@@ -457,7 +467,7 @@ s.click("#stages .st[data-st='notice']"); pg.wait_for_selector(ROW(NO_A), timeou
 assert pg.evaluate("scrollY") == 0
 mark("s6_list", ["#stages", "#tbl"]); W(1600)
 drop("s6_drop", [FNT], [".dzbox"])
-pg.wait_for_selector(".pv a.btn", timeout=15000); pg.wait_for_selector("#tbl a.btn", timeout=8000)
+pg.wait_for_selector(".pv a.btn", timeout=15000); pg.wait_for_selector("#tbl a.btn", timeout=8000); settled()
 assert pg.locator("#tbl tr.og").count() == 2 and "尚未收到" in pg.inner_text(ROW(NO_C)), pg.inner_text("#tbl")   # 2026-11-18 版：竹運出貨短出的 -1003 也在這一格，這次只丟 -1001 的通知單，它留著
 wheel(60, n=4)                                               # 清單現在有兩列，第二列被畫面下緣切掉：往下捲一點
 box = pg.locator("#tbl").bounding_box(); top = pg.locator(".pv").bounding_box()["y"]; assert top > 0 and box["y"] + box["height"] < 806, (top, box)

@@ -14,7 +14,7 @@ import seed_portal
 def numbers(s, info):
     """把簡報文案要對的數字印出來。"""
     tc = s.tc
-    d = tc.get("/api/portal/summary").get_json()
+    d = tc.get("/api/portal/summary?fresh=1").get_json()      # 2026-12-21 版起首頁數字有暫存：沒有今天的結果時只回 {"pending": true}。fresh=1 一定重算，也把結果存進暫存，等一下錄首頁時直接拿到這份
     print("\n== 首頁 ==", d["today"])
     for t in d["tasks"]:
         print("  今日事項:", t["level_text"], "|", t["title"], "|", t["detail"])
