@@ -699,3 +699,23 @@ body.ov #ov{display:block}
 .impact .why12{background:var(--paper);border-radius:22px;padding:26px 32px;border-left:10px solid var(--crimson)}
 .impact .why12 b{font-size:30px;font-weight:900}
 .impact .why12 p{margin:8px 0 0;font-size:24px;line-height:1.65;font-weight:500;color:var(--soft)}
+
+/* 12/28 改單最後少出多少：每個通路一列，淺色長條＝原始下單（100%），通路色＝目前出貨 */
+.funnel{position:absolute;left:96px;right:96px;top:240px;display:grid;gap:18px}
+.fr{display:grid;grid-template-columns:230px 1fr 150px;grid-template-rows:auto auto;column-gap:26px;align-items:center;background:var(--paper);border-radius:20px;padding:18px 30px 16px}
+.fr .who{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:900}
+.fr .who img{width:62px}
+.fr .bar{position:relative;height:46px;background:#efe8eb;border-radius:8px;overflow:hidden}
+.fr .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--c);border-radius:8px 0 0 8px;transform-origin:0 50%;transform:scaleX(0);transition:transform 1s var(--ease) .15s}
+.fr.in .bar i{transform:scaleX(1)}
+.fr .bar span{position:absolute;top:50%;transform:translateY(-50%);font-size:19px;font-weight:900;white-space:nowrap}
+.fr .bar .from{right:14px;color:var(--soft)}
+.fr .bar .to{left:14px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.fr .pct{text-align:right;white-space:nowrap}
+.fr .pct b{font-size:60px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.fr .pct small{font-size:28px;font-weight:900;margin-left:2px}
+.fr p{grid-column:2 / span 2;margin:8px 0 0;font-size:22px;line-height:1.5;font-weight:500;color:var(--soft)}
+.fn-note{position:absolute;left:98px;right:96px;top:900px;font-size:19px;color:var(--soft);font-weight:500}
+.fn-why{position:absolute;left:96px;right:96px;top:938px;font-size:23px;line-height:1.5;font-weight:500}
+.fn-why b{font-weight:900;color:var(--crimson);margin-right:12px}
+.fr p b.o{color:var(--ink);font-weight:900;margin-right:14px}
