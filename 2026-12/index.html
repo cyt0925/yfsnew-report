@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1214l">
+<link rel="stylesheet" href="deck.css?v=1228b">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -75,7 +75,7 @@
       <div><span class="n">系統做掉的事</span><b>單據不用再手寫・新通路一週上線</b></div>
       <div class="me"><span class="n">同仁自己做到的事</span><b>改單的原因找出來了・做法每天在用・問題自己記下來</b></div>
     </div>
-    <div class="note-row" data-at="6">上次報告承諾的寶僑商品主檔自動化、瑪氏出貨，都已經上線。數字統計到十二月三日。</div>
+    <div class="note-row" data-at="6">上次報告承諾的寶僑商品主檔自動化、瑪氏出貨，都已經上線；十二月再加上寶僑嘜頭、竹運進貨、營運 QA 手冊。數字統計到十二月三日。</div>
   </section>
 
   <!-- 系統管了多少：各通路箱數（長條＝箱數）、系統產出的文件 -->
@@ -149,7 +149,7 @@
     <div class="closing small" data-at="6">改單大多出在車趟、缺貨，可以拿這些數字和物流、採購一起檢討。<span class="todo">待補：酷澎從訂單到出貨，少出幾 %</span></div>
   </section>
 
-  <!-- 例子三：複製的速度。三條線的畫面截圖在 img/lanes_same.jpg（從 s-lanes 第一步裁的） -->
+  <!-- 例子三：複製的速度。三排格子是 rec/shots.py 截的 shot_lane_*（順序跟左邊清單一樣） -->
   <section class="scene" id="s-speed">
     <h2 class="title">新通路一週就能上線</h2>
     <p class="lead">做法定下來之後，新的通路不用從頭做。</p>
@@ -160,7 +160,12 @@
         <div class="s" data-at="3" style="--c:var(--pchome)"><img src="sys/static/logo_pchome.png" alt=""><div><b>PChome</b><small>11/25 上線，一週做出第一版</small></div></div>
         <div class="s soon" data-at="4" style="--c:#2f3a4a"><img src="sys/static/other_house_v2.png" alt=""><div><b>其他通路</b><small>12/11 第一版，博客來、雅虎、東森</small></div></div>
       </div>
-      <figure data-at="2"><img src="img/lanes_same.jpg?v=1214e" alt=""><figcaption>三個通路，同一個畫面：放檔案、系統認單、產採購單、依竹運庫存出貨。</figcaption></figure>
+      <figure class="lanes3" data-at="2">
+        <div class="ln" style="--c:var(--orange)"><span>蝦皮特選</span><img src="img/shot_lane_shopee.jpg?v=1228a" alt=""></div>
+        <div class="ln" style="--c:var(--pink)"><span>MOMO</span><img src="img/shot_lane_momo.jpg?v=1228a" alt=""></div>
+        <div class="ln" style="--c:var(--pchome)"><span>PChome</span><img src="img/shot_lane_pchome.jpg?v=1228a" alt=""></div>
+        <figcaption>三個通路，同一個畫面：放檔案、系統認單、產採購單、依竹運庫存出貨。</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -178,7 +183,7 @@
           <div class="u"><div class="bar"><i style="height:100%"></i></div><b>12<small>位</small></b><span>11 月</span></div>
         </div>
       </div>
-      <figure class="shot" data-at="2"><img src="img/shot_rounds.jpg?v=1214i" alt=""><figcaption><b>改單處理完要記原因，沒記不能結案。</b>十月二十日至今 <em>302</em> 筆，用點選的，不必打字。</figcaption></figure>
+      <figure class="shot" data-at="2"><img src="img/shot_rounds.jpg?v=1228a" alt=""><figcaption><b>改單處理完要記原因，沒記不能結案。</b>十月二十日至今 <em>302</em> 筆，用點選的，不必打字。</figcaption></figure>
     </div>
   </section>
 
@@ -192,9 +197,10 @@
           <div class="stat" data-at="1"><div class="k">QA 手冊　12/4 上線</div><div class="v"><span class="cnt" data-from="0" data-to="58">58</span><small>筆</small></div><p>遇到的問題和處理方式。十天內 <b>6</b> 位同仁新增或修改過，改了 <b>24</b> 次。</p></div>
           <div class="stat" data-at="2"><div class="k">SOP 檢索　12/4 搬進系統</div><div class="v"><span class="cnt" data-from="0" data-to="120">120</span><small>次</small></div><p>搬進系統後，<b>8</b> 位同仁自己修改 SOP。現在共 <b>78</b> 篇。</p></div>
         </div>
-        <div class="story pending" data-at="3"><div class="k">同仁自己發現、自己處理的例子</div><p>待補：一位同仁看了系統的數字或紀錄，自己找到問題、自己處理的經過。</p></div>
+        <div class="story" data-at="3"><div class="k">同仁自己做的工具，搬進系統</div><p>寶僑直接出貨的嘜頭，一位營運同仁自己做了配置工具，花一個月把規則測出來。十二月照她的規則一條一條搬進系統，用三批真實資料比對，結果一模一樣。</p></div>
+        <p class="quiz" data-at="4">營運講義也加了測驗：三回共 150 題，考的是同仁每天的工作在做什麼、為什麼，不考按鈕。</p>
       </div>
-      <figure class="shot tall" data-at="2"><img src="img/shot_help.jpg?v=1214i" alt=""><figcaption>每一步旁邊的「這一步怎麼做」</figcaption></figure>
+      <figure class="shot tall" data-at="2"><img src="img/shot_help.jpg?v=1228a" alt=""><figcaption>每一步旁邊的「這一步怎麼做」</figcaption></figure>
     </div>
   </section>
 
@@ -237,10 +243,10 @@
       <div class="stop next" style="left:90%;color:#2f3a4a;transition-delay:1.2s"><img src="sys/static/other_house_v2.png" alt=""><i></i><span>其他通路</span><small>博客來、雅虎、東森</small></div>
     </div>
     <div class="goals">
-      <div class="goal" data-at="1"><b>其他通路</b><p>博客來、雅虎、東森。十二月已有第一版。</p></div>
+      <div class="goal" data-at="1"><b>其他通路</b><p>博客來、雅虎、東森。已能直接讀博客來、雅虎後台的單。</p></div>
       <div class="goal" data-at="1"><b>PChome 補齊細節</b><p>嘜頭、收貨資料等規則，與同仁確認後補上。</p></div>
       <div class="goal" data-at="1"><b>缺貨通知</b><p>MOMO 與 PChome 的缺貨怎麼通知通路。</p></div>
-      <div class="goal" data-at="1"><b>各通路的畫面統一</b><p>換通路不必重新適應。</p></div>
+      <div class="goal" data-at="1"><b>各通路的畫面統一</b><p>按鈕、視窗 12/22 已全站統一，其餘持續整理。</p></div>
     </div>
     <div class="asks" data-at="2">
       <h3>需要主管<br>支持的</h3>
@@ -293,26 +299,26 @@
 
   <section class="scene apx" id="s-apx-a">
     <h2 class="title">A 首頁中控台</h2>
-    <p class="lead">每天上班先開這一頁：今天該處理的事、各通路的狀況、本月改單。</p>
-    <figure class="shot full" data-at="1"><img src="img/shot_home.jpg?v=1214i" alt=""></figure>
+    <p class="lead">每天上班先開這一頁：今天該處理的事、各通路的狀況。</p>
+    <figure class="shot full" data-at="1"><img src="img/shot_home.jpg?v=1228a" alt=""></figure>
   </section>
 
   <section class="scene apx" id="s-apx-b">
     <h2 class="title">B 從訂單到出貨</h2>
     <p class="lead">原本下單多少、進系統時剩多少、最後出了多少，每一段少了幾箱。</p>
-    <figure class="shot wide" data-at="1"><img src="img/shot_fun.jpg?v=1214i" alt=""></figure>
+    <figure class="shot wide" data-at="1"><img src="img/shot_fun.jpg?v=1228a" alt=""></figure>
   </section>
 
   <section class="scene apx" id="s-apx-c">
     <h2 class="title">C 各品類出貨情形</h2>
     <p class="lead">少出集中在哪些品類、哪些商品，點開就看得到是哪幾張訂單。</p>
-    <figure class="shot full" data-at="1"><img src="img/shot_cats.jpg?v=1214i" alt=""></figure>
+    <figure class="shot full" data-at="1"><img src="img/shot_cats.jpg?v=1228a" alt=""></figure>
   </section>
 
   <section class="scene apx" id="s-apx-d">
     <h2 class="title">D 歷程紀錄</h2>
     <p class="lead">誰在什麼時候改了什麼，都查得到。</p>
-    <figure class="shot full" data-at="1"><img src="img/shot_history.jpg?v=1214i" alt=""></figure>
+    <figure class="shot full" data-at="1"><img src="img/shot_history.jpg?v=1228a" alt=""></figure>
   </section>
 
   <!-- 最後一頁：附錄之後 -->
@@ -332,7 +338,7 @@
   </div>
 </div>
 
-<script src="deck.js?v=1214l"></script>
+<script src="deck.js?v=1228b"></script>
 <div id="sweep"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i></div>
 </body>
 </html>
