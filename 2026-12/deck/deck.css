@@ -690,3 +690,12 @@ body.ov #ov{display:block}
 /* 誕生那頁撐開一點 */
 .born{top:290px} .born .b{padding:40px 38px 36px} .born b{font-size:40px} .born p{font-size:27px}
 .born-end{position:absolute;left:98px;right:96px;top:760px;font-size:34px;font-weight:900}
+
+/* 12/28 改單最後少出多少（原本附錄的兩張截圖） */
+.impact{position:absolute;left:96px;right:96px;top:240px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.impact figure.shot figcaption b{font-size:28px}
+#s-impact .note-row{top:880px}
+.impact .col{display:grid;gap:28px}
+.impact .why12{background:var(--paper);border-radius:22px;padding:26px 32px;border-left:10px solid var(--crimson)}
+.impact .why12 b{font-size:30px;font-weight:900}
+.impact .why12 p{margin:8px 0 0;font-size:24px;line-height:1.65;font-weight:500;color:var(--soft)}

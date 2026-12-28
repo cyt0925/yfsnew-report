@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1228g">
+<link rel="stylesheet" href="deck.css?v=1228i">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -103,8 +103,8 @@
     <div class="dl">
       <div data-at="2"><span class="n">1</span><b>今日事項</b><p>快到貨還沒完成、通路改過的單，先列出來，不必靠記憶。</p></div>
       <div data-at="2"><span class="n">2</span><b>各通路系統</b><p>今天進幾張、待出貨幾張、本月出了幾箱，不必一個一個登入。</p></div>
-      <div data-at="3"><span class="n">3</span><b>本月改單</b><p>各通路這個月有多少比例的單改過、主要原因是什麼。</p></div>
-      <div data-at="3"><span class="n">4</span><b>最近操作紀錄</b><p>誰在什麼時候、在哪個系統做了什麼，都查得到。</p></div>
+      <div data-at="3"><span class="n">3</span><b>本月改單</b><p>各通路這個月有多少比例的單改過、主要原因；點進去是改單統計。</p></div>
+      <div data-at="3"><span class="n">4</span><b>最近操作紀錄</b><p>誰在什麼時候、在哪個系統做了什麼；點進去是全部的歷程紀錄。</p></div>
     </div>
   </section>
 
@@ -206,6 +206,19 @@
         <div class="ln" style="--c:var(--pchome)"><span>PChome</span><img src="img/shot_lane_pchome.jpg?v=1228a" alt=""></div>
         <figcaption>三個通路，同一個畫面：放檔案、系統認單、產採購單、依竹運庫存出貨。</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- 改單最後少出多少：中控台「本月改單」點進去的改單統計（原本附錄的兩張截圖）。系統 12/9 為了主管要看「最後造成什麼影響」而加 -->
+  <section class="scene" id="s-impact">
+    <h2 class="title">改單最後少出多少</h2>
+    <p class="lead">從中控台的本月改單點進去，看得到改單最後造成的影響。（畫面為示範資料）</p>
+    <div class="impact">
+      <div class="col">
+        <figure class="shot" data-at="1"><img src="img/shot_fun.jpg?v=1228h" alt=""><figcaption><b>從訂單到出貨</b>原本下單多少、進系統時剩多少、最後出了多少，每一段少了幾箱。</figcaption></figure>
+        <div class="why12" data-at="3"><b>為什麼加這兩塊</b><p>12/9 加上：主管看過之後，要知道改單最後造成什麼影響。少出的箱數和品類，可以拿來和原廠、通路討論。</p></div>
+      </div>
+      <figure class="shot" data-at="2"><img src="img/shot_cats.jpg?v=1228h" alt=""><figcaption><b>各品類出貨情形</b>少出集中在哪些品類、哪些商品，點開就看得到是哪幾張訂單。</figcaption></figure>
     </div>
   </section>
 
@@ -325,36 +338,7 @@
     <div class="blk" style="top:810px"><img src="sys/static/logo_pchome.png" alt=""><span>PChome<small>訂單管理</small></span></div>
   </section>
 
-  <!-- 附錄：系統畫面截圖（rec/shots.py 從錄影截的，假資料），被問到才翻 -->
-  <section class="scene" id="s-appx">
-    <h2 class="title">附錄 系統畫面</h2>
-    <p class="lead">被問到「實際長什麼樣子」時再翻。畫面為示範資料。</p>
-    <div class="appx">
-      <div data-at="1"><span class="n">A</span><b>從訂單到出貨</b></div>
-      <div data-at="1"><span class="n">B</span><b>各品類出貨情形</b></div>
-      <div data-at="1"><span class="n">C</span><b>歷程紀錄</b></div>
-    </div>
-  </section>
-
-  <section class="scene apx" id="s-apx-b">
-    <h2 class="title">A 從訂單到出貨</h2>
-    <p class="lead">原本下單多少、進系統時剩多少、最後出了多少，每一段少了幾箱。</p>
-    <figure class="shot wide" data-at="1"><img src="img/shot_fun.jpg?v=1228a" alt=""></figure>
-  </section>
-
-  <section class="scene apx" id="s-apx-c">
-    <h2 class="title">B 各品類出貨情形</h2>
-    <p class="lead">少出集中在哪些品類、哪些商品，點開就看得到是哪幾張訂單。</p>
-    <figure class="shot full" data-at="1"><img src="img/shot_cats.jpg?v=1228a" alt=""></figure>
-  </section>
-
-  <section class="scene apx" id="s-apx-d">
-    <h2 class="title">C 歷程紀錄</h2>
-    <p class="lead">誰在什麼時候改了什麼，都查得到。</p>
-    <figure class="shot full" data-at="1"><img src="img/shot_history.jpg?v=1228a" alt=""></figure>
-  </section>
-
-  <!-- 最後一頁：附錄之後 -->
+  <!-- 最後一頁 -->
   <section class="scene cover thanks" id="s-thanks">
     <div class="brand"><b>YFS 訂單系統</b><i></i><span>PROJECT REPORT</span></div>
     <h1><span>謝謝大家</span></h1>
@@ -372,7 +356,7 @@
   </div>
 </div>
 
-<script src="deck.js?v=1228g"></script>
+<script src="deck.js?v=1228i"></script>
 <div id="sweep"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i></div>
 </body>
 </html>
