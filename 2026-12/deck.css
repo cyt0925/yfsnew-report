@@ -638,3 +638,55 @@ body.ov #ov{display:block}
 /* 箭頭放在兩格之間的正中間 */
 .loop .a12{top:23.5%;transform:translate(-50%,-50%)}
 .loop .a34{top:76.5%;transform:translate(-50%,-50%)}
+
+/* ───────── 12/28 中控台的誕生、中控台有什麼、連鎖反應圓環 ───────── */
+.born{position:absolute;left:96px;right:96px;top:300px;display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:stretch}
+.born .b{background:var(--paper);border-radius:24px;padding:34px 34px 30px;border-top:10px solid var(--ink)}
+.born .b.on{border-top-color:var(--crimson)}
+.born .n{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:26px}
+.born .b.on .n{background:var(--crimson)}
+.born b{display:block;margin-top:18px;font-size:36px;font-weight:900;line-height:1.35}
+.born p{margin:12px 0 0;font-size:25px;line-height:1.65;font-weight:500;color:var(--soft)}
+.born .ar{font-style:normal;align-self:center;text-align:center;font-size:48px;font-weight:900;color:var(--wine)}
+
+.dw{position:absolute;left:96px;right:96px;top:232px;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:36px}
+.dw figure.shot{position:relative;padding:10px}
+.dw figure.shot img{height:500px;width:auto}
+.dw figure.pin i{position:absolute;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:var(--crimson);color:#fff;font-style:normal;font-weight:900;font-size:26px;display:grid;place-items:center;box-shadow:0 0 0 5px #fff,0 8px 18px rgba(60,10,30,.35)}
+.dl{position:absolute;left:96px;right:96px;top:790px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.dl > div{display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-items:start}
+.dl .n{grid-row:span 2;width:46px;height:46px;border-radius:50%;background:var(--crimson);color:#fff;font-weight:900;font-size:24px;display:grid;place-items:center}
+.dl b{font-size:28px;font-weight:900}
+.dl p{margin:4px 0 0;font-size:21px;line-height:1.6;font-weight:500;color:var(--soft)}
+
+#s-chain svg.cyc{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.cyc .track{fill:none;stroke:var(--line);stroke-width:10}
+.cyc .draw{fill:none;stroke:var(--wine);stroke-width:10;stroke-linecap:round;stroke-dasharray:1446;stroke-dashoffset:1446}
+#s-chain.go .cyc .draw{transition:stroke-dashoffset 2.4s cubic-bezier(.45,0,.2,1) .3s;stroke-dashoffset:0}
+.cyc .arrows path{fill:var(--wine);opacity:0}
+.cyc .dot circle{fill:#fff;stroke:#cdc3c8;stroke-width:8}
+.cyc .dot text{font:900 34px "Noto Sans TC",sans-serif;fill:#b9aeb3;text-anchor:middle}
+#s-chain.go .cyc .dot circle{transition:fill .3s,stroke .3s} #s-chain.go .cyc .dot text{transition:fill .3s}
+#s-chain.go .cyc .d1 circle{fill:var(--crimson);stroke:#fff;transition-delay:.3s} #s-chain.go .cyc .d1 text{fill:#fff;transition-delay:.3s}
+#s-chain.go .cyc .d2 circle{fill:var(--crimson);stroke:#fff;transition-delay:.9s} #s-chain.go .cyc .d2 text{fill:#fff;transition-delay:.9s}
+#s-chain.go .cyc .d3 circle{fill:var(--crimson);stroke:#fff;transition-delay:1.5s} #s-chain.go .cyc .d3 text{fill:#fff;transition-delay:1.5s}
+#s-chain.go .cyc .d4 circle{fill:var(--crimson);stroke:#fff;transition-delay:2.1s} #s-chain.go .cyc .d4 text{fill:#fff;transition-delay:2.1s}
+#s-chain.go .cyc .arrows path{opacity:1;transition:opacity .4s 2.5s}
+.hub{position:absolute;left:960px;top:600px;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;background:#fff;box-shadow:0 22px 50px -26px rgba(60,10,30,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hub b{font-size:46px;font-weight:900;color:var(--crimson)}
+.hub p{margin:10px 0 0;font-size:21px;line-height:1.6;font-weight:700;color:var(--soft)}
+#s-chain .st{position:absolute;width:520px;opacity:0;transform:translateY(12px);transition:opacity .5s, transform .6s var(--ease)}
+#s-chain.go .st{opacity:1;transform:none}
+#s-chain.go .q1{transition-delay:.35s} #s-chain.go .q2{transition-delay:.95s} #s-chain.go .q3{transition-delay:1.55s} #s-chain.go .q4{transition-delay:2.15s}
+#s-chain .q1,#s-chain .q4{right:calc(1920px - 750px);text-align:right}
+#s-chain .q2,#s-chain .q3{left:1170px}
+#s-chain .q1,#s-chain .q2{top:300px} #s-chain .q3,#s-chain .q4{top:700px}
+#s-chain .st .k{font-size:22px;font-weight:900;color:var(--crimson)}
+#s-chain .st b{display:block;margin-top:4px;font-size:32px;font-weight:900;line-height:1.35}
+#s-chain .st p{margin:6px 0 0;font-size:23px;line-height:1.6;font-weight:500;color:var(--soft)}
+#s-chain .st .tag{margin-top:10px}
+#s-chain .closing{bottom:70px;text-align:center;left:96px;right:96px}
+
+/* 誕生那頁撐開一點 */
+.born{top:290px} .born .b{padding:40px 38px 36px} .born b{font-size:40px} .born p{font-size:27px}
+.born-end{position:absolute;left:98px;right:96px;top:760px;font-size:34px;font-weight:900}

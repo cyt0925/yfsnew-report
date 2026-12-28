@@ -273,7 +273,7 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
   SC.push(
     { ch: -1, scene: S('s-cover') },
     { ch: 0, scene: S('s-topics') },
-    { ch: 1, scene: S('s-nums') }, { ch: 2, topic: [2], scene: S('s-dash') }, { ch: 2, scene: S('s-scale') },
+    { ch: 1, scene: S('s-nums') }, { ch: 2, topic: [2], scene: S('s-dash') }, { ch: 2, scene: S('s-dash2') }, { ch: 2, scene: S('s-scale') },
     { ch: 2, scene: S('s-cmp') }, { ch: 2, scene: S('s-speed') },
     { ch: 3, topic: [1, 2], scene: S('s-chain') }, { ch: 3, topic: [1], scene: S('s-issue') },
     { ch: 3, topic: [1], scene: S('s-habit1') }, { ch: 3, topic: [1], scene: S('s-self') },
