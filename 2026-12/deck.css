@@ -719,3 +719,20 @@ body.ov #ov{display:block}
 .fn-why{position:absolute;left:96px;right:96px;top:938px;font-size:23px;line-height:1.5;font-weight:500}
 .fn-why b{font-weight:900;color:var(--crimson);margin-right:12px}
 .fr p b.o{color:var(--ink);font-weight:900;margin-right:14px}
+
+/* 12/28 改單最後少出多少：下面兩張「我看到的」小卡（不寫成請主管幫忙）；下一步多一張自己要做的 */
+.funnel{top:226px;gap:12px}
+.fr{padding:12px 28px 10px}
+.fr .bar{height:38px}
+.fr .pct b{font-size:52px}
+.fr p{margin-top:6px;font-size:21px}
+.seen{position:absolute;left:96px;right:96px;top:712px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.seen > div{background:#fff;border-radius:20px;padding:18px 26px 16px;border-left:10px solid var(--crimson);box-shadow:0 16px 40px -30px rgba(60,10,30,.45)}
+.seen .k{font-size:24px;font-weight:900;color:var(--crimson)}
+.seen p{margin:6px 0 0;font-size:21px;line-height:1.5;font-weight:500}
+.seen p b{display:inline-block;width:72px;font-weight:900;color:var(--ink)}
+.fn-note{top:990px}
+#s-next .goals{grid-template-columns:repeat(5,1fr)}
+#s-next .goal.me{border-top:8px solid var(--crimson)}
+.asks{grid-template-columns:auto 1fr 1fr}
+.seen{top:742px} .seen > div{padding:16px 26px 14px}
