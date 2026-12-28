@@ -593,3 +593,7 @@ body.ov #ov{display:block}
 .self .stat .v{color:var(--ink);font-size:92px}
 .self .stat .v small{font-size:38px;margin-left:6px}
 .self .stat p b{color:var(--ink);font-weight:900}
+/* 12/28 同仁自己做的工具（寶僑嘜頭）、營運講義測驗 */
+.self .story{border-left:10px solid var(--crimson)}
+.self .story .k{font-size:28px}
+.self .quiz{margin:4px 4px 0;font-size:24px;line-height:1.6;color:var(--soft);font-weight:700}
