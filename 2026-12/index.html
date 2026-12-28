@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1228r">
+<link rel="stylesheet" href="deck.css?v=1228t">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -75,39 +75,102 @@
     <div class="src-row" data-at="5">數字統計至 12/3</div>
   </section>
 
-  <!-- 4 系統變多之後 需要一個入口（講稿第 4 頁）：中控台的誕生。起因見 yfs portal.py 檔頭（營運同仁 2026-10-06 提出） -->
-  <section class="scene" id="s-dash">
-    <h2 class="title">系統變多之後 需要一個入口</h2>
-    <p class="lead">九月到十一月，系統一個個上線</p>
-    <div class="grow">
-      <div class="list">
-          <div class="r" data-at="1"><span>9/10</span><b>寶僑商品主檔自動化</b></div>
-          <div class="r" data-at="1"><span>9/23</span><b>瑪氏出貨</b></div>
-          <div class="r" data-at="2"><span>10/2</span><b>竹運出貨拋檔</b></div>
-          <div class="r" data-at="2"><span>10/7</span><b>蝦皮特選</b></div>
-          <div class="r" data-at="3"><span>10/28</span><b>MOMO</b></div>
-          <div class="r" data-at="3"><span>11/25</span><b>PChome</b></div>
+  <!-- 這三個月做了哪些功能：照上線日期排，十二月的標紅（日期見 yfs git log） -->
+  <section class="scene" id="s-features">
+    <h2 class="title">這三個月做了哪些功能</h2>
+    <p class="lead">依上線日期，十二月新增的標紅</p>
+    <div class="feats">
+      <div class="f" data-at="1"><span>9/10</span><b>寶僑商品主檔自動化</b><p>整合表、供需表上傳，箱數和庫存自動算</p></div>
+      <div class="f" data-at="1"><span>9/23</span><b>瑪氏出貨</b><p>拆單、EIP 採購表、勇信缺貨核對</p></div>
+      <div class="f" data-at="1"><span>10/2</span><b>竹運出貨拋檔</b><p>拋檔和料號對照表一次產出</p></div>
+      <div class="f" data-at="1"><span>10/6</span><b>中控台、改單統計</b><p>各通路一頁看完，改單記原因</p></div>
+      <div class="f" data-at="2"><span>10/7</span><b>蝦皮特選訂單管理</b><p>上傳採購單到產拋單檔</p></div>
+      <div class="f" data-at="2"><span>10/28</span><b>MOMO 訂單管理</b><p>入庫單、缺貨核對、入庫通知單標示</p></div>
+      <div class="f" data-at="2"><span>11/4</span><b>新人手冊、營運講義</b><p>新人照著學，每一步都有說明</p></div>
+      <div class="f" data-at="2"><span>11/11</span><b>後扣防護</b><p>平台後台的同意書，按下前先提醒</p></div>
+      <div class="f" data-at="3"><span>11/25</span><b>PChome 訂單管理</b><p>業務的檔和後台原檔都收</p></div>
+      <div class="f new" data-at="3"><span>12/4</span><b>SOP 檢索、營運 QA 手冊</b><p>SOP 搬進系統，問題同仁自己記</p></div>
+      <div class="f new" data-at="3"><span>12/8</span><b>竹運進貨</b><p>勇信效期表填進竹運嘜頭</p></div>
+      <div class="f new" data-at="3"><span>12/11</span><b>其他通路（第一版）</b><p>博客來、雅虎、東森</p></div>
+      <div class="f new" data-at="4"><span>12/14</span><b>寶僑嘜頭</b><p>讀缺貨信，產嘜頭</p></div>
+    </div>
+  </section>
+
+  <!-- 系統管了多少：各通路箱數（長條＝箱數）、系統產出的文件 -->
+  <section class="scene" id="s-scale">
+    <h2 class="title">系統管了多少訂單</h2>
+    <p class="lead">10 月中到 12/3，經系統處理的量</p>
+    <div class="scale">
+      <div class="col">
+        <h3 data-at="1">各通路出貨箱數</h3>
+      <div class="br" data-at="2"><div class="bl"><img src="sys/static/logo_coupang.png" alt="">酷澎</div><div class="bt"><i style="width:100.0%;--c:var(--red)"></i></div><div class="bv"><b>111,756</b> 箱<small>487 張訂單</small></div></div>
+      <div class="br" data-at="3"><div class="bl"><img src="sys/static/logo_shopee.png" alt="">蝦皮特選</div><div class="bt"><i style="width:71.0%;--c:var(--orange)"></i></div><div class="bv"><b>79,397</b> 箱<small>211 張訂單</small></div></div>
+      <div class="br" data-at="4"><div class="bl"><img src="sys/static/logo_momo.png" alt="">MOMO</div><div class="bt"><i style="width:8.7%;--c:var(--pink)"></i></div><div class="bv"><b>9,672</b> 箱<small>94 張訂單</small></div></div>
+      <div class="br" data-at="5"><div class="bl"><img src="sys/static/logo_pchome.png" alt="">PChome</div><div class="bt"><i style="width:1.3%;--c:var(--pchome)"></i></div><div class="bv"><b>1,464</b> 箱<small>54 張訂單，十二月起</small></div></div>
       </div>
-      <i class="ar" data-at="4">→</i>
-      <div class="gate" data-at="4"><small>10/6</small><b>中控台上線</b><p>營運同仁提出<br>各通路的重點一頁看完</p></div>
+      <div class="col">
+        <h3 data-at="2">系統產出的文件　<b>1,743</b> 份</h3>
+      <div class="br doc" data-at="3"><div class="bl">驗收單電子簽名</div><div class="bt"><i style="width:100.0%"></i></div><div class="bv"><b>765</b> 份</div></div>
+      <div class="br doc" data-at="3"><div class="bl">EIP 採購單</div><div class="bt"><i style="width:40.4%"></i></div><div class="bv"><b>309</b> 份</div></div>
+      <div class="br doc" data-at="3"><div class="bl">瑪氏拆單檔</div><div class="bt"><i style="width:23.9%"></i></div><div class="bv"><b>183</b> 份</div></div>
+      <div class="br doc" data-at="4"><div class="bl">酷澎出貨表</div><div class="bt"><i style="width:20.9%"></i></div><div class="bv"><b>160</b> 份</div></div>
+      <div class="br doc" data-at="4"><div class="bl">單據標示、嘜頭</div><div class="bt"><i style="width:17.6%"></i></div><div class="bv"><b>135</b> 份</div></div>
+      <div class="br doc" data-at="4"><div class="bl">採購表</div><div class="bt"><i style="width:15.3%"></i></div><div class="bv"><b>117</b> 份</div></div>
+      <div class="br doc" data-at="5"><div class="bl">拋單檔、效期檔</div><div class="bt"><i style="width:9.7%"></i></div><div class="bv"><b>74</b> 份</div></div>
+        <p class="foot" data-at="6">以前都是同仁手動做</p>
+      </div>
     </div>
   </section>
 
-  <!-- 5 每天上班 先看這一頁（講稿第 5 頁）：中控台截圖（rec/shots.py 的 home、bottom），標號對應下面三點 -->
+  <!-- 中控台的誕生：上次報告還沒有它。起因見 yfs portal.py 檔頭（營運同仁 2026-10-06 提出） -->
+  <section class="scene" id="s-dash">
+    <h2 class="title">中控台的誕生</h2>
+    <p class="lead">系統一個個上線之後，同仁需要一個地方一次看完各通路</p>
+    <div class="born">
+      <div class="b" data-at="1"><span class="n">1</span><b>系統逐漸變多</b><p>9～10 月陸續上線<br>酷澎訂單管理、商品主檔、瑪氏出貨、竹運拋檔、蝦皮特選，各自一頁</p></div>
+      <i class="ar" data-at="2">→</i>
+      <div class="b" data-at="2"><span class="n">2</span><b>資料散在各處</b><p>想知道今天要處理什麼，得一個個系統打開<br>營運同仁提出：各通路重點一頁看完</p></div>
+      <i class="ar" data-at="3">→</i>
+      <div class="b on" data-at="3"><span class="n">3</span><b>10/6 中控台上線</b><p>所有系統一個入口<br>每天上班第一個打開</p></div>
+    </div>
+    <div class="born-end" data-at="4">10/6 起，系統網址一打開就是中控台</div>
+  </section>
+
+  <!-- 中控台有什麼：上半部、下半部兩張截圖（rec/shots.py 的 home、bottom），圖上標號對應下面四點 -->
   <section class="scene" id="s-dash2">
-    <h2 class="title">每天上班 先看這一頁</h2>
-    <p class="lead">中控台<span class="demo">示範資料</span></p>
+    <h2 class="title">中控台有什麼</h2>
+    <p class="lead">一打開就看到四件事<span class="demo">示範資料</span></p>
     <div class="dw">
-      <figure class="shot pin" data-at="1"><img src="img/shot_home.jpg?v=1228p" alt=""><i style="left:15.5%;top:20%">1</i><i style="left:15.5%;top:57%">2</i></figure>
-      <figure class="shot pin" data-at="1"><img src="img/shot_bottom.jpg?v=1228p" alt=""><i style="left:0%;top:5%">3</i></figure>
+      <figure class="shot pin" data-at="1"><img src="img/shot_home.jpg?v=1228e" alt=""><i style="left:15.5%;top:20%">1</i><i style="left:15.5%;top:57%">2</i></figure>
+      <figure class="shot pin" data-at="1"><img src="img/shot_bottom.jpg?v=1228e" alt=""><i style="left:0%;top:5%">3</i><i style="left:45.6%;top:5%">4</i></figure>
     </div>
-    <div class="dl three">
-      <div data-at="2"><span class="n">1</span><b>今日事項</b><p>快到貨未完成、通路改過的單</p></div>
-      <div data-at="2"><span class="n">2</span><b>各通路</b><p>今日新進、待出貨、本月出貨箱數</p></div>
-      <div data-at="3"><span class="n">3</span><b>本月改單</b><p>各通路改單比例與主因</p></div>
+    <div class="dl">
+      <div data-at="2"><span class="n">1</span><b>今日事項</b><p>快到貨未完成、通路改過的單，系統先列出</p></div>
+      <div data-at="2"><span class="n">2</span><b>各通路系統</b><p>今日新進、待出貨、本月出貨箱數</p></div>
+      <div data-at="3"><span class="n">3</span><b>本月改單</b><p>各通路改單比例與主因<br>點進去是改單統計</p></div>
+      <div data-at="3"><span class="n">4</span><b>最近操作紀錄</b><p>誰、何時、在哪個系統做了什麼<br>點進去是完整歷程</p></div>
     </div>
   </section>
 
+  <!-- 例子三：複製的速度。三排格子是 rec/shots.py 截的 shot_lane_*（順序跟左邊清單一樣） -->
+  <section class="scene" id="s-speed">
+    <h2 class="title">新通路一週就能上線</h2>
+    <p class="lead">做法定下來，新通路不用從頭做</p>
+    <div class="speed">
+      <div class="steps">
+        <div class="s" data-at="1" style="--c:var(--orange)"><img src="sys/static/logo_shopee.png" alt=""><div><b>蝦皮特選</b><small>10/7 上線</small></div></div>
+        <div class="s" data-at="2" style="--c:var(--pink)"><img src="sys/static/logo_momo.png" alt=""><div><b>MOMO</b><small>10/28 上線，約兩週</small></div></div>
+        <div class="s" data-at="3" style="--c:var(--pchome)"><img src="sys/static/logo_pchome.png" alt=""><div><b>PChome</b><small>11/25 上線，一週做出第一版</small></div></div>
+        <div class="s soon" data-at="4" style="--c:#2f3a4a"><img src="sys/static/other_house_v2.png" alt=""><div><b>其他通路</b><small>12/11 第一版，博客來、雅虎、東森</small></div></div>
+      </div>
+      <figure class="lanes3" data-at="2">
+        <div class="ln" style="--c:var(--orange)"><span>蝦皮特選</span><img src="img/shot_lane_shopee.jpg?v=1228a" alt=""></div>
+        <div class="ln" style="--c:var(--pink)"><span>MOMO</span><img src="img/shot_lane_momo.jpg?v=1228a" alt=""></div>
+        <div class="ln" style="--c:var(--pchome)"><span>PChome</span><img src="img/shot_lane_pchome.jpg?v=1228a" alt=""></div>
+        <figcaption>三個通路同一個畫面：放檔案 → 系統認單 → 產採購單 → 依竹運庫存出貨</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <!-- 其中一個例子：入庫通知單前後對照（先看原本的單據，過幾秒自己換成系統標示後） -->
   <section class="scene" id="s-cmp">
@@ -117,26 +180,80 @@
       <figure><img class="b" src="img/momo_notice_before_crop.png?v=1203a" alt=""><img class="a" data-at="2" src="img/momo_notice_after_crop.png?v=1203a" alt="">
         </figure>
       <div class="lab"><span class="b">MOMO 的入庫通知單</span><span class="a" data-at="2">系統標示後</span></div>
-      <div class="tips" data-at="3"><span>系統產出的文件　1,743 份</span><span>新通路　MOMO 約兩週、PChome 一週</span></div>
+      <div class="tips" data-at="3"><span>系統產出的文件　1,743 份</span><span>短出：劃掉 96，寫上實出 72，蓋章</span></div>
     </div>
   </section>
 
-  <!-- 7 看到數字 回頭改系統（講稿第 7 頁）：圓環四步，第 3 步放改單的主因（12/3 查詢：十一月酷澎 204 張中 154 張改過） -->
+  <!-- 十二月新增的兩個工具：寶僑嘜頭（yfs docs/寶僑嘜頭_設計筆記.md）、竹運進貨（docs/竹運進貨_設計筆記.md） -->
+  <section class="scene" id="s-tools">
+    <h2 class="title">十二月新增的兩個工具</h2>
+    <p class="lead">都是同仁原本一頁一頁手做的事</p>
+    <div class="tools2">
+      <div class="t" data-at="1">
+        <div class="hd"><span>12/14</span><b>寶僑嘜頭</b></div>
+        <div class="row"><small>原本</small><p>同仁用自己做的配置工具，對單號、對商品、核數量</p></div>
+        <div class="row"><small>現在</small><p>讀寶僑缺貨信，一鍵把出貨量改成核單量<br>直接產出嘜頭 PDF、Word</p></div>
+        <div class="row hi"><small>特別的是</small><p>這是一位營運同仁自己做的工具，花一個月測出規則<br>照她的規則搬進系統，三批真實資料比對，結果一致</p></div>
+      </div>
+      <div class="t" data-at="2">
+        <div class="hd"><span>12/8</span><b>竹運進貨</b></div>
+        <div class="row"><small>原本</small><p>勇信效期表上的箱數、效期，一頁一頁手打到竹運嘜頭</p></div>
+        <div class="row"><small>現在</small><p>兩份檔案上傳，系統對好直接填上<br>雙效期一批一頁，缺貨的那頁不產出</p></div>
+        <div class="row hi"><small>來由</small><p>瑪氏之後要改進竹運，營運同仁開完會提出</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 連鎖反應：圓環上四步，順時針；中心放主題。環在進頁時逐段畫出，四個點跟著亮（時間在 deck.css 的 .ring） -->
   <section class="scene" id="s-chain">
-    <h2 class="title">看到數字 回頭改系統</h2>
-    <p class="lead">中控台上線之後</p>
+    <h2 class="title">看到數據 回頭改系統</h2>
+    <p class="lead">中控台上線後的連鎖反應</p>
     <svg class="cyc" viewBox="0 0 1920 1080" aria-hidden="true">
       <circle class="track" cx="960" cy="600" r="230"/>
       <circle class="draw" cx="960" cy="600" r="230" transform="rotate(-135 960 600)"/>
       <g class="arrows"><path d="M -13 -11 L 9 0 L -13 11 Z" transform="translate(960.0 370.0) rotate(360)"/><path d="M -13 -11 L 9 0 L -13 11 Z" transform="translate(1190.0 600.0) rotate(90)"/><path d="M -13 -11 L 9 0 L -13 11 Z" transform="translate(960.0 830.0) rotate(180)"/><path d="M -13 -11 L 9 0 L -13 11 Z" transform="translate(730.0 600.0) rotate(270)"/></g>
       <g class="dot d1"><circle cx="797.4" cy="437.4" r="34"/><text x="797.4" y="449.4">1</text></g><g class="dot d2"><circle cx="1122.6" cy="437.4" r="34"/><text x="1122.6" y="449.4">2</text></g><g class="dot d3"><circle cx="1122.6" cy="762.6" r="34"/><text x="1122.6" y="774.6">3</text></g><g class="dot d4"><circle cx="797.4" cy="762.6" r="34"/><text x="797.4" y="774.6">4</text></g>
     </svg>
-    <div class="hub"><b>連鎖反應</b><p>每個月<br>都在走</p></div>
-    <div class="st q1"><span class="k">看到</span><b>各通路改單次數差很多</b><p>只有次數，說不出原因</p></div>
-    <div class="st q2"><span class="k">記錄</span><b>10/20 起每次改單記原因</b><p>沒記不能結案</p></div>
-    <div class="st q3"><span class="k">找到</span><b>十一月酷澎訂單 <em>75%</em> 改過</b><p>主因：車趟考量、缺貨、未達出貨數</p></div>
-    <div class="st q4"><span class="k">調整</span><b>系統跟著改</b><p>提醒補記、補雙效期與重開單<br>加上「最後少出多少」</p></div>
-    <div class="closing" data-at="1">蝦皮特選、MOMO 也一樣：大部分是我方修改</div>
+    <div class="hub"><b>連鎖反應</b><p>10 月到現在<br>持續在轉</p></div>
+    <div class="st q1"><span class="k">中控台</span><b>各系統數據收在一頁</b><p>本月改單一打開就看到</p></div>
+    <div class="st q2"><span class="k">看到現況</span><b>各通路改單次數差很多</b><p>只有次數，看不出原因</p></div>
+    <div class="st q3"><span class="k">同仁記下原因</span><b>10/20 起每次改單記原因</b><p>主因：車趟考量、缺貨、未達出貨數</p></div>
+    <div class="st q4"><span class="k">系統跟著調整</span><b>照同仁實際情況修正</b><p>提醒補記、補雙效期與重開單<br>12/9 加「最後少出多少」</p></div>
+    <div class="closing" data-at="1">記原因 → 找出問題 → 改系統，<span class="ul">這一圈每個月都在轉</span></div>
+  </section>
+
+  <!-- 例子二：系統抓出的問題。原因次數是酷澎 302 筆修改紀錄裡勾的（一筆可以勾多個） -->
+  <section class="scene" id="s-issue">
+    <h2 class="title">改單的原因找出來了</h2>
+    <p class="lead">以前只能說「改單很多」；10/20 起每次改單都記原因</p>
+    <div class="issue">
+      <div class="hero" data-at="1"><div class="v"><span class="cnt" data-from="0" data-to="75">75</span><small>%</small></div>
+        <b>十一月到貨的酷澎訂單<br>四張有三張改過</b><p>204 張中 154 張</p></div>
+      <div class="why">
+        <h3 data-at="2">最常見的改單原因</h3>
+      <div class="br why" data-at="2"><div class="bl">車趟考量</div><div class="bt"><i style="width:100.0%"></i></div><div class="bv"><b>125</b> 次</div></div>
+      <div class="br why" data-at="2"><div class="bl">缺貨</div><div class="bt"><i style="width:62.4%"></i></div><div class="bv"><b>78</b> 次</div></div>
+      <div class="br why" data-at="2"><div class="bl">未達出貨數</div><div class="bt"><i style="width:61.6%"></i></div><div class="bv"><b>77</b> 次</div></div>
+      <div class="br why" data-at="3"><div class="bl">備貨時間不及</div><div class="bt"><i style="width:19.2%"></i></div><div class="bv"><b>24</b> 次</div></div>
+      <div class="br why" data-at="3"><div class="bl">商品配貨</div><div class="bt"><i style="width:13.6%"></i></div><div class="bv"><b>17</b> 次</div></div>
+        <p class="foot" data-at="4">酷澎 302 筆修改紀錄（一筆可勾多個原因）</p>
+      </div>
+      <div class="side">
+        <div class="mine" data-at="5"><div class="k">蝦皮特選 改單 127 次</div><div class="v"><b>113</b> 次是我方修改</div><p>蝦皮修改 10 次</p></div>
+        <div class="mine" data-at="5"><div class="k">MOMO 改單 40 次</div><div class="v"><b>28</b> 次是我方修改</div><p>MOMO 修改 7 次</p></div>
+      </div>
+    </div>
+    <div class="closing small" data-at="6">主因集中在車趟和缺貨，大多是我方修改</div>
+  </section>
+
+  <!-- 改單統計 看得到最後影響：系統畫面（示範資料），下一頁是正式站的真實數字 -->
+  <section class="scene" id="s-statsf">
+    <h2 class="title">改單統計 看得到最後影響</h2>
+    <p class="lead">12/9 加上兩塊：主管看過之後，要知道改單最後造成什麼影響<span class="demo">示範資料</span></p>
+    <div class="impact">
+      <figure class="shot" data-at="1"><img src="img/shot_fun.jpg?v=1228s" alt=""><figcaption><b>從訂單到出貨</b>原本下單 → 進系統時 → 最後出貨，每一段少幾箱</figcaption></figure>
+      <figure class="shot" data-at="2"><img src="img/shot_cats.jpg?v=1228s" alt=""><figcaption><b>各品類出貨情形</b>少出集中在哪些品類、哪些商品，點開看到是哪幾張單</figcaption></figure>
+    </div>
   </section>
 
   <!-- 改單最後少出多少：中控台「本月改單」點進去的改單統計（原本附錄的兩張截圖）。系統 12/9 為了主管要看「最後造成什麼影響」而加 -->
@@ -173,13 +290,13 @@
     <div class="next1" data-at="5"><b>接下來</b>每月看一次這張表，追少出比例；MOMO 收單時的調整原因再分細</div>
   </section>
 
-  <!-- 9 正確的做法 每天都在用（講稿第 9 頁，課題一）。QA、SOP 數字見 data/結果_QA_2026-12-14.md -->
+  <!-- 課題一的回答：做法變成習慣（看每月使用人數、改單紀錄） -->
   <section class="scene" id="s-habit1">
-    <h2 class="title">正確的做法 每天都在用</h2>
-    <p class="lead">做法放進作業畫面，同仁照著做</p>
+    <h2 class="title">做法每天在用</h2>
+    <p class="lead">做法寫進作業畫面，同仁照畫面做，不用另外背</p>
     <div class="h1wrap">
       <div class="users" data-at="1">
-        <h3>每月在系統上作業的同仁</h3>
+        <h3>每個月在系統上作業的同仁</h3>
         <div class="cols">
           <div class="u"><div class="bar"><i style="height:17%"></i></div><b>2<small>位</small></b><span>8 月</span></div>
           <div class="u"><div class="bar"><i style="height:50%"></i></div><b>6<small>位</small></b><span>9 月</span></div>
@@ -187,28 +304,39 @@
           <div class="u"><div class="bar"><i style="height:100%"></i></div><b>12<small>位</small></b><span>11 月</span></div>
         </div>
       </div>
-      <div class="own">
-        <h3 data-at="2">同仁自己維護做法</h3>
-        <div class="o" data-at="2"><div class="v"><span class="cnt" data-from="0" data-to="58">58</span><small>筆</small></div><div><b>QA 手冊</b><p>12/4 上線十天，6 位同仁寫或改過</p></div></div>
-        <div class="o" data-at="3"><div class="v"><span class="cnt" data-from="0" data-to="120">120</span><small>次</small></div><div><b>SOP 修改</b><p>搬進系統後，8 位同仁自己改</p></div></div>
-        <p class="quiz" data-at="4">營運講義測驗　三回 150 題，考每天的工作在做什麼、為什麼</p>
-      </div>
+      <figure class="shot" data-at="2"><img src="img/shot_rounds.jpg?v=1228a" alt=""><figcaption><b>改單處理完要記原因，沒記不能結案</b>10/20 至今 <em>302</em> 筆，用點選，不用打字</figcaption></figure>
     </div>
   </section>
 
-  <!-- 10 讓系統配合同仁原本的做法（講稿第 10 頁，課題二）。寶僑嘜頭的故事見 yfs docs/寶僑嘜頭_設計筆記.md -->
+  <!-- 同仁自己記、自己查：QA 手冊的數字等 data/QA手冊查詢.sql 的結果；同仁的例子要使用者提供 -->
+  <section class="scene" id="s-self">
+    <h2 class="title">問題自己記下來 下一個人查得到</h2>
+    <p class="lead">同仁自己把問題和處理方式寫進 QA 手冊；作業畫面每一步都有說明</p>
+    <div class="self">
+      <div class="left">
+        <div class="stats">
+          <div class="stat" data-at="1"><div class="k">QA 手冊　12/4 上線</div><div class="v"><span class="cnt" data-from="0" data-to="58">58</span><small>筆</small></div><p>遇到的問題和處理方式<br>十天內 <b>6</b> 位同仁新增或修改，共改 <b>24</b> 次</p></div>
+          <div class="stat" data-at="2"><div class="k">SOP 檢索　12/4 搬進系統</div><div class="v"><span class="cnt" data-from="0" data-to="120">120</span><small>次</small></div><p><b>8</b> 位同仁自己修改 SOP<br>目前 <b>78</b> 篇</p></div>
+        </div>
+        <p class="quiz" data-at="3">營運講義測驗：三回 150 題，考每天的工作在做什麼、為什麼，不考按鈕</p>
+      </div>
+      <figure class="shot tall" data-at="2"><img src="img/shot_help.jpg?v=1228a" alt=""><figcaption>每一步旁的「這一步怎麼做」</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 8 課題二：配合同仁 -->
   <section class="scene" id="s-fit">
     <h2 class="title">讓系統配合同仁原本的做法</h2>
-    <p class="lead">不強制改用，先接上原本的方式</p>
+    <p class="lead">同仁有熟悉的做法時，我不要求馬上改，先讓系統接上原本的方式</p>
     <div class="ways">
-      <div class="way" data-at="1"><div class="n">保留原本的格式</div><b>寶僑總表</b><p>匯出格式和業務原檔一樣</p></div>
-      <div class="way" data-at="1"><div class="n">接受原本的檔案</div><b>MOMO 業務補貨檔</b><p>直接上傳，系統轉格式</p></div>
-      <div class="way" data-at="2"><div class="n">先接最繁瑣的一段</div><b>瑪氏拆單底稿</b><p>底稿照舊，系統只填單號和缺貨數</p></div>
+      <div class="way" data-at="1"><div class="n">做法一</div><b>保留原本的格式</b><p><span class="eg">例：寶僑總表</span>匯出的欄位、順序、公式和業務原檔相同<br>看表習慣不用改</p></div>
+      <div class="way" data-at="2"><div class="n">做法二</div><b>接受原本的檔案</b><p><span class="eg">例：MOMO 業務補貨檔</span>補貨檔直接上傳，系統轉成作業格式<br>不要求改用新表</p></div>
+      <div class="way" data-at="3"><div class="n">做法三</div><b>先分擔最繁瑣的一段</b><p><span class="eg">例：瑪氏拆單底稿</span>底稿照舊由同仁維護<br>系統只幫忙填採購單號和缺貨數量</p></div>
     </div>
-    <div class="case" data-at="3">
-      <h4><small>最好的例子</small>寶僑嘜頭</h4>
-      <div><div class="k">同仁做的</div><p>一位營運同仁自己做了配置嘜頭的工具<br>花一個月把規則測出來</p></div>
-      <div><div class="k">系統做的</div><p>照她的規則一條一條搬進系統<br>三批真實資料比對，結果完全一樣</p></div>
+    <div class="case" data-at="4">
+      <h4><small>還沒做到的例子</small>寶僑商品主檔自動化<br>業務端尚未正式改用</h4>
+      <div><div class="k">原因</div><p>功能已完成，營運同仁試用中<br>業務端來源報表還沒整理好，資料進不來</p></div>
+      <div><div class="k">我的做法</div><p>不催；匯出的總表維持和原檔一致，兩邊並行<br>等來源報表確定再接上</p></div>
     </div>
   </section>
 
@@ -236,6 +364,35 @@
     </div>
   </section>
 
+  <!-- 11 總結 -->
+  <section class="scene" id="s-answer">
+    <h2 class="title">兩個課題 我的回答</h2>
+    <div class="topics" style="top:200px">
+      <div class="tcard t1" data-at="1">
+        <div class="no">課題一</div>
+        <div class="k">如何讓同仁養成正確的作業習慣</div>
+        <p class="answer"><span class="ul">做法放進每天的作業</span><br>改單沒記原因不能結案，302 筆找出主因<br>每月 12 位同仁在用<br>QA 手冊、SOP 同仁自己寫、自己改</p>
+      </div>
+      <div class="tcard t2" data-at="2">
+        <div class="no">課題二</div>
+        <div class="k">同仁習慣原本做法時怎麼辦</div>
+        <p class="answer"><span class="ul">不強制改用</span><br>系統配合原本的格式和檔案，先接最繁瑣的一段<br>同仁自己做的寶僑嘜頭工具，照她的規則搬進系統</p>
+      </div>
+    </div>
+    <div class="closing" data-at="3">接下來：其他通路上線、每月追蹤少出比例</div>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="scene cover close" id="s-close">
+    <div class="brand"><b>YFS 訂單系統</b><i></i><span>PROJECT REPORT</span></div>
+    <h1><span>做法留下來</span><span class="r">成效看得見</span></h1>
+    <div class="by"><b>蔡政穎 Jerry Tsai</b><i></i><small>儲備幹部 階段成果報告</small></div>
+    <div class="blk" style="top:0"><img src="sys/static/logo_coupang.png" alt=""><span>酷澎<small>訂單管理</small></span></div>
+    <div class="blk" style="top:270px"><img src="sys/static/logo_shopee.png" alt=""><span>蝦皮特選<small>訂單管理</small></span></div>
+    <div class="blk" style="top:540px"><img src="sys/static/logo_momo.png" alt=""><span>MOMO<small>訂單管理</small></span></div>
+    <div class="blk" style="top:810px"><img src="sys/static/logo_pchome.png" alt=""><span>PChome<small>訂單管理</small></span></div>
+  </section>
+
   <!-- 最後一頁 -->
   <section class="scene cover thanks" id="s-thanks">
     <div class="brand"><b>YFS 訂單系統</b><i></i><span>PROJECT REPORT</span></div>
@@ -254,7 +411,7 @@
   </div>
 </div>
 
-<script src="deck.js?v=1228r"></script>
+<script src="deck.js?v=1228t"></script>
 <div id="sweep"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i></div>
 </body>
 </html>
