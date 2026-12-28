@@ -22,6 +22,9 @@ SHOTS = {
     "help":      ("guide", "g_help", None, 0),
     "history":   ("guide", "g_history", None, 10),
     "due":       ("guide", "g_due", None, 14),
+    # 中控台有什麼（12/28）：圖表、本月改單＋最近的動作
+    "charts":    ("portal", "p_charts", None, 12),
+    "bottom":    ("portal", "p_bottom", None, 12),
     # 三個通路上方那排格子（lanes.py 把這三張上下疊成 deck/img/lanes_same.jpg）
     "lane_momo":   ("momo", "s1_start", "#stages", 10),
     "lane_shopee": ("shopee", "s1_start", "#stages", 10),

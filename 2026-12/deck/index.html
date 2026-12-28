@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1228d">
+<link rel="stylesheet" href="deck.css?v=1228g">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -78,19 +78,36 @@
     <div class="note-row" data-at="6">上次報告承諾的寶僑商品主檔自動化、瑪氏出貨，都已經上線；十二月再加上寶僑嘜頭、竹運進貨、營運 QA 手冊。數字統計到十二月三日。</div>
   </section>
 
-  <!-- 為什麼會有中控台：上次報告還沒有它。起因見 yfs portal.py 檔頭（營運同仁 2026-10-06 提出） -->
+  <!-- 中控台的誕生：上次報告還沒有它。起因見 yfs portal.py 檔頭（營運同仁 2026-10-06 提出） -->
   <section class="scene" id="s-dash">
-    <h2 class="title">為什麼會有中控台</h2>
+    <h2 class="title">中控台的誕生</h2>
     <p class="lead">系統一個一個加上去之後，需要一個地方把各通路的重點一次看完。</p>
-    <div class="dash">
-      <div class="why3">
-        <div class="w" data-at="1"><span class="n">1</span><div><b>系統逐漸變多</b><p>九、十月間，酷澎訂單管理之後，商品主檔、瑪氏出貨、竹運拋檔、蝦皮特選陸續上線，各自一頁。</p></div></div>
-        <div class="w" data-at="2"><span class="n">2</span><div><b>數據變多，卻散在各處</b><p>要知道今天該處理什麼，得一個系統一個系統打開。營運同仁提出：各通路的重點，一頁看完。</p><small class="tag t2">回應課題二：從同仁的需求開始</small></div></div>
-        <div class="w on" data-at="3"><span class="n">3</span><div><b>10/6 中控台上線</b><p>今天該處理的事、各通路的狀況、本月改單，收在同一頁。每天上班先開這一頁。</p></div></div>
-      </div>
-      <figure class="shot" data-at="3"><img src="img/shot_home.jpg?v=1228d" alt=""><figcaption>中控台：上方是今日事項，下方是各通路的卡片（畫面為示範資料）</figcaption></figure>
+    <div class="born">
+      <div class="b" data-at="1"><span class="n">1</span><b>系統逐漸變多</b><p>九、十月間，酷澎訂單管理之後，商品主檔、瑪氏出貨、竹運拋檔、蝦皮特選陸續上線，各自一頁。</p></div>
+      <i class="ar" data-at="2">→</i>
+      <div class="b" data-at="2"><span class="n">2</span><b>數據變多 卻散在各處</b><p>要知道今天該處理什麼，得一個系統一個系統打開。營運同仁提出：各通路的重點，一頁看完。</p><small class="tag t2">回應課題二：從同仁的需求開始</small></div>
+      <i class="ar" data-at="3">→</i>
+      <div class="b on" data-at="3"><span class="n">3</span><b>10/6 中控台上線</b><p>所有系統收在一個入口。從那天起，每天上班先開這一頁。</p></div>
+    </div>
+    <div class="born-end" data-at="4">中控台是系統長大之後，同仁實際需要才做的。</div>
+  </section>
+
+  <!-- 中控台有什麼：上半部、下半部兩張截圖（rec/shots.py 的 home、bottom），圖上標號對應下面四點 -->
+  <section class="scene" id="s-dash2">
+    <h2 class="title">中控台有什麼</h2>
+    <p class="lead">打開一頁，就知道今天要做什麼、各通路怎麼樣、改單多不多、誰做了什麼。（畫面為示範資料）</p>
+    <div class="dw">
+      <figure class="shot pin" data-at="1"><img src="img/shot_home.jpg?v=1228e" alt=""><i style="left:15.5%;top:20%">1</i><i style="left:15.5%;top:57%">2</i></figure>
+      <figure class="shot pin" data-at="1"><img src="img/shot_bottom.jpg?v=1228e" alt=""><i style="left:0%;top:5%">3</i><i style="left:45.6%;top:5%">4</i></figure>
+    </div>
+    <div class="dl">
+      <div data-at="2"><span class="n">1</span><b>今日事項</b><p>快到貨還沒完成、通路改過的單，先列出來，不必靠記憶。</p></div>
+      <div data-at="2"><span class="n">2</span><b>各通路系統</b><p>今天進幾張、待出貨幾張、本月出了幾箱，不必一個一個登入。</p></div>
+      <div data-at="3"><span class="n">3</span><b>本月改單</b><p>各通路這個月有多少比例的單改過、主要原因是什麼。</p></div>
+      <div data-at="3"><span class="n">4</span><b>最近操作紀錄</b><p>誰在什麼時候、在哪個系統做了什麼，都查得到。</p></div>
     </div>
   </section>
+
 
   <!-- 系統管了多少：各通路箱數（長條＝箱數）、系統產出的文件 -->
   <section class="scene" id="s-scale">
@@ -130,19 +147,22 @@
     </div>
   </section>
 
-  <!-- 連鎖反應：中控台上線後，數據帶出的一連串改善。四格順時針，中間是結論。兩個課題的呼應標在格子上 -->
+  <!-- 連鎖反應：圓環上四步，順時針；中心放主題。環在進頁時逐段畫出，四個點跟著亮（時間在 deck.css 的 .ring） -->
   <section class="scene" id="s-chain">
     <h2 class="title">看到數據 回頭改系統</h2>
-    <p class="lead">中控台上線之後，帶出一連串的改善。</p>
-    <div class="loop">
-      <div class="node n1" data-at="1"><span class="k">1　中控台</span><b>各系統的數據收在一頁</b><p>10/6 上線，各通路的本月改單一打開就看得到。</p></div>
-      <div class="node n2" data-at="2"><span class="k">2　看到現況</span><b>改單次數差很多，原因是什麼</b><p>只有次數，說不出為什麼改，也就不知道從哪裡改善。</p></div>
-      <div class="node n3" data-at="3"><span class="k">3　同仁記下原因</span><b>每次改單都記原因，找出主因</b><p>10/20 起記錄，主因是車趟、缺貨、未達出貨數。</p><small class="tag t1">回應課題一：習慣帶來數據，流程問題看得出來</small></div>
-      <div class="node n4" data-at="4"><span class="k">4　系統跟著調整</span><b>照同仁實際遇到的情況修正</b><p>提醒補記原因、補上雙效期與重開單、12/9 起看得到最後少出多少。</p><small class="tag t2">回應課題二：系統配合同仁，效益看得到</small></div>
-      <i class="ar a12">→</i><i class="ar a23">↓</i><i class="ar a34">←</i><i class="ar a41">↑</i>
-      <div class="core" data-at="5"><b>連鎖反應</b><p>改善讓同仁感受到效益<br>記錄的習慣就留下來</p></div>
-    </div>
-    <div class="closing" data-at="6">同仁的習慣帶來數據，數據帶出改善，<span class="ul">改善讓習慣留下來</span>。</div>
+    <p class="lead">中控台上線之後，數據帶出一連串的改善，改善又帶來新的數據。</p>
+    <svg class="cyc" viewBox="0 0 1920 1080" aria-hidden="true">
+      <circle class="track" cx="960" cy="600" r="230"/>
+      <circle class="draw" cx="960" cy="600" r="230" transform="rotate(-135 960 600)"/>
+      <g class="arrows"><path d="M -13 -11 L 9 0 L -13 11 Z" transform="translate(960.0 370.0) rotate(360)"/><path d="M -13 -11 L 9 0 L -13 11 Z" transform="translate(1190.0 600.0) rotate(90)"/><path d="M -13 -11 L 9 0 L -13 11 Z" transform="translate(960.0 830.0) rotate(180)"/><path d="M -13 -11 L 9 0 L -13 11 Z" transform="translate(730.0 600.0) rotate(270)"/></g>
+      <g class="dot d1"><circle cx="797.4" cy="437.4" r="34"/><text x="797.4" y="449.4">1</text></g><g class="dot d2"><circle cx="1122.6" cy="437.4" r="34"/><text x="1122.6" y="449.4">2</text></g><g class="dot d3"><circle cx="1122.6" cy="762.6" r="34"/><text x="1122.6" y="774.6">3</text></g><g class="dot d4"><circle cx="797.4" cy="762.6" r="34"/><text x="797.4" y="774.6">4</text></g>
+    </svg>
+    <div class="hub"><b>連鎖反應</b><p>改善讓同仁感受到效益<br>習慣就留下來</p></div>
+    <div class="st q1"><span class="k">中控台</span><b>各系統的數據收在一頁</b><p>各通路的本月改單，一打開就看得到。</p></div>
+    <div class="st q2"><span class="k">看到現況</span><b>改單次數差很多 原因是什麼</b><p>只有次數，不知道從哪裡改善。</p></div>
+    <div class="st q3"><span class="k">同仁記下原因</span><b>每次改單都記原因 找出主因</b><p>10/20 起記錄，主因是車趟、缺貨、未達出貨數。</p><small class="tag t1">回應課題一：習慣帶來數據</small></div>
+    <div class="st q4"><span class="k">系統跟著調整</span><b>照同仁實際遇到的情況修正</b><p>提醒補記、補上雙效期與重開單、看得到最後少出多少。</p><small class="tag t2">回應課題二：系統配合同仁</small></div>
+    <div class="closing" data-at="1">同仁的習慣帶來數據，數據帶出改善，<span class="ul">改善讓習慣留下來</span>。</div>
   </section>
 
   <!-- 例子二：系統抓出的問題。原因次數是酷澎 302 筆修改紀錄裡勾的（一筆可以勾多個） -->
@@ -352,7 +372,7 @@
   </div>
 </div>
 
-<script src="deck.js?v=1228d"></script>
+<script src="deck.js?v=1228g"></script>
 <div id="sweep"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i></div>
 </body>
 </html>
