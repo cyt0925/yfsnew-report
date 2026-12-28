@@ -273,16 +273,16 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
   SC.push(
     { ch: -1, scene: S('s-cover') },
     { ch: 0, scene: S('s-topics') },
-    { ch: 1, scene: S('s-nums') }, { ch: 1, scene: S('s-scale') },
+    { ch: 1, scene: S('s-nums') }, { ch: 2, topic: [2], scene: S('s-dash') }, { ch: 2, scene: S('s-scale') },
     { ch: 2, scene: S('s-cmp') }, { ch: 2, scene: S('s-speed') },
-    { ch: 3, topic: [1], scene: S('s-turn') }, { ch: 3, topic: [1], scene: S('s-issue') },
+    { ch: 3, topic: [1, 2], scene: S('s-chain') }, { ch: 3, topic: [1], scene: S('s-issue') },
     { ch: 3, topic: [1], scene: S('s-habit1') }, { ch: 3, topic: [1], scene: S('s-self') },
     { ch: 4, topic: [2], scene: S('s-fit') }, { ch: 4, topic: [2], scene: S('s-gain') },
     { ch: 5, scene: S('s-next') },
     { ch: 6, topic: [1, 2], scene: S('s-answer') },
     { ch: -1, scene: S('s-close') },
     { ch: -1, scene: S('s-thanks') },
-    { ch: 7, appx: true, scene: S('s-appx') }, { ch: 7, appx: true, scene: S('s-apx-a') }, { ch: 7, appx: true, scene: S('s-apx-b') }, { ch: 7, appx: true, scene: S('s-apx-c') }, { ch: 7, appx: true, scene: S('s-apx-d') },
+    { ch: 7, appx: true, scene: S('s-appx') }, { ch: 7, appx: true, scene: S('s-apx-b') }, { ch: 7, appx: true, scene: S('s-apx-c') }, { ch: 7, appx: true, scene: S('s-apx-d') },
   );
   SC.forEach(s => s.id = s.scene.el.id);
   // 網址後面加 #場景/步驟 可以直接跳過去（排練用），例如 #s-lanes/4
