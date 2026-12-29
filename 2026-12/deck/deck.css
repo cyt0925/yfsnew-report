@@ -926,3 +926,34 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 .kp-q{margin-top:auto;font-size:30px;font-weight:900;padding-left:22px;border-left:6px solid var(--crimson)}
 .kp-q small{display:block;font-size:20px;color:var(--soft);font-weight:700;margin-top:6px}
 .close h1{top:262px} .close .sub{top:696px}
+
+/* 12/29 起承轉合重排 */
+.day{position:absolute;left:96px;right:96px;top:250px;background:var(--paper);border-radius:26px;padding:34px 40px 30px}
+.day-k{font-size:26px;font-weight:900;color:var(--soft)}
+.day-bar{margin-top:18px;height:96px;display:flex;border-radius:16px;overflow:hidden;background:#e6e0e3}
+.day-bar i{display:flex;align-items:center;padding-left:30px;width:0;background:var(--crimson);color:#fff;white-space:nowrap;overflow:hidden;transition:width 1.2s var(--ease) .2s}
+.day.in .day-bar i{width:66.7%}
+.day-bar span{font-size:34px;font-weight:900;font-style:normal}
+.day-bar em{flex:1;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:26px;font-weight:700;color:#8d8187}
+.day-who{margin-top:14px;font-size:20px;font-weight:700;color:var(--soft);text-align:right}
+.bf4{position:absolute;left:96px;right:96px;top:540px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.bfc{background:var(--paper);border-radius:22px;padding:30px 32px;min-height:300px;border-top:8px solid #9a8f95}
+.bfc .n{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.bfc b{display:block;margin-top:20px;font-size:32px;font-weight:900;line-height:1.35}
+.bfc p{margin:12px 0 0;font-size:25px;line-height:1.6;color:var(--soft);font-weight:500}
+.ai-hint{position:absolute;right:96px;top:78px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 28px;font-size:26px;font-weight:900;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s var(--ease)}
+.ai-hint.in{opacity:1;transform:none}
+.ai-hint::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff5a78;margin-right:14px;vertical-align:3px}
+#s-cmp .cmp figure{right:auto;width:1130px;height:600px}
+#s-cmp .cmp figure img{height:auto;width:100%}
+#s-cmp .cmp .lab{right:694px}
+.cmp-docs{position:absolute;left:1262px;right:96px;top:214px;background:var(--paper);border-radius:18px;padding:24px 28px}
+.cmp-docs h3{margin:0 0 10px;font-size:24px;font-weight:900} .cmp-docs h3 b{color:var(--crimson);font-size:36px}
+.cmp-docs .br.doc{grid-template-columns:170px 1fr 92px;height:60px;gap:12px}
+.cmp-docs .br.doc .bl{font-size:21px} .cmp-docs .br.doc .bv b{font-size:25px} .cmp-docs .br.doc .bv{font-size:18px} .cmp-docs .br.doc .bt{height:18px}
+.cmp-docs .foot{margin:8px 0 0;font-size:20px;color:var(--soft);font-weight:700}
+#s-cmp .cmp .tips{bottom:96px}
+
+/* .bf 是舊的對照表（absolute），卡片改叫 .bfc；.cmp h3 是 absolute 大標，文件明細的小標要蓋掉 */
+.cmp .cmp-docs h3{position:static;font-size:24px;margin:0 0 10px} .cmp .cmp-docs h3 b{font-size:36px}
+#s-cmp .cmp .cmp-docs h3{position:static;top:auto;font-size:24px;margin:0 0 10px;animation:none} #s-cmp .cmp .cmp-docs h3 b{font-size:36px}

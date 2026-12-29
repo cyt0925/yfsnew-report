@@ -206,7 +206,7 @@ const HABITS = [
 ];
 
 // ───────── 導覽 ─────────
-const CHAPTERS = ['課題', '平台', '成果', '中控台', '功能', '改單', '課題一', '課題二', '下一步', '回答', 'AI'];
+const CHAPTERS = ['課題', '平台', '成果', '中控台', '功能', '改單', '課題一', '課題二', '回答', '下一步', 'AI'];
 const SC = [];            // { id, ch 章節, topic 回應哪個課題, scene }
 let si = 0, step = 0, busy = false, queued = 0;
 function chrome() {
@@ -272,16 +272,16 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
   const S = id => staticScene($('#' + id));
   SC.push(
     { ch: -1, scene: S('s-cover') },
-    { ch: 0, scene: S('s-topics') },
+    { ch: 0, scene: S('s-topics') }, { ch: 0, scene: S('s-before') },
     { ch: 1, scene: S('s-plat') },
-    { ch: 2, scene: S('s-nums') }, { ch: 2, scene: S('s-features') }, { ch: 2, scene: S('s-scale') },
+    { ch: 2, scene: S('s-nums') }, { ch: 2, scene: S('s-features') },
     { ch: 3, scene: S('s-dash') }, { ch: 3, scene: S('s-flow') }, { ch: 3, scene: S('s-dash2') },
-    { ch: 4, scene: S('s-speed') }, { ch: 4, scene: S('s-cmp') }, { ch: 4, scene: S('s-tools') },
+    { ch: 4, scene: S('s-speed') }, { ch: 4, scene: S('s-cmp') },
     { ch: 5, scene: S('s-chain') }, { ch: 5, scene: S('s-issue') }, { ch: 5, scene: S('s-statsf') }, { ch: 5, scene: S('s-impact') },
-    { ch: 6, scene: S('s-habit1') }, { ch: 6, scene: S('s-sop') }, { ch: 6, scene: S('s-self') },
-    { ch: 7, scene: S('s-fit') }, { ch: 7, scene: S('s-gain') },
-    { ch: 8, scene: S('s-next') },
-    { ch: 9, scene: S('s-answer') },
+    { ch: 6, scene: S('s-habit1') }, { ch: 6, scene: S('s-sop') },
+    { ch: 7, scene: S('s-tools') }, { ch: 7, scene: S('s-fit') }, { ch: 7, scene: S('s-gain') },
+    { ch: 8, scene: S('s-answer') },
+    { ch: 9, scene: S('s-next') },
     { ch: 10, scene: S('s-ai1') }, { ch: 10, scene: S('s-ai2') }, { ch: 10, scene: S('s-ai3') }, { ch: 10, scene: S('s-ai4') },
     { ch: -1, scene: S('s-close') },
     { ch: -1, scene: S('s-thanks') },
