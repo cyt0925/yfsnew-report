@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1228y">
+<link rel="stylesheet" href="deck.css?v=1229c">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -59,6 +59,30 @@
       </div>
     </div>
     <div class="closing" data-at="3">這次的報告，就是這兩個課題的回答。</div>
+  </section>
+
+  <!-- 四個平台 一套做法（12/29，總經理沒聽過上次報告）：四格畫面同時輪播 收單→處理→產出（rec/shots.py plat_*、酷澎是本機假資料直接截） -->
+  <section class="scene" id="s-plat">
+    <h2 class="title">四個平台 一套做法</h2>
+    <p class="lead">每個平台的訂單都走同樣三步：收單 → 處理 → 產出<span class="demo-tag">示範資料</span></p>
+    <div class="plat">
+      <div class="pc" data-at="1" style="--c:var(--red)">
+        <div class="pf"><img class="f1" src="img/shot_plat_coupang_1.jpg?v=1229a" alt=""><img class="f2" src="img/shot_plat_coupang_2.jpg?v=1229a" alt=""><img class="f3" src="img/shot_plat_coupang_3.jpg?v=1229a" alt=""><div class="lb"><span class="l1">① 收單</span><span class="l2">② 處理</span><span class="l3">③ 產出</span></div></div>
+        <div class="pt"><div class="ph"><img src="sys/static/logo_coupang.png" alt=""><div><b>酷澎</b><small>上次報告時已上線</small></div></div><ul><li class="l1"><small>收單</small>上傳訂單彙總表</li><li class="l2"><small>處理</small>改單比對、拉單</li><li class="l3"><small>產出</small>出貨表、驗收單簽名</li></ul></div>
+      </div>
+      <div class="pc" data-at="1" style="--c:var(--orange)">
+        <div class="pf"><img class="f1" src="img/shot_plat_shopee_1.jpg?v=1229a" alt=""><img class="f2" src="img/shot_plat_shopee_2.jpg?v=1229a" alt=""><img class="f3" src="img/shot_plat_shopee_3.jpg?v=1229a" alt=""><div class="lb"><span class="l1">① 收單</span><span class="l2">② 處理</span><span class="l3">③ 產出</span></div></div>
+        <div class="pt"><div class="ph"><img src="sys/static/logo_shopee.png" alt=""><div><b>蝦皮特選</b><small>10/7 上線</small></div></div><ul><li class="l1"><small>收單</small>上傳採購單</li><li class="l2"><small>處理</small>缺貨核對、EIP 採購單</li><li class="l3"><small>產出</small>竹運拋單檔</li></ul></div>
+      </div>
+      <div class="pc" data-at="1" style="--c:var(--pink)">
+        <div class="pf"><img class="f1" src="img/shot_plat_momo_1.jpg?v=1229a" alt=""><img class="f2" src="img/shot_plat_momo_2.jpg?v=1229a" alt=""><img class="f3" src="img/shot_plat_momo_3.jpg?v=1229a" alt=""><div class="lb"><span class="l1">① 收單</span><span class="l2">② 處理</span><span class="l3">③ 產出</span></div></div>
+        <div class="pt"><div class="ph"><img src="sys/static/logo_momo.png" alt=""><div><b>MOMO</b><small>10/28 上線</small></div></div><ul><li class="l1"><small>收單</small>上傳入庫單</li><li class="l2"><small>處理</small>缺貨核對、EIP 採購單</li><li class="l3"><small>產出</small>入庫通知單標示、嘜頭</li></ul></div>
+      </div>
+      <div class="pc" data-at="1" style="--c:var(--pchome)">
+        <div class="pf"><img class="f1" src="img/shot_plat_pchome_1.jpg?v=1229a" alt=""><img class="f2" src="img/shot_plat_pchome_2.jpg?v=1229a" alt=""><img class="f3" src="img/shot_plat_pchome_3.jpg?v=1229a" alt=""><div class="lb"><span class="l1">① 收單</span><span class="l2">② 處理</span><span class="l3">③ 產出</span></div></div>
+        <div class="pt"><div class="ph"><img src="sys/static/logo_pchome.png" alt=""><div><b>PChome</b><small>11/25 上線</small></div></div><ul><li class="l1"><small>收單</small>上傳業務的檔或後台原檔</li><li class="l2"><small>處理</small>EIP 採購單</li><li class="l3"><small>產出</small>竹運拋單檔</li></ul></div>
+      </div>
+    </div>
   </section>
 
   <!-- 3 先講結果（講稿第 3 頁）。數字見 data/結果_2026-12-28.md -->
@@ -136,10 +160,26 @@
     <div class="born-end" data-at="4">10/6 起，系統網址一打開就是中控台</div>
   </section>
 
+  <!-- 各平台的數據 匯進中控台（12/29）：數字見 data/結果_2026-12-28.md -->
+  <section class="scene" id="s-flow">
+    <h2 class="title">各平台的數據 匯進中控台</h2>
+    <p class="lead">訂單、改單、出貨，系統自動整理到同一頁（統計至 12/28）</p>
+    <div class="flow">
+      <div class="srcs">
+      <div class="sr" data-at="1" style="--c:var(--red)"><img src="sys/static/logo_coupang.png" alt=""><div><b>酷澎</b><p><b>605</b> 張訂單｜改單紀錄 <b>453</b> 筆</p></div></div>
+      <div class="sr" data-at="2" style="--c:var(--orange)"><img src="sys/static/logo_shopee.png" alt=""><div><b>蝦皮特選</b><p><b>304</b> 張訂單｜改單 <b>202</b> 次</p></div></div>
+      <div class="sr" data-at="3" style="--c:var(--pink)"><img src="sys/static/logo_momo.png" alt=""><div><b>MOMO</b><p><b>149</b> 張訂單｜改單 <b>72</b> 次</p></div></div>
+      <div class="sr" data-at="4" style="--c:var(--pchome)"><img src="sys/static/logo_pchome.png" alt=""><div><b>PChome</b><p><b>388</b> 張訂單｜12 月起</p></div></div>
+      </div>
+      <svg class="pipes" data-at="5" viewBox="0 0 280 528" preserveAspectRatio="none"><path d="M0 60 C 150 60, 130 243, 280 243"/><path d="M0 196 C 150 196, 130 243, 280 243"/><path d="M0 332 C 150 332, 130 243, 280 243"/><path d="M0 468 C 150 468, 130 243, 280 243"/></svg>
+      <figure class="shot hub2" data-at="5"><img src="img/shot_home.jpg?v=1229a" alt=""><figcaption><b>中控台</b>今日事項・各通路・本月改單・最近紀錄</figcaption></figure>
+    </div>
+  </section>
+
   <!-- 中控台有什麼：上半部、下半部兩張截圖（rec/shots.py 的 home、bottom），圖上標號對應下面四點 -->
   <section class="scene" id="s-dash2">
     <h2 class="title">中控台有什麼</h2>
-    <p class="lead">一打開就看到四件事<span class="demo">示範資料</span></p>
+    <p class="lead">一打開就看到四件事<span class="demo-tag">示範資料</span></p>
     <div class="dw">
       <figure class="shot pin" data-at="1"><img src="img/shot_home.jpg?v=1228e" alt=""><i style="left:15.5%;top:20%">1</i><i style="left:15.5%;top:57%">2</i></figure>
       <figure class="shot pin" data-at="1"><img src="img/shot_bottom.jpg?v=1228e" alt=""><i style="left:0%;top:5%">3</i><i style="left:45.6%;top:5%">4</i></figure>
@@ -251,7 +291,7 @@
   <!-- 改單統計 看得到最後影響：系統畫面（示範資料），下一頁是正式站的真實數字 -->
   <section class="scene" id="s-statsf">
     <h2 class="title">改單統計 看得到最後影響</h2>
-    <p class="lead">12/9 加上兩塊：主管看過之後，要知道改單最後造成什麼影響<span class="demo">示範資料</span></p>
+    <p class="lead">12/9 加上兩塊：主管看過之後，要知道改單最後造成什麼影響<span class="demo-tag">示範資料</span></p>
     <div class="impact">
       <figure class="shot" data-at="1"><img src="img/shot_fun.jpg?v=1228s" alt=""><figcaption><b>從訂單到出貨</b>原本下單 → 進系統時 → 最後出貨，每一段少幾箱</figcaption></figure>
       <figure class="shot" data-at="2"><img src="img/shot_cats.jpg?v=1228s" alt=""><figcaption><b>各品類出貨情形</b>少出集中在哪些品類、哪些商品，點開看到是哪幾張單</figcaption></figure>
@@ -372,21 +412,19 @@
   <!-- 10 下一步 -->
   <section class="scene" id="s-next">
     <h2 class="title">下一步</h2>
-    <div class="road">
-      <div class="track"></div><div class="dash"></div>
-      <div class="stop" style="left:10%;color:var(--red);transition-delay:.3s"><img src="sys/static/logo_coupang.png" alt=""><i></i><span>酷澎</span></div>
-      <div class="stop" style="left:27%;color:var(--orange);transition-delay:.5s"><img src="sys/static/logo_shopee.png" alt=""><i></i><span>蝦皮特選</span></div>
-      <div class="stop" style="left:44%;color:var(--pink);transition-delay:.7s"><img src="sys/static/logo_momo.png" alt=""><i></i><span>MOMO</span></div>
-      <div class="stop" style="left:61%;color:var(--pchome);transition-delay:.9s"><img src="sys/static/logo_pchome.png" alt=""><i></i><span>PChome</span></div>
-      <div class="stop next" style="left:90%;color:#2f3a4a;transition-delay:1.2s"><img src="sys/static/other_house_v2.png" alt=""><i></i><span>其他通路</span><small>博客來、雅虎、東森</small></div>
+    <div class="phase" data-at="1">
+      <h3>下一階段</h3>
+      <div class="pz"><span class="n">1</span><div><b>對於平台退貨異常登記 上系統達到視覺化的追蹤</b><p>現在退貨、驗退記在訂單的出貨後備註，是文字，看不到全貌</p></div></div>
+      <div class="pz"><span class="n">2</span><div><b>進行業務端的相關優化</b><p>例：寶僑商品主檔自動化，業務端的來源報表還沒整理好</p></div></div>
     </div>
+    <div class="ghd" data-at="2">持續進行</div>
     <div class="goals">
-      <div class="goal" data-at="1"><b>其他通路</b><p>博客來、雅虎、東森<br>已進 142 筆，能直接讀後台的單</p></div>
-      <div class="goal" data-at="1"><b>PChome 補齊細節</b><p>嘜頭、收貨資料等規則<br>和同仁確認後補上</p></div>
-      <div class="goal" data-at="1"><b>缺貨通知</b><p>MOMO、PChome 缺貨怎麼通知通路</p></div>
-      <div class="goal me" data-at="1"><b>每月追蹤少出比例</b><p>每月看一次改單統計<br>追各通路少出比例</p></div>
+      <div class="goal" data-at="2"><b>其他通路</b><p>博客來、雅虎、東森<br>已進 142 筆，能直接讀後台的單</p></div>
+      <div class="goal" data-at="2"><b>PChome 補齊細節</b><p>嘜頭、收貨資料等規則<br>和同仁確認後補上</p></div>
+      <div class="goal" data-at="2"><b>缺貨通知</b><p>MOMO、PChome 缺貨怎麼通知通路</p></div>
+      <div class="goal me" data-at="2"><b>每月追蹤少出比例</b><p>每月看一次改單統計<br>追各通路少出比例</p></div>
     </div>
-    <div class="asks" data-at="2">
+    <div class="asks" data-at="3">
       <h3>需要主管<br>支持的</h3>
       <div class="a"><span class="n">1</span><div><b>系統搬到公司主機</b><p>資料庫已用到免費額度的八成，需要資訊部門協助</p></div></div>
       <div class="a"><span class="n">2</span><div><b>其他通路的流程確認</b><p>需要博客來、雅虎、東森負責人撥時間確認</p></div></div>
@@ -440,7 +478,7 @@
   </div>
 </div>
 
-<script src="deck.js?v=1228y"></script>
+<script src="deck.js?v=1229b"></script>
 <div id="sweep"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i></div>
 </body>
 </html>
