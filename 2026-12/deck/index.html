@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1229f">
+<link rel="stylesheet" href="deck.css?v=1229h">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -457,10 +457,66 @@
     <div class="closing" data-at="3">接下來：其他通路上線、每月追蹤少出比例</div>
   </section>
 
+
+  <!-- AI 1 以前的我 vs 現在的我 -->
+  <section class="scene" id="s-ai1">
+    <h2 class="title">以前的我 vs 現在的我</h2>
+    <p class="lead">我是資管系畢業的，同一套系統，用傳統方式開發和用 AI 開發（以前的時間為一般開發估算）</p>
+    <div class="batab">
+      <div class="ba-hd"><div></div><div class="ba-b">Before AI</div><div class="ba-a">After AI</div></div>
+      <div class="ba-row" data-at="1"><div class="ba-k"><b>系統分析</b><small>訪談需求、看懂平台檔案格式、寫規格</small></div><div class="ba-b">約 1～2 週</div><div class="ba-a">約 1～2 天</div></div><div class="ba-row" data-at="2"><div class="ba-k"><b>介面設計＋前端</b><small>畫面、上傳、按鈕、提醒（UI／UX）</small></div><div class="ba-b">約 2～3 週</div><div class="ba-a">約 2～3 天</div></div><div class="ba-row" data-at="3"><div class="ba-k"><b>後端＋資料庫</b><small>API、Excel／PDF 解析與產出、資料表設計</small></div><div class="ba-b">約 1～2 個月</div><div class="ba-a">約 1 週</div></div><div class="ba-row" data-at="4"><div class="ba-k"><b>測試＋除錯</b><small>每改一次，要人工全部點過一遍</small></div><div class="ba-b">約占開發一半時間</div><div class="ba-a">自動測試，改完自動跑</div></div><div class="ba-row" data-at="5"><div class="ba-k"><b>一個平台 從零到上線</b><small></small></div><div class="ba-b">約 3～4 個月</div><div class="ba-a">約 1～2 週</div></div>
+      <div class="ba-row ba-all" data-at="6"><div class="ba-k"><b>整套系統</b><small>四個平台＋中控台＋SOP＋工具</small></div><div class="ba-b">3～5 人團隊，約一年</div><div class="ba-a">我一個人，三個月</div></div>
+    </div>
+    <div class="ba-foot" data-at="7">系統規模：程式約 7.4 萬行・168 個 API 與頁面・17 支自動測試程式</div>
+  </section>
+
+  <!-- AI 2 AI 進步的速度 -->
+  <section class="scene" id="s-ai2">
+    <h2 class="title">AI 進步的速度</h2>
+    <p class="lead">能力一直在往上跳，跟不上的人，差距只會越拉越大</p>
+    <div class="spd">
+      <div class="spd-c" data-at="1">
+        <div class="spd-n"><b>7</b><small>個月</small><span>翻一倍</span></div>
+        <p>AI 能獨立完成的工作長度，大約每 7 個月翻一倍，近年還在加快</p>
+        <div class="spd-bars"><i style="--h:4%"></i><i style="--h:7%"></i><i style="--h:13%"></i><i style="--h:25%"></i><i style="--h:50%"></i><i style="--h:100%"></i></div>
+        <div class="aisrc">資料來源：METR，2025</div>
+      </div>
+      <div class="spd-c" data-at="2">
+        <div class="spd-n"><b>4</b><small>小時</small><span>做出「同事.skill」</span></div>
+        <p>把同事的聊天紀錄、文件丟進去，就能把他的工作經驗<em>蒸餾</em>成 AI 分身<br>一位工程師 4 小時寫出來，10 天上萬人收藏</p>
+        <div class="spd-tag"><span>聊天紀錄</span><span>文件</span><span>郵件</span><b>→</b><span class="me">AI 分身</span></div>
+        <div class="aisrc">資料來源：澎湃新聞、36氪，2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 3 差距在會不會用 -->
+  <section class="scene" id="s-ai3">
+    <h2 class="title">差距在會不會用</h2>
+    <p class="lead">AI 工具人人拿得到，有沒有成效，差在會不會用、有沒有放進流程</p>
+    <div class="gap3">
+      <div class="g3" data-at="1"><div class="g3-n">95<small>%</small></div><b>企業導入 AI，沒做出成效</b><p>主因：沒有接進實際的工作流程</p><div class="aisrc">MIT，2025</div></div>
+      <div class="g3" data-at="2"><div class="g3-n">3<small>倍</small></div><b>有成效的公司，重新設計流程的比例</b><p>真正從 AI 賺到錢的約 6%，重新設計流程的比例是其他公司的 3 倍</p><div class="aisrc">McKinsey，2025</div></div>
+      <div class="g3" data-at="3"><div class="g3-n">67<small>%</small><i>vs</i>40<small>%</small></div><b>熟悉 AI 代理的比例</b><p>主管 67%，員工只有 40%</p><div class="aisrc">Microsoft，2025</div></div>
+    </div>
+    <div class="g3-foot" data-at="4"><b>人人都要會用 AI，也要把它放進流程、變成制度</b><span>有標準・有約束・留得住・有檢核</span></div>
+  </section>
+
+  <!-- AI 4 AI 帶不走的 -->
+  <section class="scene" id="s-ai4">
+    <h2 class="title">AI 帶不走的</h2>
+    <p class="lead">做法可以交給 AI，同仁願不願意用，還是靠人</p>
+    <div class="keep2">
+      <div class="kp kp-a" data-at="1"><div class="kp-h">AI 蒸餾得走的</div><b>做法、步驟、經驗</b><ul><li>SOP、QA 手冊</li><li>改單規則、單據格式</li><li>各平台的作業流程</li></ul></div>
+      <div class="kp kp-b" data-at="2"><div class="kp-h">AI 蒸餾不走的</div><b>信任、溝通、願意用</b><ul><li>先聽同仁怎麼做，再讓系統配合</li><li>同仁的回饋，回頭改系統</li></ul><div class="kp-q">「不用再一直人工重複整理表格」<small>營運同仁　小真</small></div></div>
+    </div>
+  </section>
+
   <!-- 結尾 -->
   <section class="scene cover close" id="s-close">
     <div class="brand"><b>YFS 訂單系統</b><i></i><span>PROJECT REPORT</span></div>
-    <h1><span>做法留下來</span><span class="r">成效看得見</span></h1>
+    <h1><span>AI 流程再造</span><span class="r">落實制度化</span></h1>
+    <p class="sub"><span>工具交給 AI，信任靠人建立</span><i></i></p>
     <div class="by"><b>蔡政穎 Jerry Tsai</b><i></i><small>儲備幹部 階段成果報告</small></div>
     <div class="blk" style="top:0"><img src="sys/static/logo_coupang.png" alt=""><span>酷澎<small>訂單管理</small></span></div>
     <div class="blk" style="top:270px"><img src="sys/static/logo_shopee.png" alt=""><span>蝦皮特選<small>訂單管理</small></span></div>
