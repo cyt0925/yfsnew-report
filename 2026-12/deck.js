@@ -206,7 +206,7 @@ const HABITS = [
 ];
 
 // ───────── 導覽 ─────────
-const CHAPTERS = ['課題', '平台', '成果', '中控台', '功能', '改單', '課題一', '課題二', '下一步', '總結'];
+const CHAPTERS = ['課題', '平台', '成果', '中控台', '功能', '改單', '課題一', '課題二', '下一步', '回答', 'AI'];
 const SC = [];            // { id, ch 章節, topic 回應哪個課題, scene }
 let si = 0, step = 0, busy = false, queued = 0;
 function chrome() {
@@ -282,6 +282,7 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
     { ch: 7, scene: S('s-fit') }, { ch: 7, scene: S('s-gain') },
     { ch: 8, scene: S('s-next') },
     { ch: 9, scene: S('s-answer') },
+    { ch: 10, scene: S('s-ai1') }, { ch: 10, scene: S('s-ai2') }, { ch: 10, scene: S('s-ai3') }, { ch: 10, scene: S('s-ai4') },
     { ch: -1, scene: S('s-close') },
     { ch: -1, scene: S('s-thanks') },
   );
