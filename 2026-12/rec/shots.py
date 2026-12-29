@@ -29,6 +29,16 @@ SHOTS = {
     "lane_momo":   ("momo", "s1_start", "#stages", 10),
     "lane_shopee": ("shopee", "s1_start", "#stages", 10),
     "lane_pchome": ("pchome", "h_start", "#stages", 10),
+    # 四個平台在做什麼（12/29）：每個平台三格畫面（收單、清單、產出），簡報上同時輪播
+    "plat_shopee_1": ("shopee", "s1_preview", "page", 0),
+    "plat_shopee_2": ("shopee", "s3_list", "page", 0),
+    "plat_shopee_3": ("shopee", "s5_ship", "page", 0),
+    "plat_momo_1":   ("momo", "s1_preview", "page", 0),
+    "plat_momo_2":   ("momo", "s3_list", "page", 0),
+    "plat_momo_3":   ("momo", "s5_result", "page", 0),
+    "plat_pchome_1": ("pchome", "h_preview", "page", 0),
+    "plat_pchome_2": ("pchome", "h_list", "page", 0),
+    "plat_pchome_3": ("pchome", "h_zy_done", "page", 0),
 }
 
 s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
