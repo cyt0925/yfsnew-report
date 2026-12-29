@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1229i">
+<link rel="stylesheet" href="deck.css?v=1229l">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -61,9 +61,27 @@
     <div class="closing" data-at="3">這次的報告，就是這兩個課題的回答。</div>
   </section>
 
+  <!-- 起：以前的作業（12/29）：內容取自營運同仁回饋 data/同仁回饋.md -->
+  <section class="scene" id="s-before">
+    <h2 class="title">以前的作業</h2>
+    <p class="lead">系統上線前，營運同仁的一天</p>
+    <div class="day" data-at="1">
+      <div class="day-k">一天的工作時間</div>
+      <div class="day-bar"><i><span>約 2/3　反覆登記、更新表格</span></i><em>其他工作</em></div>
+      <div class="day-who">營運同仁　小真</div>
+    </div>
+    <div class="bf4">
+      <div class="bfc" data-at="2"><span class="n">1</span><b>人工統整彙總 PO</b><p>各平台的單，一張張彙整到表格</p></div>
+      <div class="bfc" data-at="2"><span class="n">2</span><b>登記新單、舊單的調整</b><p>改單一筆筆登記，再回頭更新進度</p></div>
+      <div class="bfc" data-at="3"><span class="n">3</span><b>整理業務給的檔案</b><p>重新整理格式，再核對對不對</p></div>
+      <div class="bfc" data-at="3"><span class="n">4</span><b>單據一份份手做</b><p>入庫通知單、嘜頭、採購單，照表手打、手標</p></div>
+    </div>
+  </section>
+
   <!-- 四個平台 一套做法（12/29，總經理沒聽過上次報告）：四格畫面同時輪播 收單→處理→產出（rec/shots.py plat_*、酷澎是本機假資料直接截） -->
   <section class="scene" id="s-plat">
     <h2 class="title">四個平台 一套做法</h2>
+    <div class="ai-hint" data-at="2">這套系統是我用 AI 開發的</div>
     <p class="lead">每個平台的訂單都走同樣三步：收單 → 處理 → 產出<span class="demo-tag">示範資料</span></p>
     <div class="plat">
       <div class="pc" data-at="1" style="--c:var(--red)">
@@ -120,31 +138,6 @@
     </div>
   </section>
 
-  <!-- 系統管了多少：各通路箱數（長條＝箱數）、系統產出的文件 -->
-  <section class="scene" id="s-scale">
-    <h2 class="title">系統管了多少訂單</h2>
-    <p class="lead">10 月中到 12/28，經系統處理的量</p>
-    <div class="scale">
-      <div class="col">
-        <h3 data-at="1">各通路出貨箱數</h3>
-      <div class="br" data-at="2"><div class="bl"><img src="sys/static/logo_coupang.png" alt="">酷澎</div><div class="bt"><i style="width:100.0%;--c:var(--red)"></i></div><div class="bv"><b>162,715</b> 箱<small>605 張訂單</small></div></div>
-      <div class="br" data-at="3"><div class="bl"><img src="sys/static/logo_shopee.png" alt="">蝦皮特選</div><div class="bt"><i style="width:61.2%;--c:var(--orange)"></i></div><div class="bv"><b>99,618</b> 箱<small>304 張訂單</small></div></div>
-      <div class="br" data-at="4"><div class="bl"><img src="sys/static/logo_momo.png" alt="">MOMO</div><div class="bt"><i style="width:8.8%;--c:var(--pink)"></i></div><div class="bv"><b>14,255</b> 箱<small>149 張訂單</small></div></div>
-      <div class="br" data-at="5"><div class="bl"><img src="sys/static/logo_pchome.png" alt="">PChome</div><div class="bt"><i style="width:5.0%;--c:var(--pchome)"></i></div><div class="bv"><b>8,094</b> 箱<small>388 張訂單，十二月起</small></div></div>
-      </div>
-      <div class="col">
-        <h3 data-at="2">系統產出的文件　<b>2,427</b> 份</h3>
-      <div class="br doc" data-at="3"><div class="bl">驗收單電子簽名</div><div class="bt"><i style="width:100.0%"></i></div><div class="bv"><b>878</b> 份</div></div>
-      <div class="br doc" data-at="3"><div class="bl">EIP 採購單</div><div class="bt"><i style="width:54.7%"></i></div><div class="bv"><b>480</b> 份</div></div>
-      <div class="br doc" data-at="3"><div class="bl">瑪氏拆單檔</div><div class="bt"><i style="width:32.1%"></i></div><div class="bv"><b>282</b> 份</div></div>
-      <div class="br doc" data-at="4"><div class="bl">酷澎出貨表</div><div class="bt"><i style="width:27.0%"></i></div><div class="bv"><b>237</b> 份</div></div>
-      <div class="br doc" data-at="4"><div class="bl">單據標示、嘜頭</div><div class="bt"><i style="width:29.3%"></i></div><div class="bv"><b>257</b> 份</div></div>
-      <div class="br doc" data-at="4"><div class="bl">採購表</div><div class="bt"><i style="width:18.6%"></i></div><div class="bv"><b>163</b> 份</div></div>
-      <div class="br doc" data-at="5"><div class="bl">拋單檔、效期檔</div><div class="bt"><i style="width:14.8%"></i></div><div class="bv"><b>130</b> 份</div></div>
-        <p class="foot" data-at="6">以前都是同仁手動做</p>
-      </div>
-    </div>
-  </section>
 
   <!-- 中控台的誕生：上次報告還沒有它。起因見 yfs portal.py 檔頭（營運同仁 2026-10-06 提出） -->
   <section class="scene" id="s-dash">
@@ -220,7 +213,15 @@
       <figure><img class="b" src="img/momo_notice_before_crop.png?v=1203a" alt=""><img class="a" data-at="2" src="img/momo_notice_after_crop.png?v=1203a" alt="">
         </figure>
       <div class="lab"><span class="b">MOMO 的入庫通知單</span><span class="a" data-at="2">系統標示後</span></div>
-      <div class="tips" data-at="3"><span>系統產出的文件　2,427 份</span><span>短出：劃掉 96，寫上實出 72，蓋章</span><span class="todo">待補：一份以前手寫要幾分鐘</span></div>
+      <div class="cmp-docs"><h3>系統產出的文件　<b>2,427</b> 份</h3>
+      <div class="br doc" data-at="3"><div class="bl">驗收單電子簽名</div><div class="bt"><i style="width:100.0%"></i></div><div class="bv"><b>878</b> 份</div></div>
+      <div class="br doc" data-at="3"><div class="bl">EIP 採購單</div><div class="bt"><i style="width:54.7%"></i></div><div class="bv"><b>480</b> 份</div></div>
+      <div class="br doc" data-at="3"><div class="bl">瑪氏拆單檔</div><div class="bt"><i style="width:32.1%"></i></div><div class="bv"><b>282</b> 份</div></div>
+      <div class="br doc" data-at="3"><div class="bl">酷澎出貨表</div><div class="bt"><i style="width:27.0%"></i></div><div class="bv"><b>237</b> 份</div></div>
+      <div class="br doc" data-at="3"><div class="bl">單據標示、嘜頭</div><div class="bt"><i style="width:29.3%"></i></div><div class="bv"><b>257</b> 份</div></div>
+      <div class="br doc" data-at="3"><div class="bl">採購表</div><div class="bt"><i style="width:18.6%"></i></div><div class="bv"><b>163</b> 份</div></div>
+      <div class="br doc" data-at="3"><div class="bl">拋單檔、效期檔</div><div class="bt"><i style="width:14.8%"></i></div><div class="bv"><b>130</b> 份</div></div><p class="foot">以前都是同仁手動做</p></div>
+      <div class="tips" data-at="4"><span>短出：劃掉 96，寫上實出 72，蓋章</span><span class="todo">待補：一份以前手寫要幾分鐘</span></div>
     </div>
   </section>
 
@@ -352,8 +353,8 @@
 
   <!-- SOP 搬進系統之後：數字見 data/結果_SOP_2026-12-28.md（12/4 搬家那一筆整批匯入不算同仁修改） -->
   <section class="scene" id="s-sop">
-    <h2 class="title">SOP 搬進系統之後</h2>
-    <p class="lead">上次報告的 SOP 檢索網站，12/4 搬進訂單系統，同仁自己寫、自己改</p>
+    <h2 class="title">SOP 和 QA 手冊 同仁自己寫</h2>
+    <p class="lead">上次報告的 SOP 檢索網站，12/4 搬進訂單系統；QA 手冊同一天上線，同仁自己寫、自己改</p>
     <div class="hero4 sop4">
       <div class="h" data-at="1"><div class="v"><span class="cnt" data-from="0" data-to="83">83</span><small>篇</small></div><div class="k">目前的 SOP</div></div>
       <div class="h" data-at="2"><div class="v"><span class="cnt" data-from="0" data-to="17">17</span><small>篇</small></div><div class="k">同仁新增的</div></div>
@@ -362,25 +363,12 @@
     </div>
     <div class="sopfoot">
       <div data-at="4"><span>內容</span><b>步驟 529 步・例外處理 139 條</b></div>
+      <div data-at="5"><span>QA 手冊</span><b>58 筆問題和處理方式・十天內 6 位同仁新增或修改，共 24 次</b></div>
+      <div data-at="5"><span>講義測驗</span><b>三回 150 題，考每天的工作在做什麼、為什麼，不考按鈕</b></div>
       <div data-at="4"><span>涵蓋通路</span><b>酷澎 18・蝦皮 16・MOMO 10・PChome 9・博客來、雅虎、東森 各 5・通用 12</b></div>
     </div>
   </section>
 
-  <!-- 同仁自己記、自己查：QA 手冊的數字等 data/QA手冊查詢.sql 的結果；同仁的例子要使用者提供 -->
-  <section class="scene" id="s-self">
-    <h2 class="title">問題自己記下來 下一個人查得到</h2>
-    <p class="lead">同仁自己把問題和處理方式寫進 QA 手冊；作業畫面每一步都有說明</p>
-    <div class="self">
-      <div class="left">
-        <div class="stats">
-          <div class="stat" data-at="1"><div class="k">QA 手冊　12/4 上線</div><div class="v"><span class="cnt" data-from="0" data-to="58">58</span><small>筆</small></div><p>遇到的問題和處理方式<br>十天內 <b>6</b> 位同仁新增或修改，共改 <b>24</b> 次</p></div>
-          <div class="stat" data-at="2"><div class="k">SOP 檢索　12/4 搬進系統</div><div class="v"><span class="cnt" data-from="0" data-to="150">150</span><small>次</small></div><p><b>8</b> 人自己修改 SOP<br>目前 <b>83</b> 篇</p></div>
-        </div>
-        <p class="quiz" data-at="3">營運講義測驗：三回 150 題，考每天的工作在做什麼、為什麼，不考按鈕</p>
-      </div>
-      <figure class="shot tall" data-at="2"><img src="img/shot_help.jpg?v=1228a" alt=""><figcaption>每一步旁的「這一步怎麼做」</figcaption></figure>
-    </div>
-  </section>
 
   <!-- 8 課題二：配合同仁 -->
   <section class="scene" id="s-fit">
