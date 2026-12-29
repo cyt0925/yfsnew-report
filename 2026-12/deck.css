@@ -863,3 +863,22 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 @keyframes pi3{0%,65.9%{background:transparent;box-shadow:none}66%,100%{background:#fff;box-shadow:0 6px 16px -10px rgba(40,10,30,.4)}}
 .plat .pc.in .lb span.l1{animation:pl1 7.5s linear infinite} .plat .pc.in .lb span.l2{animation:pl2 7.5s linear infinite} .plat .pc.in .lb span.l3{animation:pl3 7.5s linear infinite}
 .plat .pc.in li.l1{animation:pi1 7.5s linear infinite} .plat .pc.in li.l2{animation:pi2 7.5s linear infinite} .plat .pc.in li.l3{animation:pi3 7.5s linear infinite}
+
+/* 12/29 同仁回饋：依共同點分類，之後回饋變多就往卡片裡加原話、改「幾位提到」 */
+.gains.fb{top:236px;align-items:start}
+.gains.fb .gain{height:auto;min-height:520px;padding:30px 34px 30px}
+.gains.fb .gain b{font-size:40px;margin:10px 0 6px}
+.gains.fb .gain .q{margin-top:16px;font-size:25px;line-height:1.6;font-weight:700;padding-left:18px;border-left:5px solid #e6d3da}
+.gains.fb .gain .who{margin-top:6px;padding-left:23px;font-size:19px}
+.gains.fb .cnt2{align-self:flex-start;font-size:19px;font-weight:900;color:var(--soft);background:#fff;border-radius:999px;padding:4px 14px}
+.gains.fb .gain.common{background:#fff;box-shadow:0 22px 50px -32px rgba(120,10,40,.5)}
+.gains.fb .gain.common .cnt2{color:#fff;background:var(--crimson)}
+.gains.fb .gain.common .q{border-left-color:var(--crimson)}
+.fb-time{position:absolute;left:96px;right:96px;top:800px;display:flex;gap:16px;align-items:center;background:var(--ink);color:#fff;border-radius:20px;padding:22px 30px}
+.fb-time b{font-size:26px;font-weight:900;color:#ffd2dc;margin-right:8px}
+.fb-time span{font-size:24px;font-weight:700} .fb-time span + span{padding-left:16px;border-left:2px solid #6a5560}
+#s-next .goals{grid-template-columns:repeat(6,1fr);gap:16px}
+#s-next .goal{padding:18px 18px 20px} #s-next .goal b{font-size:24px} #s-next .goal p{font-size:19px}
+#s-next .goal.voice{background:#fff;border-top:8px solid #9a8f95}
+#s-next .goal.voice small{display:block;font-size:16px;font-weight:900;color:var(--soft);margin-bottom:2px}
+#s-next .goals{align-items:start} #s-next .goal{height:auto;min-height:0}
