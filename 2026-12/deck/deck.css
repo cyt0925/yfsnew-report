@@ -1046,3 +1046,4 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 .plat .ph img{width:56px} .plat .ph b{font-size:28px} .plat .ph small{font-size:17px} .plat .ph{margin-bottom:8px}
 .plat li{font-size:19px;padding:5px 8px} .plat li small{font-size:15px} .plat ul{gap:6px}
 .plat .pc{grid-template-columns:568px 1fr} .plat .pf{width:568px;height:320px} .plat li{font-size:18px} .plat .ph small{white-space:nowrap}
+/* 不要擠：2/3 跟副標拉開 */ .bday{top:240px} .flow4{top:440px} .ph-img{height:318px}
