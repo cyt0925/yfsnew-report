@@ -1158,3 +1158,7 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 #s-next .vlist li b{display:inline;font-size:20px;color:var(--ink);margin-right:8px}
 #s-nums .kq{justify-content:center} #s-nums .lg4,#s-nums .ico8,#s-nums .ppl{margin-top:56px}
 #s-nums .kq{justify-content:flex-start;padding-top:84px}
+.tools2 .row.tsay{background:#fbeef1;border-top:0;border-radius:14px;padding:16px 18px;margin-top:6px}
+.tools2 .row.tsay small{color:var(--crimson)} .tools2 .row.tsay p{font-size:24px;font-weight:700;line-height:1.55}
+.tools2 .row.tsay p span{display:block;margin-top:4px;font-size:19px;color:var(--soft);font-weight:700}
+/* .say 是舊的 absolute 對話框（預設隱藏），同仁原話列改叫 .tsay */
