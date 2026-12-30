@@ -3,10 +3,10 @@
      不放真的 PO 號、商品名、價格、人名、電話。重畫：python rec/before/shoot.py -->
 <style>
 body{margin:0;background:#fff;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
-.m{width:400px;height:200px;position:relative;overflow:hidden;background:#fff;margin-bottom:10px}
+.m{width:400px;height:340px;position:relative;overflow:hidden;background:#fff;margin-bottom:10px}
 .tag{position:absolute;right:6px;bottom:6px;background:rgba(29,18,32,.78);color:#fff;font-size:9px;font-weight:700;border-radius:999px;padding:2px 8px;z-index:5}
-table{border-collapse:collapse;font-size:8.5px;width:100%;table-layout:fixed}
-td,th{border:1px solid #c8c8c8;padding:2px 3px;white-space:nowrap;overflow:hidden;text-overflow:clip;height:15px}
+table{border-collapse:collapse;font-size:9.5px;width:100%;table-layout:fixed}
+td,th{border:1px solid #c8c8c8;padding:2px 3px;white-space:nowrap;overflow:hidden;text-overflow:clip;height:18px}
 th{background:#d9d9d9;font-weight:700;color:#222}
 .rn{background:#efefef;color:#888;text-align:center;width:16px}
 .o{background:#ffc000} .b{background:#00b0f0} .y{background:#fff2a8}
@@ -15,8 +15,8 @@ th{background:#d9d9d9;font-weight:700;color:#222}
 .xl + table, .xl + div{margin-top:16px}
 .cmpok{background:#e2f5e6;color:#167a34;font-weight:700;text-align:center}
 .cmpng{background:#ffd5d5;color:#d00000;font-weight:900;text-align:center}
-.form h4{margin:20px 0 4px;text-align:center;font-size:12px;letter-spacing:.06em}
-.form .hd{display:grid;grid-template-columns:62px 1fr 56px 1fr;gap:2px 4px;font-size:8.5px;padding:0 8px;margin-bottom:5px}
+.form h4{margin:24px 0 8px;text-align:center;font-size:14px;letter-spacing:.06em}
+.form .hd{display:grid;grid-template-columns:62px 1fr 56px 1fr;gap:5px 4px;font-size:9.5px;padding:0 8px;margin-bottom:5px}
 .form .hd span{color:#555} .form .hd b{border-bottom:1px solid #999;font-weight:700;min-height:11px}
 </style></head><body>
 
@@ -33,6 +33,13 @@ th{background:#d9d9d9;font-weight:700;color:#222}
 <tr><td class="rn">14</td><td>10/08</td><td>1300000010xxxx</td><td>TAO4</td><td>品牌 A</td><td>10/30</td><td class="b">6xx</td></tr>
 <tr><td class="rn">15</td><td>10/08</td><td>1300000010xxxx</td><td class="o">TAO5</td><td>品牌 B</td><td>11/03</td><td>*</td></tr>
 <tr><td class="rn">16</td><td>10/09</td><td>1300000010xxxx</td><td>TAO3</td><td>品牌 A</td><td class="o">11/05</td><td>9xx-OK</td></tr>
+<tr><td class="rn">17</td><td>10/02</td><td>1300000010xxxx</td><td>TAO1</td><td>品牌 A</td><td class="o">10/15</td><td>1,2xx-OK</td></tr>
+<tr><td class="rn">18</td><td>10/02</td><td>1300000010xxxx</td><td>TAO5</td><td>品牌 B</td><td>10/18</td><td class="b">3xx-OK</td></tr>
+<tr><td class="rn">19</td><td>10/03</td><td>1300000010xxxx</td><td class="o">TAO4</td><td>品牌 A</td><td>10/20</td><td>*</td></tr>
+<tr><td class="rn">20</td><td>10/03</td><td>1300000010xxxx</td><td>TAO3</td><td>品牌 C</td><td class="o">10/22</td><td>2,0xx-OK</td></tr>
+<tr><td class="rn">21</td><td>10/06</td><td>1300000010xxxx</td><td>TAO5</td><td>品牌 B</td><td>10/24</td><td class="b">8xx</td></tr>
+<tr><td class="rn">22</td><td>10/06</td><td>1300000010xxxx</td><td class="b">TAO6</td><td>品牌 A</td><td>10/27</td><td>*</td></tr>
+<tr><td class="rn">23</td><td>10/07</td><td>1300000010xxxx</td><td>TAO1</td><td>品牌 C</td><td class="o">10/28</td><td>1,5xx-OK</td></tr>
 </table><span class="tag">示意</span></div>
 
 <!-- 02 登記訂單與異動：改交期、改倉、拆單重開，用刪除線和箭頭一路改下去 -->
@@ -48,6 +55,13 @@ th{background:#d9d9d9;font-weight:700;color:#222}
 <tr><td class="rn">14</td><td class="o">11/12</td><td class="r">改11/12-採</td><td></td><td>下修數量</td></tr>
 <tr><td class="rn">15</td><td><span class="s">11/14</span></td><td class="r">改11/16進TAO3-採</td><td>原訂單 1300…</td><td></td></tr>
 <tr><td class="rn">16</td><td>11/20</td><td class="r">改11/20=&gt;改11/22</td><td></td><td class="r">TAO4改TAO5</td></tr>
+<tr><td class="rn">17</td><td><span class="s">10/05</span></td><td class="r">改9/10-採=&gt;10/5-採</td><td></td><td>TAO1改TAO5-採</td></tr>
+<tr><td class="rn">18</td><td class="o">10/20</td><td class="r">改10/20-採　10/14下修</td><td>原訂單 1300…</td><td></td></tr>
+<tr><td class="rn">19</td><td><span class="s">10/01</span></td><td class="r">改10/1-採=&gt;改10/8</td><td></td><td class="r">TAO3改TAO5=&gt;改回</td></tr>
+<tr><td class="rn">20</td><td>10/07</td><td><span class="s">先改9/26</span> <span class="r">改10/8</span></td><td>原訂單 1300…</td><td>拆單</td></tr>
+<tr><td class="rn">21</td><td class="b">10/28</td><td class="r">改10/28-採</td><td></td><td class="g">已拉單</td></tr>
+<tr><td class="rn">22</td><td><span class="s">11/02</span></td><td class="r">改11/6=&gt;改11/9-採</td><td>原訂單 1300…</td><td>改倉</td></tr>
+<tr><td class="rn">23</td><td>11/05</td><td></td><td></td><td class="r">酷澎取消</td></tr>
 </table><span class="tag">示意</span></div>
 
 <!-- 03 整理與核對：平台匯出的資料貼進表，和總表逐欄比對 TRUE／FALSE -->
@@ -63,6 +77,13 @@ th{background:#d9d9d9;font-weight:700;color:#222}
 <tr><td class="rn">19</td><td>1300000011xxxx</td><td>收貨中</td><td>TAO3</td><td>1,1xx</td><td>1,1xx</td><td class="cmpok">TRUE</td></tr>
 <tr><td class="rn">20</td><td>1300000011xxxx</td><td>已建立PO</td><td>TAO5</td><td>7xx</td><td>7xx</td><td class="cmpok">TRUE</td></tr>
 <tr><td class="rn">21</td><td>1300000011xxxx</td><td>已建立PO</td><td>TAO4</td><td>2xx</td><td>2xx</td><td class="cmpok">TRUE</td></tr>
+<tr><td class="rn">22</td><td>1300000011xxxx</td><td>已建立PO</td><td>TAO4</td><td>1xx</td><td>1xx</td><td class="cmpok">TRUE</td></tr>
+<tr><td class="rn">23</td><td>1300000011xxxx</td><td>已建立PO</td><td>TAO1</td><td>1,9xx</td><td class="y">1,8xx</td><td class="cmpng">FALSE</td></tr>
+<tr><td class="rn">24</td><td>1300000011xxxx</td><td>已建立PO</td><td>TAO3</td><td>2xx</td><td>2xx</td><td class="cmpok">TRUE</td></tr>
+<tr><td class="rn">25</td><td>1300000011xxxx</td><td>收貨中</td><td>TAO5</td><td>6xx</td><td>6xx</td><td class="cmpok">TRUE</td></tr>
+<tr><td class="rn">26</td><td>1300000011xxxx</td><td>已建立PO</td><td class="y">TAO4</td><td>3xx</td><td>3xx</td><td class="cmpng">FALSE</td></tr>
+<tr><td class="rn">27</td><td>1300000011xxxx</td><td>已建立PO</td><td>TAO6</td><td>9xx</td><td>9xx</td><td class="cmpok">TRUE</td></tr>
+<tr><td class="rn">28</td><td>1300000011xxxx</td><td>已建立PO</td><td>TAO1</td><td>4xx</td><td class="y">0</td><td class="cmpng">FALSE</td></tr>
 </table><span class="tag">示意</span></div>
 
 <!-- 04 人工製作單據：供應商訂購單，表頭和每一列數量照 PO 手打 -->
@@ -75,5 +96,11 @@ th{background:#d9d9d9;font-weight:700;color:#222}
 <tr><td>Mxxxxxxx</td><td>商品 C（示意）</td><td>12</td><td class="y">2</td><td></td></tr>
 <tr><td>Mxxxxxxx</td><td>商品 D（示意）</td><td>8</td><td></td><td></td></tr>
 <tr><td>Mxxxxxxx</td><td>商品 E（示意）</td><td>6</td><td class="y">4</td><td class="r">貼小白標</td></tr>
+<tr><td>Mxxxxxxx</td><td>商品 F（示意）</td><td>6</td><td class="y">6</td><td class="r"></td></tr>
+<tr><td>Mxxxxxxx</td><td>商品 G（示意）</td><td>12</td><td class=""></td><td class="r"></td></tr>
+<tr><td>Mxxxxxxx</td><td>商品 H（示意）</td><td>8</td><td class="y">2</td><td class="r">貼小白標</td></tr>
+<tr><td>Mxxxxxxx</td><td>商品 I（示意）</td><td>6</td><td class="y">3</td><td class="r"></td></tr>
+<tr><td>Mxxxxxxx</td><td>商品 J（示意）</td><td>6</td><td class=""></td><td class="r"></td></tr>
+
 </table><span class="tag">示意</span></div>
 </body></html>
