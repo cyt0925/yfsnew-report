@@ -335,3 +335,4 @@ cd /path/to/repo && git worktree remove --force /tmp/gh-pages-deploy && git work
   **12/30 濃縮成 30 頁**：拿掉 `s-features`、`s-dash2`、`s-statsf`、`s-ai2`、`s-time`（舊內容在 git 歷史）。
   後扣防護移到 `s-habit1`；時間比較併入 `s-gain`；METR 併入 `s-ai3`、同事.skill 併入 `s-ai4`；`s-close` 改成「從營運端延伸到業務端」。
   專業詞小標籤只留模組化、PDCA 循環、防呆設計、平行導入；科技接受模型（TAM）決定要放，在 `s-answer`。
+  第 4 頁課題一：「治病不只是開藥，還要告訴大家如何正確的養身體。」依使用者要求加回來，和「導入系統也不只是提供工具…」接成一段；全份只在這頁用。
