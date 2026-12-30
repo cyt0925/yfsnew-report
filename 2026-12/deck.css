@@ -1241,3 +1241,31 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 /* 竹運進貨的同仁原話也用對話框 */
 .tools2 .row.tsay{position:relative;border-radius:24px;background:#ffe27a} .tools2 .row.tsay::after{content:"";position:absolute;left:44px;bottom:-17px;border-top:19px solid #ffe27a;border-right:24px solid transparent}
 .asks.nt .n{color:#fff} .tools2 .row.tsay small{color:#7d5b00}
+/* 12/30 收斂：目錄、分類頁、第 4 頁（s-topics）維持活潑；其他內文頁的便利貼擺正、不貼膠帶、顏色調淡 */
+.scene:not(#s-toc):not(.sec6) .hue-p{--nc:#ffe6ec} .scene:not(#s-toc):not(.sec6) .hue-y{--nc:#fff1c4} .scene:not(#s-toc):not(.sec6) .hue-g{--nc:#e0f6ea} .scene:not(#s-toc):not(.sec6) .hue-b{--nc:#e4edff}
+.scene:not(#s-toc):not(.sec6) .nt{rotate:0deg;box-shadow:0 18px 30px -24px rgba(70,45,20,.4)} .scene:not(#s-toc):not(.sec6) .nt::before{display:none}
+#s-answer .stk{transform:none;box-shadow:0 18px 30px -24px rgba(70,45,20,.4);margin-left:0;margin-top:44px;background:#fff1c4} #s-answer .t2 .stk{transform:none;background:#e0f6ea}
+#s-answer .stk::before,#s-answer .spk{display:none} #s-answer .tq.in .stk{animation:notein .6s ease .35s forwards}
+#s-answer .bub{background:#ffe6ec} #s-answer .bub::after{border-top-color:#ffe6ec} #s-answer .t2 .bub{background:#e4edff} #s-answer .t2 .bub::after{border-top-color:#e4edff}
+.tools2 .row.tsay{background:#fff1c4} .tools2 .row.tsay::after{border-top-color:#fff1c4}
+/* 不要一兩個字掉到下一行 */
+/* 中文用 balance 會切在詞中間，所以對話框和卡片標題直接在 html 用 <br> 斷 */
+/* 新通路：步驟大字版 */
+.lz{background:#fff;border-radius:22px;padding:30px 32px 26px;box-shadow:0 24px 60px -28px rgba(60,10,30,.45);display:grid;gap:26px}
+.lz-r{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:stretch}
+.lz-r>b{display:grid;place-items:center;background:var(--c);color:#fff;border-radius:12px;font-size:25px;font-weight:900}
+.lz-s{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
+.lz-s span{display:grid;place-items:center;text-align:center;text-wrap:balance;min-height:104px;padding:10px 8px;border:2px solid var(--c);border-radius:12px;font-size:23px;font-weight:700;line-height:1.35;background:#fff}
+.lz p{margin:2px 0 0;font-size:24px;font-weight:700;color:var(--soft)}
+/* 改單統計：重點大字版 */
+.zwin{position:absolute;left:96px;right:96px;background:#fff;border-radius:22px;padding:26px 40px 30px;box-shadow:0 24px 60px -34px rgba(60,10,30,.45);border-top:10px solid var(--crimson)}
+.zwin h3{margin:0;font-size:34px;font-weight:900} .zwin h3 small{margin-left:20px;font-size:23px;font-weight:500;color:var(--soft)}
+.z1{top:236px} .z2{top:548px}
+.fz{display:grid;grid-template-columns:1fr 250px 1fr 250px 1fr;align-items:center;margin-top:20px}
+.fz-b{background:#f6f2f4;border-radius:16px;padding:18px 28px;font-size:28px;font-weight:700} .fz-b small,.fz-a small{display:block;font-size:22px;font-weight:700;color:var(--soft)} .fz-b b{font-size:58px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.fz-b.on{background:#fff;box-shadow:inset 0 0 0 3px var(--crimson)}
+.fz-a{text-align:center;position:relative} .fz-a b{display:block;font-size:30px;font-weight:900;color:var(--crimson)} .fz-a::after{content:"→";display:block;font-size:34px;line-height:1;color:var(--crimson);font-weight:900}
+.cz{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,1fr);gap:18px 80px;margin-top:22px}
+.cz-r{display:grid;grid-template-columns:140px 1fr 90px;gap:20px;align-items:center;font-size:28px;font-weight:700} .cz-r>div{height:26px;border-radius:7px;background:#efe8eb;overflow:hidden} .cz-r i{display:block;height:100%;background:var(--crimson);border-radius:7px} .cz-r b{font-size:32px;font-weight:900;text-align:right}
+@keyframes notein{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.dl > div{align-content:start}
