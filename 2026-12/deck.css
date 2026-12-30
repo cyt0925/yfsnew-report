@@ -1295,3 +1295,5 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 .exc ul{margin:28px 0 0;padding-left:32px;font-size:29px;font-weight:700;line-height:1.8}
 .exa{font-style:normal;font-size:60px;font-weight:900;color:var(--crimson);text-align:center}
 .exf{position:absolute;left:96px;right:96px;top:812px;text-align:center;font-size:60px;font-weight:900} .exf em{font-style:normal;color:var(--crimson)}
+/* 第 4 頁：兩個對話框等高，便利貼才會對齊 */
+#s-topics .bub{height:290px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center} #s-topics .bub small{margin-bottom:8px}
