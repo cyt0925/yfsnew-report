@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1230s">
+<link rel="stylesheet" href="deck.css?v=1230v">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -72,10 +72,10 @@
       </div>
     </div>
     <div class="flow4">
-      <div class="f4" data-at="2"><div class="f4-n">01</div><b>彙整各平台訂單</b><p>各平台的訂單一筆一筆收集，再手動整理進同一張總表</p><div class="ph-img has"><img src="img/before_1.png?v=1230s" alt=""></div></div>
-      <div class="f4" data-at="3"><div class="f4-n">02</div><b>登記訂單與異動</b><p>改交期、改倉、拆單都要逐一登記，同一張單常常改了又改</p><div class="ph-img has"><img src="img/before_2.png?v=1230s" alt=""></div></div>
-      <div class="f4" data-at="4"><div class="f4-n">03</div><b>整理與核對業務檔案</b><p>每份檔案格式不一，得先重新整理，再一欄一欄比對有沒有錯</p><div class="ph-img has"><img src="img/before_3.png?v=1230s" alt=""></div></div>
-      <div class="f4" data-at="5"><div class="f4-n">04</div><b>人工製作與標記單據</b><p>入庫通知單、嘜頭、採購單，一份份照表手打，一格格手動標記</p><div class="ph-img has"><img src="img/before_4.png?v=1230s" alt=""></div></div>
+      <div class="f4" data-at="2"><div class="f4-n">01</div><b>彙整各平台訂單</b><p>各平台的訂單一筆一筆收集，再手動整理進同一張總表</p><div class="ph-img has"><img src="img/before_1.png?v=1230v" alt=""></div></div>
+      <div class="f4" data-at="3"><div class="f4-n">02</div><b>登記訂單與異動</b><p>改交期、改倉、拆單都要逐一登記，同一張單常常改了又改</p><div class="ph-img has"><img src="img/before_2.png?v=1230v" alt=""></div></div>
+      <div class="f4" data-at="4"><div class="f4-n">03</div><b>整理與核對業務檔案</b><p>每份檔案格式不一，得先重新整理，再一欄一欄比對有沒有錯</p><div class="ph-img has"><img src="img/before_3.png?v=1230v" alt=""></div></div>
+      <div class="f4" data-at="5"><div class="f4-n">04</div><b>人工製作與標記單據</b><p>入庫通知單、嘜頭、採購單，一份份照表手打，一格格手動標記</p><div class="ph-img has"><img src="img/before_4.png?v=1230v" alt=""></div></div>
     </div>
   </section>
 
@@ -139,18 +139,28 @@
   </section>
 
 
-  <!-- 中控台的誕生：上次報告還沒有它。起因見 yfs portal.py 檔頭（營運同仁 2026-10-06 提出） -->
+  <!-- 紀錄累積（12/30 改版，原「中控台的誕生」）：由下往上三層。文案是使用者給的，不要改；
+       不能寫成「系統會自動判斷異動原因」。20,000+ 是酷澎歷程紀錄（含匯入與系統寫入），統計至 12/30 -->
   <section class="scene" id="s-dash">
-    <h2 class="title">中控台的誕生</h2>
-    <p class="lead">系統一個個上線之後，同仁需要一個地方一次看完各通路</p>
-    <div class="born">
-      <div class="b" data-at="1"><span class="n">1</span><b>系統逐漸變多</b><p>9～10 月陸續上線<br>酷澎訂單管理、商品主檔、瑪氏出貨、竹運拋檔、蝦皮特選，各自一頁</p></div>
-      <i class="ar" data-at="2">→</i>
-      <div class="b" data-at="2"><span class="n">2</span><b>資料散在各處</b><p>想知道今天要處理什麼，得一個個系統打開<br>營運同仁提出：各通路重點一頁看完</p></div>
-      <i class="ar" data-at="3">→</i>
-      <div class="b on" data-at="3"><span class="n">3</span><b>10/6 中控台上線</b><p>所有系統一個入口<br>每天上班第一個打開</p></div>
+    <h2 class="title">紀錄累積，才看得出問題在哪</h2>
+    <div class="st-date">10/6 中控台正式上線</div>
+    <p class="st-say" data-at="4">訂單作業從做完就沒了，<br>變成<b>有紀錄</b>、<b>看得到</b>、<b>能判斷</b>。</p>
+    <div class="stair">
+      <div class="st3" data-at="3">
+        <div class="st-t"><span class="st-role">管理判斷</span><h3>能判斷</h3></div>
+        <div class="st-x"><b>時間夠久，累積的數據才有參考價值。</b><p>哪些通路經常異動？<br>問題集中在哪些作業環節？</p></div>
+      </div>
+      <div class="st2" data-at="2">
+        <div class="st-t"><span class="st-role">資訊整合</span><h3>看得到</h3></div>
+        <div class="st-x"><b>中控台整合各通路資訊。</b><p>進多少、出多少、還剩多少，<br>一頁掌握。</p></div>
+        <div class="st-win"><div><b>中控台</b><span>示範資料</span></div><img src="img/dash_channels.jpg?v=1230v" alt="中控台的各通路系統區塊"></div>
+      </div>
+      <div class="st1" data-at="1">
+        <div class="st-t"><span class="st-role">資料紀錄</span><h3>有紀錄</h3></div>
+        <div class="st-x"><b>每個通路的訂單都在系統裡處理。</b><p>誰修改、何時修改、修改了什麼，<br>都有紀錄。</p></div>
+        <div class="st-num"><div><span class="cnt" data-from="0" data-to="20000">20,000</span><i>+</i></div><p><b>筆歷程紀錄</b><small>資料來源：酷澎<br>統計截至：12/30</small></p></div>
+      </div>
     </div>
-    <div class="born-end" data-at="4">10/6 起，系統網址一打開就是中控台</div>
   </section>
 
   <!-- 各平台的數據 匯進中控台（12/29）：數字見 data/結果_2026-12-28.md -->
@@ -544,7 +554,7 @@
   </div>
 </div>
 
-<script src="deck.js?v=1230s"></script>
+<script src="deck.js?v=1230v"></script>
 <div id="sweep"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i></div>
 </body>
 </html>
