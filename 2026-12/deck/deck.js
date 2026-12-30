@@ -270,20 +270,39 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
   });
   // 2026-12-14 起不再現場重播錄影：系統畫面改成截圖（rec/shots.py），每按一次就是下一頁
   const S = id => staticScene($('#' + id));
+  // 分類頁：每一類開頭一張，內容從目錄的便利貼複製（顏色、圖示、名稱），右邊的清單在下面用各頁標題填
+  $$('#s-toc li').forEach((li, n) => {
+    const s = document.createElement('section'); s.className = 'scene sec6'; s.id = 's-sec' + (n + 1);
+    const hue = li.className.match(/hue-\w/)[0];
+    s.innerHTML = `<div class="sec-n nt ${hue}" data-at="1"><i>${n + 1}</i>${li.querySelector('svg').outerHTML}<h2>${li.querySelector('b').textContent}</h2></div>
+      <div class="sec-b bbl" data-at="2"><small>這個部分會說明</small><ol></ol></div>
+      <div class="sec-s" data-at="3">${$$('#s-toc li').map((x, k) => `<span class="${k === n ? 'on ' + hue : ''}">${k + 1}　${x.querySelector('b').textContent}</span>`).join('')}</div>`;
+    $('#s-toc').after(s);
+  });
   SC.push(
     { ch: -1, scene: S('s-cover') },
     { ch: -1, scene: S('s-toc') },
+    { ch: 0, scene: S('s-sec1') },
     { ch: 0, scene: S('s-topics') }, { ch: 0, scene: S('s-before') },
+    { ch: 1, scene: S('s-sec2') },
     { ch: 1, scene: S('s-plat') }, { ch: 1, scene: S('s-nums') }, { ch: 1, scene: S('s-features') },
+    { ch: 2, scene: S('s-sec3') },
     { ch: 2, scene: S('s-dash') }, { ch: 2, scene: S('s-dash2') }, { ch: 2, scene: S('s-speed') }, { ch: 2, scene: S('s-cmp') },
+    { ch: 3, scene: S('s-sec4') },
     { ch: 3, scene: S('s-chain') }, { ch: 3, scene: S('s-issue') }, { ch: 3, scene: S('s-statsf') }, { ch: 3, scene: S('s-impact') },
+    { ch: 4, scene: S('s-sec5') },
     { ch: 4, scene: S('s-habit1') }, { ch: 4, scene: S('s-sop') }, { ch: 4, scene: S('s-tools') }, { ch: 4, scene: S('s-fit') }, { ch: 4, scene: S('s-gain') }, { ch: 4, scene: S('s-time') }, { ch: 4, scene: S('s-answer') },
+    { ch: 5, scene: S('s-sec6') },
     { ch: 5, scene: S('s-next') }, { ch: 5, scene: S('s-ai1') }, { ch: 5, scene: S('s-ai2') }, { ch: 5, scene: S('s-ai3') }, { ch: 5, scene: S('s-ai4') },
     { ch: -1, scene: S('s-close') },
     { ch: -1, scene: S('s-thanks') },
   );
   SC.forEach(s => s.id = s.scene.el.id);
-  $$('#s-toc li').forEach(li => { li.querySelector('em').textContent = SC.findIndex(s => s.ch === +li.dataset.ch) + 1; });   // 目錄頁碼自動算
+  $$('.sec6').forEach((sec, n) => {                          // 清單＝這一類每一頁的標題
+    const k = +sec.id.slice(5) - 1;
+    sec.querySelector('ol').innerHTML = SC.filter(s => s.ch === k && s.id !== sec.id).map(s => `<li>${s.scene.el.querySelector('h2, h3').textContent}</li>`).join('');
+  });
+  $$('#s-toc li').forEach(li => { li.querySelector('em').textContent = '第 ' + (SC.findIndex(s => s.ch === +li.dataset.ch) + 1) + ' 頁'; });   // 目錄頁碼自動算
   // 網址後面加 #場景/步驟 可以直接跳過去（排練用），例如 #s-lanes/4
   const m = location.hash.match(/^#([\w-]+)(?:\/(\d+))?/); const start = m ? Math.max(0, SC.findIndex(s => s.id === m[1])) : 0;
   await goto(start, m && m[2] ? Math.min(+m[2], SC[start].scene.steps - 1) : 0, false);
