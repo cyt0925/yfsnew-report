@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1230i">
+<link rel="stylesheet" href="deck.css?v=1230n">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -72,17 +72,17 @@
       </div>
     </div>
     <div class="flow4">
-      <div class="f4" data-at="2"><div class="f4-n">01</div><b>彙整各平台訂單</b><p>各平台的訂單一筆一筆收集，再手動整理進同一張總表</p><div class="ph-img has"><img src="img/before_1.png?v=1230i" alt=""></div></div>
-      <div class="f4" data-at="3"><div class="f4-n">02</div><b>登記訂單與異動</b><p>改交期、改倉、拆單都要逐一登記，同一張單常常改了又改</p><div class="ph-img has"><img src="img/before_2.png?v=1230i" alt=""></div></div>
-      <div class="f4" data-at="4"><div class="f4-n">03</div><b>整理與核對業務檔案</b><p>每份檔案格式不一，得先重新整理，再一欄一欄比對有沒有錯</p><div class="ph-img has"><img src="img/before_3.png?v=1230i" alt=""></div></div>
-      <div class="f4" data-at="5"><div class="f4-n">04</div><b>人工製作與標記單據</b><p>入庫通知單、嘜頭、採購單，一份份照表手打，一格格手動標記</p><div class="ph-img has"><img src="img/before_4.png?v=1230i" alt=""></div></div>
+      <div class="f4" data-at="2"><div class="f4-n">01</div><b>彙整各平台訂單</b><p>各平台的訂單一筆一筆收集，再手動整理進同一張總表</p><div class="ph-img has"><img src="img/before_1.png?v=1230n" alt=""></div></div>
+      <div class="f4" data-at="3"><div class="f4-n">02</div><b>登記訂單與異動</b><p>改交期、改倉、拆單都要逐一登記，同一張單常常改了又改</p><div class="ph-img has"><img src="img/before_2.png?v=1230n" alt=""></div></div>
+      <div class="f4" data-at="4"><div class="f4-n">03</div><b>整理與核對業務檔案</b><p>每份檔案格式不一，得先重新整理，再一欄一欄比對有沒有錯</p><div class="ph-img has"><img src="img/before_3.png?v=1230n" alt=""></div></div>
+      <div class="f4" data-at="5"><div class="f4-n">04</div><b>人工製作與標記單據</b><p>入庫通知單、嘜頭、採購單，一份份照表手打，一格格手動標記</p><div class="ph-img has"><img src="img/before_4.png?v=1230n" alt=""></div></div>
     </div>
   </section>
 
   <!-- 四個平台 一套做法（12/29，總經理沒聽過上次報告）：四格畫面同時輪播 收單→處理→產出（rec/shots.py plat_*、酷澎是本機假資料直接截） -->
   <section class="scene" id="s-plat">
     <h2 class="title">四個平台 一套做法</h2>
-    <div class="ai-hint" data-at="2">這套系統是我用 AI 開發的</div>
+    <div class="ai-hint" data-at="2">全程 AI 開發</div>
     <p class="lead">每個平台的訂單都走同樣三步：收單 → 處理 → 產出<span class="demo-tag">示範資料</span></p>
     <div class="plat">
       <div class="pc" data-at="1" style="--c:var(--red)">
@@ -106,15 +106,19 @@
 
   <!-- 3 先講結果（講稿第 3 頁）。數字見 data/結果_2026-12-28.md -->
   <section class="scene" id="s-nums">
-    <h2 class="title">三個月 從一個通路做到四個通路</h2>
-    <p class="lead">九月到十二月底</p>
-    <div class="hero4">
-      <div class="h" data-at="1"><div class="v">1<i>→</i><span class="cnt" data-from="1" data-to="4">4</span><small>個</small></div><div class="k">通路共用一套系統</div></div>
-      <div class="h" data-at="2"><div class="v"><span class="cnt" data-from="0" data-to="1446">1,446</span><small>張</small></div><div class="k">訂單經系統處理</div></div>
-      <div class="h" data-at="3"><div class="v">約 <span class="cnt" data-from="0" data-to="28">28</span><small>萬箱</small></div><div class="k">出貨量</div></div>
-      <div class="h" data-at="4"><div class="v"><span class="cnt" data-from="0" data-to="13">13</span><small>位</small></div><div class="k">同仁在用</div></div>
+    <h2 class="title">三個月內，完成四個通路的系統整合</h2>
+    <p class="lead">九月至十二月底</p>
+    <div class="kpi">
+      <div class="kq" data-at="1"><div class="kpi-i"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="14" height="14" rx="3"/><rect x="27" y="7" width="14" height="14" rx="3"/><rect x="7" y="27" width="14" height="14" rx="3"/><rect x="27" y="27" width="14" height="14" rx="3"/></svg></div><div class="kv">1<i>→</i><span class="cnt" data-from="1" data-to="4">4</span><small>個通路</small></div><p>四個通路共用同一套系統</p><div class="lg4"><img src="sys/static/logo_coupang.png" alt=""><img src="sys/static/logo_shopee.png" alt=""><img src="sys/static/logo_momo.png" alt=""><img src="sys/static/logo_pchome.png" alt=""></div></div>
+      <div class="kq" data-at="2"><div class="kpi-i"><svg viewBox="0 0 48 48"><path d="M12 5h18l8 8v30H12z"/><path d="M30 5v8h8"/><path d="M18 22h14M18 29h14M18 36h9"/></svg></div><div class="kv"><span class="cnt" data-from="0" data-to="1446">1,446</span><small>張訂單</small></div><p>累計透過系統處理的訂單</p><div class="kbar"><i></i></div></div>
+      <div class="kq" data-at="3"><div class="kpi-i"><svg viewBox="0 0 48 48"><path d="M24 5l17 9v20l-17 9-17-9V14z"/><path d="M7 14l17 9 17-9M24 23v20"/></svg></div><div class="kv"><em>約</em><span class="cnt" data-from="0" data-to="28">28</span><small>萬箱出貨量</small></div><p>累計出貨箱數</p><div class="kbar"><i></i></div></div>
+      <div class="kq" data-at="4"><div class="kpi-i"><svg viewBox="0 0 48 48"><circle cx="18" cy="16" r="7"/><path d="M5 40c1-8 6-12 13-12s12 4 13 12"/><circle cx="34" cy="18" r="5"/><path d="M33 28c6 0 10 4 10 11"/></svg></div><div class="kv"><span class="cnt" data-from="0" data-to="13">13</span><small>位同仁</small></div><p>目前使用系統的人數</p><div class="ppl"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     </div>
-    <div class="kept" data-at="5">上次承諾的寶僑商品主檔自動化、瑪氏出貨，都已上線</div>
+    <div class="prom" data-at="5">
+      <div class="prom-h"><small>上次報告承諾事項</small><b>上次報告承諾的兩項功能，現已正式上線</b></div>
+      <div class="pm"><div class="chk"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="M14 25l7 7 13-15"/></svg></div><div class="pm-t"><b><span>寶僑</span>商品主檔自動化</b><div class="pbar"><i></i></div></div><div class="stamp">已上線</div></div>
+      <div class="pm"><div class="chk"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="M14 25l7 7 13-15"/></svg></div><div class="pm-t"><b><span>瑪氏</span>出貨流程上線</b><div class="pbar"><i></i></div></div><div class="stamp">已上線</div></div>
+    </div>
     <div class="src-row" data-at="5">數字統計至 12/28</div>
   </section>
 
