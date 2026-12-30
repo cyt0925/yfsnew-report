@@ -332,3 +332,6 @@ cd /path/to/repo && git worktree remove --force /tmp/gh-pages-deploy && git work
   `s-speed` 的步驟和 `s-statsf` 是照示範畫面重畫的大字版（不放金額、品名）；`s-plat` 用 `zoom_plat_*`，是原截圖裁出重點。
   **12/30 專業詞＋白話**：六頁標題右側有 `.pterm` 小標籤（可追溯、模組化、PDCA 循環、防呆設計、知識傳承、平行導入），左邊專業詞、右邊一句白話。
   只放使用者自己講得出來的詞；出貨滿足率、TAM、SSOT 等已決定不放。
+  **12/30 濃縮成 30 頁**：拿掉 `s-features`、`s-dash2`、`s-statsf`、`s-ai2`、`s-time`（舊內容在 git 歷史）。
+  後扣防護移到 `s-habit1`；時間比較併入 `s-gain`；METR 併入 `s-ai3`、同事.skill 併入 `s-ai4`；`s-close` 改成「從營運端延伸到業務端」。
+  專業詞小標籤只留模組化、PDCA 循環、防呆設計、平行導入；科技接受模型（TAM）決定要放，在 `s-answer`。
