@@ -118,7 +118,7 @@ function demoScene(sec, demo, steps, hook) {
 // 數字跳動：<span class="cnt" data-from="1" data-to="3">，所在的卡片出現時從 from 一格一格跳到 to
 function countUp(el) {
   const from = +el.dataset.from || 0, to = +el.dataset.to, n = Math.abs(to - from), dir = to > from ? 1 : -1;
-  const fmt = v => v.toLocaleString('en-US');
+  const fmt = v => el.dataset.plain != null ? String(v) : v.toLocaleString('en-US');
   if (!n) return; clearTimeout(el._t); el.textContent = fmt(from);
   const hops = Math.min(n, 28), inc = Math.ceil(n / hops), gap = Math.max(40, Math.min(450, 900 / hops)); let v = from;
   const step = () => { v = dir > 0 ? Math.min(to, v + inc) : Math.max(to, v - inc); el.textContent = fmt(v); el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); if (v !== to) el._t = setTimeout(step, gap); };
@@ -279,7 +279,7 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
     { ch: 4, scene: S('s-speed') }, { ch: 4, scene: S('s-cmp') },
     { ch: 5, scene: S('s-chain') }, { ch: 5, scene: S('s-issue') }, { ch: 5, scene: S('s-statsf') }, { ch: 5, scene: S('s-impact') },
     { ch: 6, scene: S('s-habit1') }, { ch: 6, scene: S('s-sop') },
-    { ch: 7, scene: S('s-tools') }, { ch: 7, scene: S('s-fit') }, { ch: 7, scene: S('s-gain') },
+    { ch: 7, scene: S('s-tools') }, { ch: 7, scene: S('s-fit') }, { ch: 7, scene: S('s-gain') }, { ch: 7, scene: S('s-time') },
     { ch: 8, scene: S('s-answer') },
     { ch: 9, scene: S('s-next') },
     { ch: 10, scene: S('s-ai1') }, { ch: 10, scene: S('s-ai2') }, { ch: 10, scene: S('s-ai3') }, { ch: 10, scene: S('s-ai4') },

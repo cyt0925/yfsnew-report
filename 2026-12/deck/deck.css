@@ -1112,3 +1112,49 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 /* .kp 是 AI 帶不走的那頁的卡片（固定 620 高），這頁 KPI 改叫 .kq */
 #s-nums .prom{grid-template-columns:540px 1fr 1fr} #s-nums .prom-h b{font-size:27px}
 #s-nums .prom{top:716px;grid-template-columns:1fr 1fr;gap:18px 24px;padding:26px 34px 30px} #s-nums .prom-h{grid-column:1/-1;display:flex;align-items:baseline;gap:20px} #s-nums .prom-h b{margin-top:0;font-size:30px} #s-nums .pm{padding:20px 26px}
+
+/* 12/30 成果總覽：拿掉承諾事項，KPI 區塊放大；進度條換小圖示；logo 下放上線日期 */
+#s-nums .kpi{top:226px;bottom:96px}
+#s-nums .kq{padding:52px 40px 40px;display:flex;flex-direction:column}
+#s-nums .kq + .kq::before{top:56px;bottom:56px}
+#s-nums .kpi-i{width:88px;height:88px;border-radius:24px} #s-nums .kpi-i svg{width:52px;height:52px}
+#s-nums .kv{margin-top:40px;font-size:150px} #s-nums .kv i{font-size:72px;vertical-align:22px} #s-nums .kv em{font-size:40px;vertical-align:66px}
+#s-nums .kv small{margin-top:20px;font-size:36px}
+#s-nums .kq p{font-size:25px;margin-top:10px}
+#s-nums .lg4{margin-top:auto;gap:14px} #s-nums .lg4 span{display:flex;flex-direction:column;align-items:center;gap:6px}
+#s-nums .lg4 img{width:64px;height:64px} #s-nums .lg4 small{font-size:18px;font-weight:900;color:var(--soft);white-space:nowrap}
+#s-nums .lgd{margin-top:10px;font-size:16px;color:#a2969c;font-weight:700}
+#s-nums .ico8{margin-top:auto;display:grid;grid-template-columns:repeat(4,46px);gap:14px 18px}
+#s-nums .ico8 svg{width:46px;height:46px;fill:none;stroke:var(--crimson);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+#s-nums .kq.in .ico8 svg{opacity:1;transform:none}
+#s-nums .kq.in .ico8 svg:nth-child(1){transition-delay:0.28s}
+#s-nums .kq.in .ico8 svg:nth-child(2){transition-delay:0.36s}
+#s-nums .kq.in .ico8 svg:nth-child(3){transition-delay:0.44s}
+#s-nums .kq.in .ico8 svg:nth-child(4){transition-delay:0.52s}
+#s-nums .kq.in .ico8 svg:nth-child(5){transition-delay:0.60s}
+#s-nums .kq.in .ico8 svg:nth-child(6){transition-delay:0.68s}
+#s-nums .kq.in .ico8 svg:nth-child(7){transition-delay:0.76s}
+#s-nums .kq.in .ico8 svg:nth-child(8){transition-delay:0.84s}
+
+#s-nums .ppl{margin-top:auto;grid-template-columns:repeat(7,30px);gap:12px 14px} #s-nums .ppl i{width:30px;height:30px}
+/* 12/30 同仁得到什麼：兩個共同點卡各三句 */
+#s-gain .gains.fb .gain .q{font-size:23px;margin-top:14px}
+#s-gain .gains.fb .gain b{font-size:36px}
+#s-gain .gains.fb{grid-template-columns:1.12fr 1.12fr .9fr}
+/* 12/30 同仁省下的時間 */
+.tm{position:absolute;left:96px;right:96px;top:236px;display:grid;gap:20px}
+.trow{display:grid;grid-template-columns:1fr 320px 60px 360px;align-items:center;background:var(--paper);border-radius:22px;padding:26px 36px;opacity:0;transform:translateX(-20px);transition:opacity .5s,transform .55s var(--ease)}
+.trow.in{opacity:1;transform:none}
+.tm-k b{display:block;font-size:31px;font-weight:900} .tm-k small{display:block;margin-top:6px;font-size:20px;color:var(--soft);font-weight:700}
+.tm-b{font-size:30px;font-weight:700;color:#9a8f95;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:rgba(184,16,46,.55);text-align:right}
+.tm-b.tm-none{text-decoration:none}
+.trow i{font-style:normal;font-size:40px;color:var(--crimson);text-align:center;font-weight:900}
+.tm-a{font-size:40px;font-weight:900;color:var(--crimson)}
+.tm-note{position:absolute;left:98px;top:930px;font-size:21px;color:var(--soft);font-weight:500}
+/* 12/30 下一步：同仁提出合成一張，佔兩格 */
+#s-next .goal.voice.wide{grid-column:span 2}
+#s-next .vlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+#s-next .vlist li{font-size:18px;line-height:1.45;color:var(--soft);font-weight:500}
+#s-next .vlist li b{display:inline;font-size:20px;color:var(--ink);margin-right:8px}
+#s-nums .kq{justify-content:center} #s-nums .lg4,#s-nums .ico8,#s-nums .ppl{margin-top:56px}
+#s-nums .kq{justify-content:flex-start;padding-top:84px}
