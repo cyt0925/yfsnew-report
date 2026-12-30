@@ -1297,3 +1297,12 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 .exf{position:absolute;left:96px;right:96px;top:812px;text-align:center;font-size:60px;font-weight:900} .exf em{font-style:normal;color:var(--crimson)}
 /* 第 4 頁：兩個對話框等高，便利貼才會對齊 */
 #s-topics .bub{height:290px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center} #s-topics .bub small{margin-bottom:8px}
+/* 12/31 SOP 與 QA 手冊：先講目的，再看畫面 */
+.sp3{position:absolute;left:96px;right:96px;top:226px;display:grid;grid-template-columns:1fr 56px 1fr 1fr;gap:20px;align-items:center}
+.sp3>div{background:#fff;border-radius:20px;padding:20px 28px 22px;border-left:8px solid var(--crimson);box-shadow:0 18px 40px -32px rgba(60,10,30,.5)} .sp3>div.was{background:#ece7e9;border-left-color:#b9adb3;box-shadow:none}
+.sp3 i{font-style:normal;font-size:48px;font-weight:900;color:var(--crimson);text-align:center}
+.sp3 small{font-size:21px;font-weight:900;color:var(--crimson)} .sp3 .was small{color:var(--soft)} .sp3 b{display:block;font-size:34px;font-weight:900;line-height:1.35} .sp3 p{margin:4px 0 0;font-size:24px;font-weight:500;color:var(--soft)}
+.spfs{position:absolute;left:96px;right:96px;top:414px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.spf{margin:0;background:#fff;border-radius:22px;padding:20px 24px 24px;box-shadow:0 24px 60px -34px rgba(60,10,30,.5)}
+.spf figcaption{display:flex;align-items:baseline;gap:26px;margin-bottom:14px;font-size:24px;font-weight:700} .spf figcaption b{font-size:32px;font-weight:900;margin-right:auto} .spf em{font-style:normal;font-size:32px;font-weight:900;color:var(--crimson)}
+.spf img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #eadfe3}
