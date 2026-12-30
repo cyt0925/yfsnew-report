@@ -330,3 +330,5 @@ cd /path/to/repo && git worktree remove --force /tmp/gh-pages-deploy && git work
   **12/30 收斂**：內文語氣全面改正式。便利貼只有目錄、分類頁、第 4 頁維持活潑（歪、膠帶、飽和色），其他內文頁擺正、無膠帶、淡色。
   中文不要用 `text-wrap:balance`（會切在詞中間），要斷行就在 html 放 `<br>`。
   `s-speed` 的步驟和 `s-statsf` 是照示範畫面重畫的大字版（不放金額、品名）；`s-plat` 用 `zoom_plat_*`，是原截圖裁出重點。
+  **12/30 專業詞＋白話**：六頁標題右側有 `.pterm` 小標籤（可追溯、模組化、PDCA 循環、防呆設計、知識傳承、平行導入），左邊專業詞、右邊一句白話。
+  只放使用者自己講得出來的詞；出貨滿足率、TAM、SSOT 等已決定不放。
