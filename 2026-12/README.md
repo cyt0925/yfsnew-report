@@ -327,3 +327,6 @@ cd /path/to/repo && git worktree remove --force /tmp/gh-pages-deploy && git work
   - 共用元件 `.nt`（便利貼）、`.bbl`（對話框），顏色用 `.hue-p/y/g/b/o/l`。規則：**同仁說的話用對話框，我的重點和做法用便利貼**；同仁各有固定顏色（小真粉、Penny 藍、千容黃、vicky 綠）。
   - 分類頁 `s-sec1`～`s-sec6` 不在 index.html，由 `deck.js` 從目錄的便利貼和各頁標題自動產生。全份 35 頁。
   - 不要再用大面積黑色底。
+  **12/30 收斂**：內文語氣全面改正式。便利貼只有目錄、分類頁、第 4 頁維持活潑（歪、膠帶、飽和色），其他內文頁擺正、無膠帶、淡色。
+  中文不要用 `text-wrap:balance`（會切在詞中間），要斷行就在 html 放 `<br>`。
+  `s-speed` 的步驟和 `s-statsf` 是照示範畫面重畫的大字版（不放金額、品名）；`s-plat` 用 `zoom_plat_*`，是原截圖裁出重點。
