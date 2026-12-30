@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=1230za">
+<link rel="stylesheet" href="deck.css?v=1230zc">
 </head>
 <body>
 <div id="bleed"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i>
@@ -40,16 +40,17 @@
     <div class="blk" style="top:810px"><img src="sys/static/logo_pchome.png" alt=""><span>PChome<small>訂單管理</small></span></div>
   </section>
 
-  <!-- 目錄（12/30）：分類要和 deck.js 的 CHAPTERS 一致；頁碼由 deck.js 自動填 -->
+  <!-- 目錄（12/30）：分類要和 deck.js 的 CHAPTERS 一致；頁碼由 deck.js 自動填。
+       六張分類頁（s-sec1～6）也是 deck.js 從這裡的便利貼＋各頁標題自動產生，改標題會跟著變 -->
   <section class="scene" id="s-toc">
-    <div class="toc-l"><h2>目錄</h2></div>
-    <ol class="toc">
-      <li data-at="1" data-ch="0"><div class="tc-i"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12h44v30H30L18 53V42h-8z"/><path d="M26 23c0-8 13-8 13 0 0 5-6.500 5-6.500 9"/><path d="M32.500 36.500v.5"/></svg></div><div class="tc-t"><i>01</i><b>課題與現況</b><p>上次報告的兩個課題<br>系統上線前的作業方式</p></div><em></em></li>
-      <li data-at="2" data-ch="1"><div class="tc-i"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="34" width="22" height="20" rx="3"/><rect x="34" y="34" width="22" height="20" rx="3"/><rect x="21" y="10" width="22" height="20" rx="3"/><path d="M27 20l4 4 7-8"/></svg></div><div class="tc-t"><i>02</i><b>系統建置成果</b><p>四個通路的上線成果<br>各項功能與時程</p></div><em></em></li>
-      <li data-at="3" data-ch="2"><div class="tc-i"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="36" rx="4"/><path d="M6 20h52M24 55h16M32 46v9"/><path d="M16 38v-7M25 38V27M34 38v-5M43 38V26"/></svg></div><div class="tc-t"><i>03</i><b>中控台與系統功能</b><p>各通路資訊整合<br>新通路導入、單據產出</p></div><em></em></li>
-      <li data-at="4" data-ch="3"><div class="tc-i"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M38 8H14v48h32V33"/><path d="M22 20h12M22 30h9M22 40h7"/><path d="M52 11l5 5-19 19-7 2 2-7z"/></svg></div><div class="tc-t"><i>04</i><b>改單管理</b><p>改單原因與改單統計<br>對出貨的影響</p></div><em></em></li>
-      <li data-at="5" data-ch="4"><div class="tc-i"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="20" r="8"/><circle cx="44" cy="24" r="6.500"/><path d="M7 52c0-19 30-19 30 0"/><path d="M41 37c8-2 16 3 16 13"/></svg></div><div class="tc-t"><i>05</i><b>兩個課題的做法</b><p>作業方式一致、同仁願意使用<br>同仁的使用回饋</p></div><em></em></li>
-      <li data-at="6" data-ch="5"><div class="tc-i"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="17" width="30" height="30" rx="5"/><path d="M25 17V8M39 17V8M25 56v-9M39 56v-9M17 25H8M17 39H8M56 25h-9M56 39h-9"/><path d="M26 38l4-12h1l4 12M27.500 34h6M39 26v12"/></svg></div><div class="tc-t"><i>06</i><b>後續規劃與 AI 應用</b><p>下一階段的工作<br>AI 帶來的改變</p></div><em></em></li>
+    <h2 class="title">目錄</h2>
+    <ol class="nwall">
+      <li class="nt hue-p" data-at="1" data-ch="0"><div class="nw-h"><i>1</i><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12h44v30H30L18 53V42h-8z"/><path d="M26 23c0-8 13-8 13 0 0 5-6.500 5-6.500 9"/><path d="M32.500 36.500v.5"/></svg></div><b>課題與現況</b><p>上次報告的兩個課題<br>系統上線前的作業方式</p><em></em></li>
+      <li class="nt hue-y" data-at="2" data-ch="1"><div class="nw-h"><i>2</i><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="34" width="22" height="20" rx="3"/><rect x="34" y="34" width="22" height="20" rx="3"/><rect x="21" y="10" width="22" height="20" rx="3"/><path d="M27 20l4 4 7-8"/></svg></div><b>系統建置成果</b><p>四個通路的上線成果<br>各項功能與時程</p><em></em></li>
+      <li class="nt hue-g" data-at="3" data-ch="2"><div class="nw-h"><i>3</i><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="36" rx="4"/><path d="M6 20h52M24 55h16M32 46v9"/><path d="M16 38v-7M25 38V27M34 38v-5M43 38V26"/></svg></div><b>中控台與系統功能</b><p>各通路資訊整合<br>新通路導入、單據產出</p><em></em></li>
+      <li class="nt hue-b" data-at="4" data-ch="3"><div class="nw-h"><i>4</i><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M38 8H14v48h32V33"/><path d="M22 20h12M22 30h9M22 40h7"/><path d="M52 11l5 5-19 19-7 2 2-7z"/></svg></div><b>改單管理</b><p>改單原因與改單統計<br>對出貨的影響</p><em></em></li>
+      <li class="nt hue-o" data-at="5" data-ch="4"><div class="nw-h"><i>5</i><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="20" r="8"/><circle cx="44" cy="24" r="6.500"/><path d="M7 52c0-19 30-19 30 0"/><path d="M41 37c8-2 16 3 16 13"/></svg></div><b>兩個課題的做法</b><p>作業方式一致、同仁願意使用<br>同仁的使用回饋</p><em></em></li>
+      <li class="nt hue-l" data-at="6" data-ch="5"><div class="nw-h"><i>6</i><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="17" width="30" height="30" rx="5"/><path d="M25 17V8M39 17V8M25 56v-9M39 56v-9M17 25H8M17 39H8M56 25h-9M56 39h-9"/><path d="M26 38l4-12h1l4 12M27.500 34h6M39 26v12"/></svg></div><b>後續規劃與 AI 應用</b><p>下一階段的工作<br>AI 帶來的改變</p><em></em></li>
     </ol>
   </section>
 
@@ -85,10 +86,10 @@
       </div>
     </div>
     <div class="flow4">
-      <div class="f4" data-at="2"><div class="f4-n">01</div><b>彙整各平台訂單</b><p>各平台的訂單一筆一筆收集，再手動整理進同一張總表</p><div class="ph-img has"><img src="img/before_1.png?v=1230za" alt=""></div></div>
-      <div class="f4" data-at="3"><div class="f4-n">02</div><b>登記訂單與異動</b><p>改交期、改倉、拆單都要逐一登記，同一張單常常改了又改</p><div class="ph-img has"><img src="img/before_2.png?v=1230za" alt=""></div></div>
-      <div class="f4" data-at="4"><div class="f4-n">03</div><b>整理與核對業務檔案</b><p>每份檔案格式不一，得先重新整理，再一欄一欄比對有沒有錯</p><div class="ph-img has"><img src="img/before_3.png?v=1230za" alt=""></div></div>
-      <div class="f4" data-at="5"><div class="f4-n">04</div><b>人工製作與標記單據</b><p>入庫通知單、嘜頭、採購單，一份份照表手打，一格格手動標記</p><div class="ph-img has"><img src="img/before_4.png?v=1230za" alt=""></div></div>
+      <div class="f4" data-at="2"><div class="f4-n">01</div><b>彙整各平台訂單</b><p>各平台的訂單一筆一筆收集，再手動整理進同一張總表</p><div class="ph-img has"><img src="img/before_1.png?v=1230zc" alt=""></div></div>
+      <div class="f4" data-at="3"><div class="f4-n">02</div><b>登記訂單與異動</b><p>改交期、改倉、拆單都要逐一登記，同一張單常常改了又改</p><div class="ph-img has"><img src="img/before_2.png?v=1230zc" alt=""></div></div>
+      <div class="f4" data-at="4"><div class="f4-n">03</div><b>整理與核對業務檔案</b><p>每份檔案格式不一，得先重新整理，再一欄一欄比對有沒有錯</p><div class="ph-img has"><img src="img/before_3.png?v=1230zc" alt=""></div></div>
+      <div class="f4" data-at="5"><div class="f4-n">04</div><b>人工製作與標記單據</b><p>入庫通知單、嘜頭、採購單，一份份照表手打，一格格手動標記</p><div class="ph-img has"><img src="img/before_4.png?v=1230zc" alt=""></div></div>
     </div>
   </section>
 
@@ -166,11 +167,11 @@
       <div class="st2" data-at="2">
         <div class="st-t"><span class="st-role">資料紀錄</span><h3>有紀錄</h3><b>每個通路的訂單都在系統裡處理。</b><p>誰修改、何時修改、修改了什麼，<br>都有紀錄。</p></div>
         <div class="st-num"><div><span class="cnt" data-from="0" data-to="20000">20,000</span><i>+</i></div><b>筆歷程紀錄</b><small>資料來源：酷澎｜統計截至：12/30</small></div>
-        <div class="st-win w2"><div><b>改單統計</b><span>示範資料</span></div><img src="img/dash_reasons.jpg?v=1230za" alt="改單統計的改單原因"></div>
+        <div class="st-win w2"><div><b>改單統計</b><span>示範資料</span></div><img src="img/dash_reasons.jpg?v=1230zc" alt="改單統計的改單原因"></div>
       </div>
       <div class="st1" data-at="1">
         <div class="st-t"><span class="st-role">資訊整合</span><h3>看得到</h3><b>中控台整合各通路資訊。</b><p>進多少、出多少、還剩多少，<br>一頁掌握。</p></div>
-        <div class="st-win w1"><div><b>中控台</b><span>示範資料</span></div><img src="img/dash_channels.jpg?v=1230za" alt="中控台的各通路系統區塊"></div>
+        <div class="st-win w1"><div><b>中控台</b><span>示範資料</span></div><img src="img/dash_channels.jpg?v=1230zc" alt="中控台的各通路系統區塊"></div>
       </div>
     </div>
   </section>
@@ -294,7 +295,7 @@
         <div class="mine" data-at="5"><div class="k">MOMO 改單 72 次</div><div class="v"><b>59</b> 次是我方修改</div><p>MOMO 修改 8 次</p></div>
       </div>
     </div>
-    <div class="closing small" data-at="6">前三大原因：車趟考量、未達出貨數、缺貨；大多是我方修改</div>
+    <div class="nt hue-y note-end" data-at="6">前三大原因：車趟考量、未達出貨數、缺貨；大多是我方修改</div>
   </section>
 
   <!-- 改單統計 看得到最後影響：系統畫面（示範資料），下一頁是正式站的真實數字 -->
@@ -338,7 +339,7 @@
       </div>
     </div>
     <div class="fn-note" data-at="6">來源：正式站改單統計，全部期間，至 12/28｜比例＝目前出貨 ÷ 原始下單；酷澎依金額（同一張單混用箱、盒、包），其他依箱數</div>
-    <div class="next1" data-at="5"><b>接下來</b>每月看一次這張表，追少出比例；MOMO 收單時的調整原因再分細</div>
+    <div class="next1 nt hue-y" data-at="5"><b>接下來</b>每月看一次這張表，追少出比例；MOMO 收單時的調整原因再分細</div>
   </section>
 
   <!-- 課題一的回答：做法變成習慣（看每月使用人數、改單紀錄） -->
@@ -383,11 +384,11 @@
     <h2 class="title">系統配合同仁既有的作業習慣</h2>
     <p class="lead">同仁有熟悉的做法時，我不要求馬上改，先讓系統接上原本的方式</p>
     <div class="ways">
-      <div class="way" data-at="1"><div class="n">做法一</div><b>保留原本的格式</b><p><span class="eg">例：寶僑總表</span>匯出的欄位、順序、公式和業務原檔相同<br>看表習慣不用改</p></div>
-      <div class="way" data-at="2"><div class="n">做法二</div><b>接受原本的檔案</b><p><span class="eg">例：MOMO 業務補貨檔</span>補貨檔直接上傳，系統轉成作業格式<br>不要求改用新表</p></div>
-      <div class="way" data-at="3"><div class="n">做法三</div><b>先分擔最繁瑣的一段</b><p><span class="eg">例：瑪氏拆單底稿</span>底稿照舊由同仁維護<br>系統只幫忙填採購單號和缺貨數量</p></div>
+      <div class="way nt hue-y" data-at="1"><div class="n">做法一</div><b>保留原本的格式</b><p><span class="eg">例：寶僑總表</span>匯出的欄位、順序、公式和業務原檔相同<br>看表習慣不用改</p></div>
+      <div class="way nt hue-g" data-at="2"><div class="n">做法二</div><b>接受原本的檔案</b><p><span class="eg">例：MOMO 業務補貨檔</span>補貨檔直接上傳，系統轉成作業格式<br>不要求改用新表</p></div>
+      <div class="way nt hue-b" data-at="3"><div class="n">做法三</div><b>先分擔最繁瑣的一段</b><p><span class="eg">例：瑪氏拆單底稿</span>底稿照舊由同仁維護<br>系統只幫忙填採購單號和缺貨數量</p></div>
     </div>
-    <div class="case" data-at="4">
+    <div class="case nt hue-p" data-at="4">
       <h4><small>還沒做到的例子</small>寶僑商品主檔自動化<br>業務端尚未正式改用</h4>
       <div><div class="k">原因</div><p>功能已完成，營運同仁試用中<br>業務端來源報表還沒整理好，資料進不來</p></div>
       <div><div class="k">我的做法</div><p>不催；匯出的總表維持和原檔一致，兩邊並行<br>等來源報表確定再接上</p></div>
@@ -398,18 +399,18 @@
   <section class="scene" id="s-gain">
     <h2 class="title">營運同仁的使用回饋</h2>
     <p class="lead">營運同仁的回饋，依共同點整理（目前 4 位，持續收集中）</p>
-    <div class="gains fb">
-      <div class="gain common" data-at="1"><span class="cnt2">共同點｜3 位提到</span><b>不用再逐筆整理、比對</b>
-        <div class="q">「不用再一直人工重複整理表格、標註狀態、判斷 PO 處理進度」</div><div class="who">營運同仁　小真</div>
-        <div class="q">「無須再重新整理及花時間確認業務表格是否正確」</div><div class="who">營運同仁　Penny</div>
-        <div class="q">「現在可以直接透過系統產出資料，減少人工比對及重複確認」</div><div class="who">營運同仁　千容</div></div>
-      <div class="gain common" data-at="2"><span class="cnt2">共同點｜3 位提到</span><b>單據、報表一鍵產出</b>
-        <div class="q">「直接匯出採購單，無須再開多檔案去整理轉換率」</div><div class="who">營運同仁　Penny</div>
-        <div class="q">「以往核對勇信缺貨時，需要逐筆確認缺貨品項及箱數，現在能直接產出報表」</div><div class="who">營運同仁　千容</div>
-        <div class="q">「EIP 上傳檔、瑪氏採購單能一鍵產出，最省時間」</div><div class="who">營運同仁　vicky</div></div>
-      <div class="gain" data-at="3"><span class="cnt2">1 位提到</span><b>PO 狀況一眼看到</b>
-        <div class="q">「只要拉區間，即可清楚知道所有 PO 狀況，化繁為簡」</div>
-        <div class="q">「警示功能提醒時效迫切的 PO 須優先處理」</div><div class="who">營運同仁　小真</div></div>
+    <div class="fbk">
+      <div class="fcol" data-at="1"><div class="fcol-h on"><span>共同點｜3 位提到</span><b>不用再逐筆整理、比對</b></div>
+        <div class="fsay"><div class="bbl hue-p">「不用再一直人工重複整理表格、標註狀態、判斷 PO 處理進度」</div><small>營運同仁　小真</small></div>
+        <div class="fsay"><div class="bbl hue-b">「無須再重新整理及花時間確認業務表格是否正確」</div><small>營運同仁　Penny</small></div>
+        <div class="fsay"><div class="bbl hue-y">「現在可以直接透過系統產出資料，減少人工比對及重複確認」</div><small>營運同仁　千容</small></div></div>
+      <div class="fcol" data-at="2"><div class="fcol-h on"><span>共同點｜3 位提到</span><b>單據、報表一鍵產出</b></div>
+        <div class="fsay"><div class="bbl hue-b">「直接匯出採購單，無須再開多檔案去整理轉換率」</div><small>營運同仁　Penny</small></div>
+        <div class="fsay"><div class="bbl hue-y">「以往核對勇信缺貨時，需要逐筆確認缺貨品項及箱數，現在能直接產出報表」</div><small>營運同仁　千容</small></div>
+        <div class="fsay"><div class="bbl hue-g">「EIP 上傳檔、瑪氏採購單能一鍵產出，最省時間」</div><small>營運同仁　vicky</small></div></div>
+      <div class="fcol" data-at="3"><div class="fcol-h"><span>1 位提到</span><b>PO 狀況一眼看到</b></div>
+        <div class="fsay"><div class="bbl hue-p">「只要拉區間，即可清楚知道所有 PO 狀況，化繁為簡」</div><small>營運同仁　小真</small></div>
+        <div class="fsay"><div class="bbl hue-p">「警示功能提醒時效迫切的 PO 須優先處理」</div><small>營運同仁　小真</small></div></div>
     </div>
   </section>
 
@@ -440,9 +441,9 @@
       <div class="goal" data-at="2"><b>PChome 補齊細節</b><p>嘜頭、收貨資料等規則<br>和同仁確認後補上</p></div>
       <div class="goal" data-at="2"><b>缺貨通知</b><p>MOMO、PChome 缺貨怎麼通知通路</p></div>
       <div class="goal me" data-at="2"><b>每月追蹤少出比例</b><p>每月看一次改單統計<br>追各通路少出比例</p></div>
-      <div class="goal voice wide" data-at="2"><small>同仁提出（4 位回饋）</small><ul class="vlist"><li><b>操作穩定性</b>更新功能時，原本的功能不受影響（2 位提到）</li><li><b>已完成 PO 一覽</b>依線別、出貨日期、倉別、箱數看</li><li><b>各通路同一個介面</b>各通路的畫面整合在一起</li></ul></div>
+      <div class="goal voice wide bbl hue-b" data-at="2"><small>同仁提出（4 位回饋）</small><ul class="vlist"><li><b>操作穩定性</b>更新功能時，原本的功能不受影響（2 位提到）</li><li><b>已完成 PO 一覽</b>依線別、出貨日期、倉別、箱數看</li><li><b>各通路同一個介面</b>各通路的畫面整合在一起</li></ul></div>
     </div>
-    <div class="asks" data-at="3">
+    <div class="asks nt hue-y" data-at="3">
       <h3>需要主管<br>支持的</h3>
       <div class="a"><span class="n">1</span><div><b>系統搬到公司主機</b><p>資料庫已用到免費額度的八成，需要資訊部門協助</p></div></div>
       <div class="a"><span class="n">2</span><div><b>其他通路的流程確認</b><p>需要博客來、雅虎、東森負責人撥時間確認</p></div></div>
@@ -452,19 +453,17 @@
   <!-- 11 總結 -->
   <section class="scene" id="s-answer">
     <h2 class="title">針對兩個課題的回應</h2>
-    <div class="topics" style="top:200px">
-      <div class="tcard t1" data-at="1">
-        <div class="no">課題一</div>
-        <div class="k">如何讓同仁養成正確的作業習慣</div>
-        <p class="answer"><span class="ul">做法放進每天的作業</span><br>改單沒記原因不能結案，453 筆找出主因<br>每月 12 位同仁在用<br>QA 手冊、SOP 同仁自己寫、自己改</p>
+    <div class="tq2">
+      <div class="tq t1" data-at="1">
+        <div class="bub"><small>課題一</small>如何讓系統真正幫助同仁？</div>
+        <div class="stk"><i class="spk s1"></i><i class="spk s2"></i><small>我的回應</small><b>做法放進每天的作業</b><ul><li>改單沒記原因不能結案，453 筆找出主因</li><li>每月 12 位同仁在用</li><li>QA 手冊、SOP 同仁自己寫、自己改</li></ul></div>
       </div>
-      <div class="tcard t2" data-at="2">
-        <div class="no">課題二</div>
-        <div class="k">同仁習慣原本做法時怎麼辦</div>
-        <p class="answer"><span class="ul">不強制改用</span><br>系統配合原本的格式和檔案，先接最繁瑣的一段<br>同仁自己做的寶僑嘜頭工具，照她的規則搬進系統</p>
+      <div class="tq t2" data-at="2">
+        <div class="bub"><small>課題二</small>如何讓同仁願意使用新系統？</div>
+        <div class="stk"><i class="spk s1"></i><i class="spk s2"></i><small>我的回應</small><b>不強制改用</b><ul><li>系統配合原本的格式和檔案，先接最繁瑣的一段</li><li>同仁自己做的寶僑嘜頭工具，照她的規則搬進系統</li></ul></div>
       </div>
     </div>
-    <div class="closing" data-at="3">接下來：其他通路上線、每月追蹤少出比例</div>
+    <div class="closing" data-at="5">接下來：其他通路上線、每月追蹤少出比例</div>
   </section>
 
 
@@ -509,7 +508,7 @@
       <div class="g3" data-at="2"><div class="g3-n">3<small>倍</small></div><b>有成效的公司，重新設計流程的比例</b><p>真正從 AI 賺到錢的約 6%，重新設計流程的比例是其他公司的 3 倍</p><div class="aisrc">McKinsey，2025</div></div>
       <div class="g3" data-at="3"><div class="g3-n">67<small>%</small><i>vs</i>40<small>%</small></div><b>熟悉 AI 代理的比例</b><p>主管 67%，員工只有 40%</p><div class="aisrc">Microsoft，2025</div></div>
     </div>
-    <div class="g3-foot" data-at="4"><b>人人都要會用 AI，也要把它放進流程、變成制度</b><span>有標準・有約束・留得住・有檢核</span></div>
+    <div class="g3-foot nt hue-y" data-at="4"><b>人人都要會用 AI，也要把它放進流程、變成制度</b><span>有標準・有約束・留得住・有檢核</span></div>
   </section>
 
   <!-- AI 4 AI 帶不走的 -->
@@ -518,7 +517,7 @@
     <p class="lead">做法可以交給 AI，同仁願不願意用，還是靠人</p>
     <div class="keep2">
       <div class="kp kp-a" data-at="1"><div class="kp-h">AI 蒸餾得走的</div><b>做法、步驟、經驗</b><ul><li>SOP、QA 手冊</li><li>改單規則、單據格式</li><li>各平台的作業流程</li></ul></div>
-      <div class="kp kp-b" data-at="2"><div class="kp-h">AI 蒸餾不走的</div><b>信任、溝通、願意用</b><ul><li>先聽同仁怎麼做，再讓系統配合</li><li>同仁的回饋，回頭改系統</li></ul><div class="kp-q">「不用再一直人工重複整理表格」<small>營運同仁　小真</small></div></div>
+      <div class="kp kp-b" data-at="2"><div class="kp-h">AI 蒸餾不走的</div><b>信任、溝通、願意用</b><ul><li>先聽同仁怎麼做，再讓系統配合</li><li>同仁的回饋，回頭改系統</li></ul><div class="kp-q bbl hue-p">「不用再一直人工重複整理表格」<small>營運同仁　小真</small></div></div>
     </div>
   </section>
 
@@ -551,7 +550,7 @@
   </div>
 </div>
 
-<script src="deck.js?v=1230za"></script>
+<script src="deck.js?v=1230zc"></script>
 <div id="sweep"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i></div>
 </body>
 </html>
