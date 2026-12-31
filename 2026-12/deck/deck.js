@@ -134,6 +134,24 @@ function staticScene(sec) {
     leave() { clear(); sec.classList.remove('go'); setTimeout(() => { if (!sec.classList.contains('on')) els.forEach(e => e.classList.remove('in')); }, 500); } };
 }
 
+// SOP 與 QA 手冊那頁的操作動畫：八格截圖（rec/shot_sop.py）依序播，游標先移過去再點。[第幾個分頁, 說明, 游標位置 %, 停多久]
+const SOPDEMO = [
+  [0, '輸入關鍵字', [16.5, 11], 1300], [0, '找到需要的 SOP', [16, 57.3], 1700], [0, '打開 SOP', null, 1500], [0, '選擇作業步驟', [13.5, 32.7], 1600], [0, '依圖文步驟操作', null, 3400],
+  [1, '輸入遇到的問題', [16.5, 11], 1400], [1, '找到相同問題', [18.7, 38.3], 1700], [1, '依處理方式執行', null, 3600],
+];
+function sopScene(sec) {
+  const base = staticScene(sec), im = $$('.sds img', sec), cur = $('#s-sop .sdc'), tabs = $$('.sdt span', sec), nums = $$('.sdn > div', sec), cap = $('#s-sop .sdt em'); let ts = [];
+  const at = (f, ms) => ts.push(setTimeout(f, ms)), stop = () => { ts.forEach(clearTimeout); ts = []; };
+  const show = n => {
+    ts = []; const [tab, text, to, hold] = SOPDEMO[n];
+    im.forEach((e, i) => e.classList.toggle('on', i === n)); [tabs, nums].forEach(l => l.forEach((e, i) => e.classList.toggle('on', i === tab)));
+    cap.textContent = text; cur.classList.remove('hit'); cur.style.opacity = to ? 1 : 0;   // 看內容的時候游標收起來，不要擋字
+    if (to) { at(() => { cur.style.left = to[0] + '%'; cur.style.top = to[1] + '%'; }, 200); at(() => cur.classList.add('hit'), hold - 280); }
+    at(() => show((n + 1) % SOPDEMO.length), hold);
+  };
+  return { ...base, async go() { stop(); cur.style.left = '60%'; cur.style.top = '70%'; show(0); await base.go(); }, leave() { stop(); base.leave(); } };
+}
+
 // ───────── 一條線：上 MOMO、下蝦皮特選 ─────────
 // ───────── 同一條線 三個通路 ─────────
 // 三個通路上下並排，只講共同點：一個重點一個畫面，三邊同時演。每一步：
@@ -222,7 +240,7 @@ async function goto(i, st, fwd) {
   busy = true; clearTimeout(autoT);
   // 換章節時，一條細的三色直條掃過畫面（跟封面同一組顏色）；同一章裡換頁只做淡入
   const sw = document.getElementById('sweep'), wipe = i !== si && SC[i].ch !== SC[si].ch && SC[i].ch >= 0 && (SC[si].ch >= 0 || SC[si].id === 's-cover');
-  if (wipe) { sw.classList.remove('run'); void sw.offsetWidth; sw.classList.add('run'); await sleep(240); }
+  if (wipe && sw) { sw.classList.remove('run'); void sw.offsetWidth; sw.classList.add('run'); await sleep(240); }
   if (i !== si || !SC[i].scene.el.classList.contains('on')) { SC[si].scene.leave && SC[si].scene.leave(); $$('.scene').forEach(e => e.classList.toggle('on', e === SC[i].scene.el)); }
   si = i; step = st; chrome();
   try { await SC[i].scene.go(st, !!fwd); } catch (err) { console.error(err); }
@@ -291,7 +309,7 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
     { ch: 3, scene: S('s-sec4') },
     { ch: 3, scene: S('s-chain') }, { ch: 3, scene: S('s-issue') }, { ch: 3, scene: S('s-impact') },
     { ch: 4, scene: S('s-sec5') },
-    { ch: 4, scene: S('s-habit1') }, { ch: 4, scene: S('s-sop') }, { ch: 4, scene: S('s-tools') }, { ch: 4, scene: S('s-fit') }, { ch: 4, scene: S('s-gain') }, { ch: 4, scene: S('s-answer') },
+    { ch: 4, scene: S('s-habit1') }, { ch: 4, scene: sopScene($('#s-sop')) }, { ch: 4, scene: S('s-tools') }, { ch: 4, scene: S('s-fit') }, { ch: 4, scene: S('s-gain') }, { ch: 4, scene: S('s-answer') },
     { ch: 5, scene: S('s-sec6') },
     { ch: 5, scene: S('s-next') }, { ch: 5, scene: S('s-ai1') }, { ch: 5, scene: S('s-ai3') }, { ch: 5, scene: S('s-ai4') },
     { ch: 5, scene: S('s-close') },

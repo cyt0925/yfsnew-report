@@ -339,3 +339,5 @@ cd /path/to/repo && git worktree remove --force /tmp/gh-pages-deploy && git work
 - **12/31 `s-sop` 重做**：先講目的（跨線支援、新人交接），再放 SOP 圖文步驟和 QA 手冊兩張畫面。
   畫面由 `rec/shot_sop.py` 在本機截，內容是另外寫的示範文字；**正式 SOP 有窗口電話、信箱，不能截來放**。
   拿掉的：同仁新增 17 篇、步驟 529 步、例外處理 139 條、講義測驗 150 題、涵蓋通路。
+  同日再改：左邊三張卡講目的，右邊是操作動畫（`deck.js` 的 `SOPDEMO`／`sopScene`，八格 `img/sop_f0~7.jpg`，一輪約 16 秒、循環），下面放數字；同仁新增 17 篇加回來。
+  重截：`OUT=<資料夾> python rec/shot_sop.py`，會印出每格游標位置。`img/shot_sop_steps.jpg`、`img/shot_qa_open.jpg` 是前一版的靜態圖，現在沒用到。

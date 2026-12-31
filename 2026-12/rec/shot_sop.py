@@ -34,23 +34,51 @@ Q = [("蝦皮採購單數量和系統不一致，怎麼處理？", "flow", "訂�
      ("嘜頭列印後，頁數不對怎麼辦？", "flow", "嘜頭、標籤與出貨文件", ["竹運"], "列印頁數與箱數不同。", "確認是否有雙效期\n缺貨品項不會產出嘜頭\n重新下載後列印"),
      ("通路反映少收一箱，如何處理？", "comp", "驗收差異與申訴", ["PChome"], "驗收數量少於出貨數量。", "查詢出貨文件與簽收紀錄\n確認差異數量\n依通路規定提出申訴")]
 r = tc.post("/api/qa/import", json={"list": [dict(question=q, cat=c, sub=b, platforms=pf, situation=si, steps=st, cause="", aliases="", sop_ref="") for q, c, b, pf, si, st in Q]}).get_json(); print(r)
+# 動畫的每一格：存 sop_f<n>.jpg，並印出游標要移到哪裡（百分比）。deck.js 的 SOPDEMO 照這份填
+W, H = 860, 430
 from playwright.sync_api import sync_playwright
+from PIL import Image
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium")
-    pg = b.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=2, locale="zh-TW", timezone_id="Asia/Taipei").new_page()
+    pg = b.new_context(viewport={"width": W, "height": 900}, device_scale_factor=2.8, locale="zh-TW", timezone_id="Asia/Taipei").new_page()
     pg.set_default_timeout(8000)
-    pg.on("pageerror", lambda e: print("page error", str(e)[:200]))
+    pg.on("pageerror", lambda e: print("page error", (e.stack or str(e))[:700]))
     pg.goto(s.base + "/login"); pg.fill("input[name=username]", "Jerry"); pg.fill("input[name=password]", PW); pg.click("button[type=submit]"); pg.wait_for_load_state()
-    def shot(n): pg.wait_for_timeout(1000); pg.screenshot(path=f"{OUT}/{n}.png"); print(n, pg.url)
-    JS = "e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height] }"
-    def clip(n, x, y, w, h): pg.wait_for_timeout(900); pg.screenshot(path=f"{OUT}/{n}.png", clip=dict(x=x, y=y, width=w, height=h)); print(n, x, y)
-    pg.set_viewport_size({"width": 1100, "height": 1000})
-    pg.goto(s.base + "/sop/"); pg.wait_for_load_state("networkidle")
-    pg.get_by_text("蝦皮特選訂單處理與出貨").first.click(); pg.wait_for_timeout(1200)
-    st = pg.locator(".step:visible", has_text="產出 EIP 採購單").first.locator(":scope > *").first; st.click(); pg.wait_for_timeout(900)
-    hd = pg.get_by_text("STEP-BY-STEP").first; hd.evaluate("e => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 60)"); pg.wait_for_timeout(400)
-    x, y, w, h = hd.evaluate(JS); clip("sop_steps", x - 14, y + 20, 676, 380)
+    n, out = 0, []
+    def top(loc, pad):                                  # 把某個元素捲到畫面上方
+        loc.evaluate("(e, p) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - p)", pad); pg.wait_for_timeout(500)
+    def tidy():                                         # 示範畫面收起篩選區，搜尋結果才會直接在搜尋框下面
+        pg.evaluate("""() => { document.body.style.paddingBottom = '1500px'; document.getElementById('filters').style.setProperty('display', 'none', 'important');
+          const k = document.getElementById('kwSuggest').parentElement; k.style.boxSizing = 'border-box'; k.style.paddingLeft = k.style.paddingRight = '22px';
+          for (const root of [document, document.getElementById('view-qa')?.shadowRoot]) { if (!root) continue;
+          for (const h of root.querySelectorAll('h2, .mobile-filter-toggle')) if (h.textContent.includes('篩選條件')) (h.matches('h2') ? h.parentElement : h).style.setProperty('display', 'none', 'important'); }
+          for (const n of document.querySelectorAll('*')) if (n.childElementCount < 3 && n.textContent.startsWith('資料來源：YFS')) { let r = n; while (r && !r.textContent.includes('編輯模式')) r = r.parentElement; if (r && r.offsetHeight < 90) r.style.setProperty('display', 'none', 'important'); } }"""); pg.wait_for_timeout(200)
+    def frame(cap, tab, target=None, dx=None):          # 截一格；target＝游標接下來要點的地方
+        global n
+        im = Image.open(io.BytesIO(pg.screenshot(clip=dict(x=0, y=0, width=W, height=H)))).convert("RGB"); im.save(f"{OUT}/sop_f{n}.jpg", quality=86, optimize=True)
+        c = None
+        if target:
+            r = target.evaluate("e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height] }")
+            c = [round((r[0] + (dx if dx else r[2] / 2)) / W * 100, 1), round((r[1] + r[3] / 2) / H * 100, 1)]
+        out.append([n, tab, cap, c]); n += 1
+    pg.goto(s.base + "/sop/"); pg.wait_for_load_state("networkidle"); pg.wait_for_timeout(800)
+    q = pg.locator("input:visible").first; tidy(); top(q, 24)
+    frame("輸入關鍵字", 0, q, 120)
+    q.click(); pg.keyboard.type("蝦皮"); pg.wait_for_timeout(700); tidy(); top(q, 24)
+    card = pg.locator("text=蝦皮特選訂單處理與出貨").first
+    frame("找到需要的 SOP", 0, card)
+    card.click(); pg.wait_for_timeout(900); tidy(); top(card, 40)
+    frame("打開 SOP", 0)
+    st = pg.locator(".step:visible", has_text="產出 EIP 採購單").first; top(pg.locator(".step:visible").first, 60)
+    frame("選擇作業步驟", 0, st.locator(".step-t"))
+    st.locator(".step-h").click(); pg.wait_for_timeout(900); tidy(); top(st, 14)
+    frame("依圖文步驟操作", 0)
     pg.goto(s.base + "/sop/qa"); pg.wait_for_load_state("networkidle"); pg.wait_for_timeout(800)
-    pg.get_by_text("出貨前發現缺貨，需要通知誰？").first.click(); pg.wait_for_timeout(900)
-    x, y, w, h = pg.get_by_text("出貨前發現缺貨，需要通知誰？").first.evaluate(JS); clip("qa_open", x - 22, y - 8, 470, 264)
-    b.close()
+    q = pg.locator("#view-qa input:visible").first; tidy(); top(q, 24)
+    frame("輸入遇到的問題", 1, q, 120)
+    q.click(); pg.keyboard.type("缺貨"); pg.wait_for_timeout(700); tidy(); top(q, 24)
+    card = pg.locator("text=出貨前發現缺貨，需要通知誰？").first
+    frame("找到相同問題", 1, card)
+    card.click(); pg.wait_for_timeout(900); tidy(); top(card, 24)
+    frame("依處理方式執行", 1)
+    print(json.dumps(out, ensure_ascii=False)); b.close()
