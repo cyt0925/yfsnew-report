@@ -341,3 +341,4 @@ cd /path/to/repo && git worktree remove --force /tmp/gh-pages-deploy && git work
   拿掉的：同仁新增 17 篇、步驟 529 步、例外處理 139 條、講義測驗 150 題、涵蓋通路。
   同日再改：左邊三張卡講目的，右邊是操作動畫（`deck.js` 的 `SOPDEMO`／`sopScene`，八格 `img/sop_f0~7.jpg`，一輪約 16 秒、循環），下面放數字；同仁新增 17 篇加回來。
   重截：`OUT=<資料夾> python rec/shot_sop.py`，會印出每格游標位置。`img/shot_sop_steps.jpg`、`img/shot_qa_open.jpg` 是前一版的靜態圖，現在沒用到。
+- **12/31 第 12 頁（`s-cmp`）**：下方「短出：劃掉 96…」換成三個好處（`.bnf`）；第四格是待補「一份以前手寫要幾分鐘」，等使用者給答案，不要拿掉。
