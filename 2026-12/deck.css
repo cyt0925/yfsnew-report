@@ -1324,3 +1324,12 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 #s-ai1 .batab{top:226px} #s-ai1 .ba-row{margin-bottom:10px} #s-ai1 .ba-all{margin-top:16px} #s-ai1 .ba-all > div{padding-top:15px;padding-bottom:15px} #s-ai1 .ba-foot{top:964px}
 /* 12/31 第 29 頁：下一步寫出具體的作業（補貨檔） */
 #s-close .exc{height:520px;padding-top:40px} #s-close .exc ul{margin-top:22px;line-height:1.7} #s-close .exc li span{display:block;font-size:23px;font-weight:500;line-height:1.5;color:var(--soft);margin-bottom:6px} #s-close .exf{top:832px}
+/* 12/31 第一手訂單的限制：第 10 頁一行、第 16 頁數字範圍、第 29 頁現在→目標→效果 */
+#s-dash .st1{height:252px} #s-dash .st1 .st-win{width:980px}
+.st0{position:absolute;left:96px;right:96px;top:956px;height:58px;display:flex;align-items:center;gap:22px;padding:0 36px;border-radius:16px;border:2px dashed #b9a9b0;font-size:25px;font-weight:700} .st0 b{color:var(--crimson);font-weight:900} .st0 em{font-style:normal;font-weight:900}
+.stair .in.st0{transform:none}
+.scope{position:absolute;left:1086px;right:96px;top:772px;background:#fff;border-radius:16px;padding:18px 30px;font-size:24px;font-weight:700;line-height:1.55;color:var(--soft)} .scope b{color:var(--crimson);margin-right:14px}
+#s-close .exc{height:540px} #s-close .exf{top:848px}
+.now3{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin:26px 0 0;font-size:26px;font-weight:700;align-items:center} .now3 dt{background:var(--crimson);color:#fff;border-radius:8px;padding:3px 14px;font-size:23px;font-weight:900} .now3 dt:first-child{background:#8d7f86} .now3 dd{margin:0;white-space:nowrap}
+.now3p{margin:20px 0 0;padding-top:16px;border-top:2px solid #eae2e5;font-size:24px;font-weight:700;color:var(--soft)}
+.st0 i{font-style:normal;margin-left:auto;color:var(--soft)} #s-dash .st1 .st-win{width:950px}
