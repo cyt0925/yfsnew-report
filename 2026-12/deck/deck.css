@@ -1333,3 +1333,5 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 .now3{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin:26px 0 0;font-size:26px;font-weight:700;align-items:center} .now3 dt{background:var(--crimson);color:#fff;border-radius:8px;padding:3px 14px;font-size:23px;font-weight:900} .now3 dt:first-child{background:#8d7f86} .now3 dd{margin:0;white-space:nowrap}
 .now3p{margin:20px 0 0;padding-top:16px;border-top:2px solid #eae2e5;font-size:24px;font-weight:700;color:var(--soft)}
 .st0 i{font-style:normal;margin-left:auto;color:var(--soft)} #s-dash .st1 .st-win{width:950px}
+/* 12/31 第 11 頁：左上角那句拿掉，三層改成等距階梯 */
+#s-dash .st3{left:504px;gap:64px}
