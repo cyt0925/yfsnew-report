@@ -1316,3 +1316,9 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 .bnf>div{background:#fff;border-radius:18px;padding:20px 28px 22px;border-left:8px solid var(--crimson);box-shadow:0 18px 40px -32px rgba(60,10,30,.5)}
 .bnf b{display:block;font-size:31px;font-weight:900;line-height:1.35} .bnf p{margin:4px 0 0;font-size:23px;font-weight:500;color:var(--soft);white-space:nowrap}
 .bnf em{font-style:normal;font-size:31px;font-weight:900;color:var(--crimson)} .bnf .save p{line-height:1.1}
+/* 12/31 第 26 頁最後一列改放實際經驗；第 27 頁資料來源寫成看得懂的中文 */
+.ba-all .ba-b small,.ba-all .ba-a small{font-size:20px;font-weight:700;margin-bottom:2px;white-space:nowrap} .ba-all .ba-a small{color:#f3ccd6}
+#s-ai3 .g3{height:540px} #s-ai3 .g3-foot{top:842px}
+.g3 .src3{border-top:2px solid #eae2e5;padding-top:16px;line-height:1.5} .g3 .src3 b{display:block;margin:0;font-size:22px;line-height:1.5;color:var(--ink)}
+.src3 span{display:block;font-size:20px;font-weight:700} .src3 em{display:block;font-style:normal;font-size:18px}
+#s-ai1 .batab{top:226px} #s-ai1 .ba-row{margin-bottom:10px} #s-ai1 .ba-all{margin-top:16px} #s-ai1 .ba-all > div{padding-top:15px;padding-bottom:15px} #s-ai1 .ba-foot{top:964px}
