@@ -355,3 +355,7 @@ cd /path/to/repo && git worktree remove --force /tmp/gh-pages-deploy && git work
 - **1/1 第 17 頁（`s-habit1`）重做**：後扣防護整段拿掉（使用者指定）。左邊重點「改單沒選原因，就不能結案」＋453 筆＋每月人數；右邊操作動畫五格（`img/rd_f0~4.jpg`，`deck.js` 的 `RDDEMO`），一輪約 12 秒。
   畫面由 `rec/shot_reason.py` 從 `deck/rec/stats.json` 重播截出來，重截：`OUT=deck/img python rec/shot_reason.py`，會印出游標位置。原本 SOP 頁的 `sopScene` 改成共用的 `demoShots(頁, 步驟)`。
   系統裡「這一輪處理完成」停用時外觀不會變淡（tailwind.css 沒編到 `disabled:opacity-50`），所以「無法按下」是簡報上的標註，不是系統訊息。
+- **1/2 第 20 頁（`s-tools`）兩個工具都會動**：兩個視窗並排、輪流播（一次只動一邊，播的那邊有紅框），左 5 格、右 6 格，一輪約 25 秒。
+  畫面是 `rec/shot_tools.py` 用本機系統＋全假資料實際跑出來的（嘜頭也是工具真的產出的 PDF；供應商編號換成假的），檔案 `img/pg_f*.jpg`、`img/zy_f*.jpg`。
+  播放改成 `deck.js` 的 `reel()`（單一視窗）＋`demoShots`（一頁一個）＋`twinShots`（兩個輪流），劇本是 `PGDEMO`、`ZYDEMO`，第六個參數是橘框位置（%）。原本「現在」那列文字改由動畫的分頁和說明帶過。
+- **1/2 第 23 頁（`s-answer`）科技接受模型畫成因果圖**（使用者給的資料濃縮）：我的做法 → 知覺有用性／知覺易用性 → 使用意願 → 實際使用（2 位 → 12 位）。只講 1989 年的核心，「使用態度」和 TAM2、UTAUT 都沒放；「每月 12 位同仁使用系統」那點移到右邊的數字，不重複寫。
