@@ -143,18 +143,37 @@ const SOPDEMO = [
 const RDDEMO = [
   [0, '無法結案', [86.6, 75.2], 3600, 1100], [1, '點選改單原因', [5, 51.4], 1500], [1, '可選多個原因', [16.8, 61.1], 1500], [1, '按下完成', [86.6, 75.2], 1700], [2, '原因已記錄', null, 3800],
 ];
-// 播一段截圖動畫。每格：[第幾個分頁, 說明, 游標位置 %, 停多久, 幾毫秒時點下去（不寫＝換格前）]
-function demoShots(sec, D) {
-  const base = staticScene(sec), win = $('.sdw', sec), im = $$('.sds img', sec), cur = $('.sdc', sec), tabs = $$('.sdt span', sec), nums = $$('.sdn > div', sec), cap = $('.sdt em', sec); let ts = [];
+// 第 20 頁：兩個工具輪流播，一次只動一邊。畫面與游標位置由 rec/shot_tools.py 產生
+const PGDEMO = [
+  [0, '上傳寶僑缺貨信', [68.3, 21.4], 1500], [0, '系統自動讀取缺貨品項', null, 1900], [1, '一鍵將出貨量更新為核單量', [15.4, 66.8], 2800, 2200, [45.5, 4.5, 23.5, 50]],
+  [2, '核對通過，直接下載 PDF、Word', [76.9, 36.2], 1900], [2, '嘜頭已填好數量與箱數', null, 3000, 0, [1, 77.3, 98, 22.9]],
+], ZYDEMO = [
+  [0, '上傳勇信效期表與竹運嘜頭', [25.2, 39.8], 1500], [0, '系統自動辨識檔案', null, 1800], [1, '雙效期分頁產出，缺貨品項不產出', null, 3400, 0, [.6, 26, 97.4, 26]],
+  [2, '下載填好的嘜頭', [77.9, 19.8], 1700], [2, '雙效期第 1 張：4 箱', null, 2400, 0, [49.6, 23, 49.2, 66]], [2, '雙效期第 2 張：1 箱', null, 2600, 0, [49.6, 23, 49.2, 66]],
+];
+// 播一段截圖動畫。每格：[第幾個分頁, 說明, 游標位置 %, 停多久, 幾毫秒時點下去（不寫＝換格前）, 橘框 左上寬高 %]；end＝播完一輪要做什麼（不給＝重頭播）
+function reel(win, D, nums = [], end) {
+  const im = $$('.sds img', win), cur = $('.sdc', win), tabs = $$('.sdt span', win), cap = $('.sdt em, .sdcap', win), ring = $('.rdx:not(.r0):not(.r1)', win); let ts = [];
   const at = (f, ms) => ts.push(setTimeout(f, ms)), stop = () => { ts.forEach(clearTimeout); ts = []; };
-  const show = n => {
-    ts = []; const [tab, text, to, hold, hit = hold - 280] = D[n]; win.dataset.n = n;
+  const show = (n, still) => {
+    ts = []; const [tab, text, to, hold, hit, box] = D[n]; win.dataset.n = n;
     im.forEach((e, i) => e.classList.toggle('on', i === n)); [tabs, nums].forEach(l => l.forEach((e, i) => e.classList.toggle('on', i === tab)));
-    cap.textContent = text; cur.classList.remove('hit'); cur.style.opacity = to ? 1 : 0;   // 看內容的時候游標收起來，不要擋字
-    if (to) { at(() => { cur.style.left = to[0] + '%'; cur.style.top = to[1] + '%'; }, 200); at(() => cur.classList.add('hit'), hit); }
-    at(() => show((n + 1) % D.length), hold);
+    cap.textContent = text; cur.classList.remove('hit'); cur.style.opacity = to && !still ? 1 : 0;   // 看內容的時候游標收起來，不要擋字
+    if (ring) { ring.classList.remove('on'); if (box) { ['left', 'top', 'width', 'height'].forEach((k, i) => ring.style[k] = box[i] + '%'); at(() => ring.classList.add('on'), 450); } }
+    if (still) return;
+    if (to) { at(() => { cur.style.left = to[0] + '%'; cur.style.top = to[1] + '%'; }, 200); at(() => cur.classList.add('hit'), hit || hold - 280); }
+    at(() => n + 1 < D.length || !end ? show((n + 1) % D.length) : end(), hold);
   };
-  return { ...base, async go() { stop(); cur.style.left = '60%'; cur.style.top = '70%'; show(0); await base.go(); }, leave() { stop(); base.leave(); } };
+  return { stop, show, start() { stop(); cur.style.left = '60%'; cur.style.top = '70%'; show(0); } };
+}
+function demoShots(sec, D) {
+  const base = staticScene(sec), r = reel($('.sdw', sec), D, $$('.sdn > div', sec));
+  return { ...base, async go() { r.start(); await base.go(); }, leave() { r.stop(); base.leave(); } };
+}
+function twinShots(sec, Ds) {                              // 兩個視窗輪流：左邊播完換右邊，再回到左邊
+  const base = staticScene(sec), ws = $$('.sdw', sec), turn = i => { ws.forEach((w, k) => w.classList.toggle('now', k === i)); rs[i].start(); };
+  const rs = ws.map((w, i) => reel(w, Ds[i], [], () => turn((i + 1) % ws.length)));
+  return { ...base, async go() { rs.forEach(r => { r.stop(); r.show(0, true); }); turn(0); await base.go(); }, leave() { rs.forEach(r => r.stop()); base.leave(); } };
 }
 
 // ───────── 一條線：上 MOMO、下蝦皮特選 ─────────
@@ -314,7 +333,7 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
     { ch: 3, scene: S('s-sec4') },
     { ch: 3, scene: S('s-chain') }, { ch: 3, scene: S('s-issue') }, { ch: 3, scene: S('s-impact') },
     { ch: 4, scene: S('s-sec5') },
-    { ch: 4, scene: demoShots($('#s-habit1'), RDDEMO) }, { ch: 4, scene: demoShots($('#s-sop'), SOPDEMO) }, { ch: 4, scene: S('s-cmp') }, { ch: 4, scene: S('s-tools') }, { ch: 4, scene: S('s-fit') }, { ch: 4, scene: S('s-gain') }, { ch: 4, scene: S('s-answer') },
+    { ch: 4, scene: demoShots($('#s-habit1'), RDDEMO) }, { ch: 4, scene: demoShots($('#s-sop'), SOPDEMO) }, { ch: 4, scene: S('s-cmp') }, { ch: 4, scene: twinShots($('#s-tools'), [PGDEMO, ZYDEMO]) }, { ch: 4, scene: S('s-fit') }, { ch: 4, scene: S('s-gain') }, { ch: 4, scene: S('s-answer') },
     { ch: 5, scene: S('s-sec6') },
     { ch: 5, scene: S('s-next') }, { ch: 5, scene: S('s-ai1') }, { ch: 5, scene: S('s-ai3') }, { ch: 5, scene: S('s-ai4') },
     { ch: 5, scene: S('s-close') },
