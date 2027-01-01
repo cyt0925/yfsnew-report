@@ -139,15 +139,20 @@ const SOPDEMO = [
   [0, '輸入關鍵字', [16.5, 11], 1300], [0, '找到需要的 SOP', [16, 57.3], 1700], [0, '打開 SOP', null, 1500], [0, '選擇作業步驟', [13.5, 32.7], 1600], [0, '依圖文步驟操作', null, 3400],
   [1, '輸入遇到的問題', [16.5, 11], 1400], [1, '找到相同問題', [18.7, 38.3], 1700], [1, '依處理方式執行', null, 3600],
 ];
-function sopScene(sec) {
-  const base = staticScene(sec), im = $$('.sds img', sec), cur = $('#s-sop .sdc'), tabs = $$('.sdt span', sec), nums = $$('.sdn > div', sec), cap = $('#s-sop .sdt em'); let ts = [];
+// 第 17 頁：沒選原因按不下去 → 點選 → 完成。畫面與游標位置由 rec/shot_reason.py 產生
+const RDDEMO = [
+  [0, '無法結案', [86.6, 75.2], 3600, 1100], [1, '點選改單原因', [5, 51.4], 1500], [1, '可選多個原因', [16.8, 61.1], 1500], [1, '按下完成', [86.6, 75.2], 1700], [2, '原因已記錄', null, 3800],
+];
+// 播一段截圖動畫。每格：[第幾個分頁, 說明, 游標位置 %, 停多久, 幾毫秒時點下去（不寫＝換格前）]
+function demoShots(sec, D) {
+  const base = staticScene(sec), win = $('.sdw', sec), im = $$('.sds img', sec), cur = $('.sdc', sec), tabs = $$('.sdt span', sec), nums = $$('.sdn > div', sec), cap = $('.sdt em', sec); let ts = [];
   const at = (f, ms) => ts.push(setTimeout(f, ms)), stop = () => { ts.forEach(clearTimeout); ts = []; };
   const show = n => {
-    ts = []; const [tab, text, to, hold] = SOPDEMO[n];
+    ts = []; const [tab, text, to, hold, hit = hold - 280] = D[n]; win.dataset.n = n;
     im.forEach((e, i) => e.classList.toggle('on', i === n)); [tabs, nums].forEach(l => l.forEach((e, i) => e.classList.toggle('on', i === tab)));
     cap.textContent = text; cur.classList.remove('hit'); cur.style.opacity = to ? 1 : 0;   // 看內容的時候游標收起來，不要擋字
-    if (to) { at(() => { cur.style.left = to[0] + '%'; cur.style.top = to[1] + '%'; }, 200); at(() => cur.classList.add('hit'), hold - 280); }
-    at(() => show((n + 1) % SOPDEMO.length), hold);
+    if (to) { at(() => { cur.style.left = to[0] + '%'; cur.style.top = to[1] + '%'; }, 200); at(() => cur.classList.add('hit'), hit); }
+    at(() => show((n + 1) % D.length), hold);
   };
   return { ...base, async go() { stop(); cur.style.left = '60%'; cur.style.top = '70%'; show(0); await base.go(); }, leave() { stop(); base.leave(); } };
 }
@@ -309,7 +314,7 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
     { ch: 3, scene: S('s-sec4') },
     { ch: 3, scene: S('s-chain') }, { ch: 3, scene: S('s-issue') }, { ch: 3, scene: S('s-impact') },
     { ch: 4, scene: S('s-sec5') },
-    { ch: 4, scene: S('s-habit1') }, { ch: 4, scene: sopScene($('#s-sop')) }, { ch: 4, scene: S('s-cmp') }, { ch: 4, scene: S('s-tools') }, { ch: 4, scene: S('s-fit') }, { ch: 4, scene: S('s-gain') }, { ch: 4, scene: S('s-answer') },
+    { ch: 4, scene: demoShots($('#s-habit1'), RDDEMO) }, { ch: 4, scene: demoShots($('#s-sop'), SOPDEMO) }, { ch: 4, scene: S('s-cmp') }, { ch: 4, scene: S('s-tools') }, { ch: 4, scene: S('s-fit') }, { ch: 4, scene: S('s-gain') }, { ch: 4, scene: S('s-answer') },
     { ch: 5, scene: S('s-sec6') },
     { ch: 5, scene: S('s-next') }, { ch: 5, scene: S('s-ai1') }, { ch: 5, scene: S('s-ai3') }, { ch: 5, scene: S('s-ai4') },
     { ch: 5, scene: S('s-close') },
