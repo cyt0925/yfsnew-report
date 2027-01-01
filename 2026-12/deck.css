@@ -1376,3 +1376,11 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 .tmx .ar{left:0;top:0;width:1728px;height:760px;pointer-events:none} .tmx .ar g{opacity:1;transform:none} .tmx .ar path[pathLength]{fill:none;stroke:var(--crimson);stroke-width:7;stroke-dasharray:1;stroke-dashoffset:1.05;marker-end:none}
 .tmx .ar g.in path[pathLength]{stroke-dashoffset:0;marker-end:url(#tmh);transition:stroke-dashoffset .45s ease}
 .tmx .up{left:1176px;top:372px;margin:0;font-size:24px;font-weight:900;color:var(--crimson);line-height:1.4}
+
+/* 1/2 第 23 頁再改：理論名詞當主角（外部變數、知覺有用性、知覺易用性、使用意圖、實際使用），下方一句正式的說明 */
+.tmx{top:200px;height:670px} .tmx .ar{height:670px} .tmx .th b{color:var(--crimson);font-size:30px;margin-right:14px}
+.tmx .ac{height:292px;padding:20px 34px} .tmx .a1{top:65px} .tmx .a2{top:371px} .tmx .ac>b{margin-top:8px;font-size:42px} .tmx .q{margin-bottom:8px} .tmx ul{margin-top:4px;font-size:29px}
+.tmx .pu{height:190px;padding:18px 10px} .tmx .u1{top:116px} .tmx .u2{top:422px} .tmx .pu b{font-size:48px;line-height:1.25} .tmx .pu small{display:block;font-size:22px} .tmx .pu p{margin-top:12px;font-size:25px}
+.tmx .r1{top:130px;height:150px} .tmx .r2{top:384px;height:266px} .tmx .rs small{display:block;font-size:22px} .tmx .r2 b.t{font-size:42px} .tmx .r2 p{font-size:22px;white-space:nowrap}
+.tmx .up{top:322px}
+#s-answer .tam{top:892px;padding:20px 30px;gap:26px} #s-answer .tam b{font-size:32px} #s-answer .tam p{font-size:31px;white-space:nowrap} #s-answer .tam small{font-size:18px;line-height:1.4;text-align:right;white-space:nowrap}
