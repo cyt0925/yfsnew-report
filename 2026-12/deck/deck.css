@@ -1337,3 +1337,14 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 #s-dash .st3{left:504px;gap:64px}
 /* 12/31 第 10 頁：接回第 7 頁的三步，並帶到課題一（刻意不明顯） */
 .lz p.lz-e{display:flex;align-items:baseline;justify-content:space-between;gap:24px} .lz-e b{color:var(--ink);font-weight:900} .lz-e small{flex:none;font-size:20px;font-weight:700;color:var(--soft)}
+/* 1/1 第 17 頁：左邊講重點，右邊操作動畫（沒選原因 → 按不下去 → 點選 → 留下紀錄） */
+.rdl{position:absolute;left:96px;top:226px;width:470px;height:754px;display:grid;grid-template-rows:232px 176px 1fr;gap:18px}
+.rdl>div{background:#fff;border-radius:20px;padding:0 34px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 18px 40px -32px rgba(60,10,30,.5)}
+.rdl p{margin:0;font-size:24px;font-weight:700;color:var(--soft)} .rdl strong{font-size:84px;font-weight:900;line-height:1.1;color:var(--crimson)} .rdl strong small{font-size:34px;margin-left:8px}
+.rdl .key{background:var(--crimson);color:#fff} .rdl .key b{font-size:46px;font-weight:900;line-height:1.35} .rdl .key p{margin-top:12px;color:#ffd9e1;font-size:26px}
+.rdl .users{padding:22px 34px 20px;justify-content:space-between} .rdl .users .cols{height:224px;gap:14px} .rdl .users .bar{width:46px} .rdl .users .u b{font-size:34px;margin-top:6px} .rdl .users .u b small{font-size:20px} .rdl .users .u span{font-size:20px}
+#s-habit1 .sdw{height:754px} #s-habit1 .sds{height:692px}
+.rdx{position:absolute;border:5px solid #ff9d00;border-radius:16px;opacity:0;box-shadow:0 0 0 5px rgba(255,157,0,.22)} .rdx.r0{left:2.9%;top:38.4%;width:65%;height:26.6%} .rdx.r1{left:1.9%;top:19%;width:96.2%;height:12.4%}
+.rdno{position:absolute;right:1.8%;top:61.5%;background:#1c1220;color:#fff;border-radius:12px;padding:8px 22px;font-size:27px;font-weight:900;opacity:0} .rdno::after{content:"";position:absolute;right:84px;bottom:-11px;border:12px solid transparent;border-top-color:#1c1220;border-bottom:0}
+#s-habit1 .sdw[data-n="0"] .rdno{animation:rdshow .25s 1.35s forwards} #s-habit1 .sdw[data-n="0"] .r0{animation:rdshow .3s 2s forwards} #s-habit1 .sdw[data-n="4"] .r1{animation:rdshow .3s .5s forwards}
+@keyframes rdshow{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
