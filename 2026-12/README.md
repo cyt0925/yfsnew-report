@@ -363,3 +363,4 @@ cd /path/to/repo && git worktree remove --force /tmp/gh-pages-deploy && git work
 - **1/2 照起承轉合重排（使用者確認「好」）**，一樣 30 頁，內頁文字沒改，只改目錄、分類頁名稱與圖示。順序以 `deck.js` 的 `SC.push` 為準：
   封面、目錄｜**1 課題與現況** before → topics｜**2 系統建置成果** plat → speed → nums → ai1 → ai3｜**3 課題一：幫助同仁** cmp → habit1 → sop｜**4 課題二：願意使用** ai4 → fit → tools → gain → answer｜**5 數據與改單分析** dash → chain → issue → impact｜**6 後續規劃** next → close｜謝謝大家。
   理由：問題問完要馬上回答；先講「沒選原因不能結案」才講 453 筆分析；ai3 的「有標準・有約束・留得住・有檢核」預告後面四件事；ai4 說 AI 可取代的正是前三頁的內容；impact 看出業務調整，接著就是業務端。AI 不再是獨立一類。前面各條寫的頁碼是當時的，以這條為準。
+- **1/2 講稿照新順序整份重寫**（使用者要求 30 分鐘版）：`講稿.md`，30 頁、約 28 分鐘，每頁標時間，每頁最後一句都接到下一頁。投影片順序或數字再改，講稿要一起改。Word 版（含備用問答）只給使用者，不放進 repo。
