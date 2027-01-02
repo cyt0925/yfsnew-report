@@ -1384,3 +1384,25 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 .tmx .r1{top:130px;height:150px} .tmx .r2{top:384px;height:266px} .tmx .rs small{display:block;font-size:22px} .tmx .r2 b.t{font-size:42px} .tmx .r2 p{font-size:22px;white-space:nowrap}
 .tmx .up{top:322px}
 #s-answer .tam{top:892px;padding:20px 30px;gap:26px} #s-answer .tam b{font-size:32px} #s-answer .tam p{font-size:31px;white-space:nowrap} #s-answer .tam small{font-size:18px;line-height:1.4;text-align:right;white-space:nowrap}
+
+/* 9 共用的格子同一個顏色，不用讀字也看得出共用 */
+#s-speed .lz-s span{background:#fff;border:2px dashed #c9bfc5;color:var(--soft)}
+#s-speed .lz-s span.cm{background:#fbdde4;border:2px solid #e9a3b2;color:var(--ink)}
+#s-speed .lz-e .lg{display:flex;align-items:center} #s-speed .lz-e .lg i{width:42px;height:28px;border-radius:8px;border:2px dashed #c9bfc5;background:#fff;margin:0 12px 0 34px} #s-speed .lz-e .lg i.cm{background:#fbdde4;border:2px solid #e9a3b2;margin-left:0}
+/* 15 檔案照舊 → 系統處理 → 格式照舊 */
+#s-fit .keep{position:absolute;left:96px;right:96px;top:232px;display:grid;grid-template-columns:1fr 84px 1fr 84px 1fr;align-items:center}
+#s-fit .keep>em{font-style:normal;font-size:60px;font-weight:900;color:var(--crimson);text-align:center}
+#s-fit .kp{position:relative;height:400px;background:#fff;border-radius:24px;box-shadow:0 24px 50px -34px rgba(60,10,30,.5);text-align:center;padding:34px 20px 0}
+#s-fit .kp svg{display:block;margin:0 auto;width:112px;height:112px;fill:none;stroke:var(--soft);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+#s-fit .kp b{display:block;font-size:44px;font-weight:900;line-height:1.3;margin-top:10px} #s-fit .kp p{margin:10px 0 0;font-size:28px;font-weight:700} #s-fit .kp small{display:block;margin-top:14px;font-size:24px;font-weight:500;color:var(--soft)}
+#s-fit .kp>i{position:absolute;left:24px;top:24px;font-style:normal;font-size:26px;font-weight:900;color:#1d7a4b;background:#dff5e8;border-radius:10px;padding:6px 18px}
+#s-fit .kp.me{background:var(--crimson);color:#fff} #s-fit .kp.me svg{stroke:#fff} #s-fit .kp.me small{color:#fbd5dc}
+#s-fit .para{position:absolute;left:96px;right:96px;top:680px;height:246px;background:#fff;border-radius:24px;box-shadow:0 24px 50px -34px rgba(60,10,30,.5);display:grid;grid-template-columns:330px 1fr;align-items:center;padding:0 40px}
+#s-fit .pl b{display:block;font-size:38px;font-weight:900;color:var(--crimson)} #s-fit .pl span{display:block;margin-top:6px;font-size:26px;font-weight:700;line-height:1.5}
+#s-fit .pt{position:relative;height:190px} #s-fit .pt>div{position:absolute;font-size:26px;font-weight:900;white-space:nowrap}
+#s-fit .pt .o,#s-fit .pt .w{height:58px;line-height:58px;border-radius:12px;padding:0 24px;box-sizing:border-box}
+#s-fit .pt .o{left:0;width:64%;top:52px;background:#e7e0e4;color:#5d5159} #s-fit .pt .w{left:32%;right:0;top:122px;background:var(--crimson);color:#fff}
+#s-fit .pt .o,#s-fit .pt .w,#s-fit .pt .x{z-index:1} #s-fit .pt .m{left:32%;width:32%;top:0;height:190px;border:3px dashed #d9a520;border-radius:14px;background:rgba(255,226,130,.28);text-align:center;line-height:44px;color:#8a6200;font-size:24px;box-sizing:border-box}
+#s-fit .pt .x{left:66%;top:60px;color:var(--ink);line-height:44px}
+/* 16 */
+#s-tools .twin .hd p{font-size:25px} #s-tools .twin .hd p b{font-size:32px}
