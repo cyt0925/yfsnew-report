@@ -1406,3 +1406,5 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 #s-fit .pt .x{left:66%;top:60px;color:var(--ink);line-height:44px}
 /* 16 */
 #s-tools .twin .hd p{font-size:25px} #s-tools .twin .hd p b{font-size:32px}
+#s-tools .twin{top:240px} #s-tools .twin .sdw{margin-top:20px} #s-tools .twin .why{display:block;margin-top:26px} #s-tools .twin .twsay{margin-top:0}
+#s-tools .twin .one{background:#fff;border-radius:20px;padding:12px 24px;font-size:23px;font-weight:700;line-height:1.5;box-shadow:0 18px 36px -28px rgba(60,10,30,.5)}
