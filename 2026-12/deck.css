@@ -1408,3 +1408,11 @@ p.lead .demo-tag{display:inline-block;margin-left:14px;vertical-align:4px;font-s
 #s-tools .twin .hd p{font-size:25px} #s-tools .twin .hd p b{font-size:32px}
 #s-tools .twin{top:240px} #s-tools .twin .sdw{margin-top:20px} #s-tools .twin .why{display:block;margin-top:26px} #s-tools .twin .twsay{margin-top:0}
 #s-tools .twin .one{background:#fff;border-radius:20px;padding:12px 24px;font-size:23px;font-weight:700;line-height:1.5;box-shadow:0 18px 36px -28px rgba(60,10,30,.5)}
+/* 16 左下：一個人的規則 → 系統 → 大家 */
+#s-tools .pass{height:172px;display:grid;grid-template-columns:1fr 50px .8fr 50px 1fr;align-items:center;background:#fff;border-radius:20px;box-shadow:0 18px 36px -28px rgba(60,10,30,.5);padding:0 14px;box-sizing:border-box}
+#s-tools .pass>div{text-align:center} #s-tools .pass svg{display:block;margin:0 auto 6px;height:58px;fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+#s-tools .pass b{display:block;font-size:31px;font-weight:900;line-height:1.25} #s-tools .pass b i{font-style:normal;font-size:40px;line-height:1;color:var(--crimson)} #s-tools .pass small{display:block;margin:2px 0 0;font-size:25px;font-weight:700;color:var(--ink)}
+#s-tools .pass em{font-style:normal;font-size:44px;font-weight:900;color:var(--crimson);text-align:center}
+#s-tools .pass .sy{background:var(--crimson);color:#fff;border-radius:16px;padding:16px 0 14px} #s-tools .pass .sy svg{stroke:#fff}
+#s-tools .pass>div:last-child svg{stroke:var(--crimson)}
+#s-tools .twin .twsay{height:172px;box-sizing:border-box;padding:18px 28px;font-size:28px;line-height:1.5} #s-tools .twin .twsay span{float:none;display:block;text-align:right;font-size:24px;line-height:1.5;margin-top:4px}
