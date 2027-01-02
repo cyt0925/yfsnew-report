@@ -248,7 +248,7 @@ const HABITS = [
 ];
 
 // ───────── 導覽 ─────────
-const CHAPTERS = ['課題與現況', '建置成果', '課題一：幫助同仁', '課題二：願意使用', '數據與改單分析', '後續規劃'];   // 要和 index.html 的目錄頁（s-toc）一致
+const CHAPTERS = ['課題與現況', '建置成果', '課題一：幫助同仁', '課題二：願意使用', '數據與改單分析', 'AI 與後續規劃'];   // 要和 index.html 的目錄頁（s-toc）一致
 const SC = [];            // { id, ch 章節, topic 回應哪個課題, scene }
 let si = 0, step = 0, busy = false, queued = 0;
 function chrome() {
@@ -327,15 +327,15 @@ function overview(show = !document.body.classList.contains('ov')) {   // 全部�
     { ch: 0, scene: S('s-sec1') },
     { ch: 0, scene: S('s-before') }, { ch: 0, scene: S('s-topics') },
     { ch: 1, scene: S('s-sec2') },
-    { ch: 1, scene: S('s-plat') }, { ch: 1, scene: S('s-speed') }, { ch: 1, scene: S('s-nums') }, { ch: 1, scene: S('s-ai1') }, { ch: 1, scene: S('s-ai3') },
+    { ch: 1, scene: S('s-nums') }, { ch: 1, scene: S('s-plat') }, { ch: 1, scene: S('s-speed') },
     { ch: 2, scene: S('s-sec3') },
     { ch: 2, scene: S('s-cmp') }, { ch: 2, scene: demoShots($('#s-habit1'), RDDEMO) }, { ch: 2, scene: demoShots($('#s-sop'), SOPDEMO) },
     { ch: 3, scene: S('s-sec4') },
-    { ch: 3, scene: S('s-ai4') }, { ch: 3, scene: S('s-fit') }, { ch: 3, scene: twinShots($('#s-tools'), [PGDEMO, ZYDEMO]) }, { ch: 3, scene: S('s-gain') }, { ch: 3, scene: S('s-answer') },
+    { ch: 3, scene: S('s-fit') }, { ch: 3, scene: twinShots($('#s-tools'), [PGDEMO, ZYDEMO]) }, { ch: 3, scene: S('s-gain') }, { ch: 3, scene: S('s-answer') },
     { ch: 4, scene: S('s-sec5') },
     { ch: 4, scene: S('s-dash') }, { ch: 4, scene: S('s-chain') }, { ch: 4, scene: S('s-issue') }, { ch: 4, scene: S('s-impact') },
     { ch: 5, scene: S('s-sec6') },
-    { ch: 5, scene: S('s-next') }, { ch: 5, scene: S('s-close') },
+    { ch: 5, scene: S('s-ai1') }, { ch: 5, scene: S('s-ai3') }, { ch: 5, scene: S('s-ai4') }, { ch: 5, scene: S('s-next') }, { ch: 5, scene: S('s-close') },
     { ch: -1, scene: S('s-thanks') },
   );
   SC.forEach(s => s.id = s.scene.el.id);
